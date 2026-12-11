@@ -1,5 +1,17 @@
 # NPCL Tender Platform: UI Scope and Working Rules
 
+- Login mascot authorized on 11 December 2026: add a welcoming namaste worker
+  cartoon based on the supplied reference. Match the uniform and lightning tail
+  to NPCL blue/cyan; keep only the safety helmet yellow. Use a transparent image
+  beside the login introduction, with responsive sizing in both themes. Preserve
+  the existing sign-in workflow, logo, wave and form controls.
+  Latest refinement: enlarge the mascot, add a gentle floating animation and
+  a soft blue blurred shadow underneath. Disable motion for reduced-motion users.
+  Latest clarification: extend the soft blue/cyan gradient across the lower half
+  of the login page and fade the mascot's lower edge into the blue mist and waves.
+  Keep the welcome heading deep NPCL blue and its description dark navy so both
+  remain prominent against the blue gradient in both themes.
+
 - Live NPCL tenders and public attachments authorized on 11 December 2026:
   fetch the public tender-data and tender-docs APIs directly in the frontend.
   Provide search, refresh and original-document view/download. Keep responses

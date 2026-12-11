@@ -142,6 +142,9 @@ export function SignIn() {
             ))}
           </svg>
         <section className="signin-intro" aria-labelledby="signin-intro-heading">
+          <div className="signin-mascot-stage">
+            <img className="signin-mascot" src="/npcl-welcome-mascot.png" alt="NPCL worker welcoming you with a namaste" width="1024" height="1536" />
+          </div>
           <div className="signin-intro-copy">
             <h2 id="signin-intro-heading">Tender work, made simpler.</h2>
             <p>Prepare tenders, review documents and evaluate bidder evidence in one workspace.</p>
