@@ -1,0 +1,223 @@
+/* Shared compact spacing for both appearances. Keep reading type, control
+   targets and the existing responsive/document-scrolling fallbacks intact. */
+/* Reciprocal Documents/Evaluation navigation uses the same top edge and hit areas. */
+.app-shell .page-band.tender-navigation-band { justify-content: flex-start; }
+.app-shell .tender-navigation-band :is(.live-topbar, .evaluation-topbar) { min-height: 55px; align-items: start; margin-block: 0 6px; }
+.app-shell .tender-navigation-band :is(.evaluation-topbar-actions, .evaluation-topbar-left) { margin: 0; align-self: start; }
+.app-shell .tender-navigation-band :is(.live-topbar-action, .evaluation-topbar-actions > .button) { width: 250px; min-height: 55px; justify-content: center; }
+.app-shell .tender-navigation-band :is(.live-topbar > .back-link, .evaluation-topbar-left > .button) { width: 220px; min-height: 55px; justify-content: center; margin: 0; }
+.app-shell .tender-navigation-band .evaluation-topbar-title { min-height: 55px; display: flex; align-items: center; justify-content: center; }
+/* Evaluation context uses its content height so details and bidder records sit higher. */
+.app-shell .evaluation-page > .page-band { min-height: 0; justify-content: flex-start; margin-bottom: 6px; }
+.app-shell .evaluation-page .evaluation-topbar { margin-block: 0 2px; }
+.app-shell .evaluation-page .evaluation-details { margin-bottom: 0; }
+@media (max-width: 900px) {
+  .app-shell .tender-navigation-band :is(.live-topbar, .evaluation-topbar) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 12px; }
+  .app-shell .tender-navigation-band :is(.live-topbar > .back-link, .evaluation-topbar-left) { grid-column: 1; grid-row: 1; justify-self: start; }
+  .app-shell .tender-navigation-band .evaluation-topbar-actions { display: contents; }
+  .app-shell .tender-navigation-band :is(.live-topbar-action, .evaluation-topbar-actions > .button) { grid-column: 2; grid-row: 1; justify-self: end; width: 100%; max-width: 250px; }
+  .app-shell .tender-navigation-band :is(.live-topbar > .back-link, .evaluation-topbar-left > .button) { width: 100%; max-width: 220px; }
+  .app-shell .tender-navigation-band .evaluation-topbar-left { width: 100%; }
+  .app-shell .tender-navigation-band :is(.live-topbar .page-title, .evaluation-topbar-title) { grid-column: 1 / -1; grid-row: 2; order: 0; }
+  .app-shell .tender-navigation-band .evaluation-topbar-actions > .text-button { grid-column: 1 / -1; grid-row: 3; justify-self: end; }
+}
+.app-branding,
+.signin-page .app-branding.signin-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--theme-surface, white);
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.25;
+}
+.app-branding > img { width: 48px; height: auto; flex-shrink: 0; }
+.app-shell .header-inner { min-height: 72px; padding-block: 4px; }
+.app-shell .main-container { padding-top: 12px; }
+.app-shell .main-container.compact-top { padding-top: 12px; }
+.app-shell .page-title { margin-bottom: 10px; gap: 10px; }
+.app-shell .page-title p { margin-top: 4px; }
+.app-shell .back-link { margin-bottom: 6px; }
+.app-shell .panel.padded { padding-block: 14px; }
+.app-shell .section-heading { padding-bottom: 8px; gap: 8px 16px; }
+.app-shell .notice { padding-block: 8px; margin-block: 8px; }
+.app-shell .error { padding-block: 8px; margin-block: 8px; }
+.app-shell .empty { padding-block: 18px; }
+.app-shell .empty p { margin-block: 8px 12px; }
+.app-shell .table-hint { margin-block: 0 6px; }
+.app-shell :is(.button, .back-link, .text-button, .row-link) { padding-block: 6px; }
+.app-shell .tender-kpis { margin-bottom: 10px; }
+.app-shell .tender-kpi { padding-block: 12px; gap: 4px; }
+.app-shell .tender-kpi > strong { margin-top: 0; }
+.app-shell :is(.tender-panel, .decision-panel) { padding-block: 10px 6px; }
+.app-shell :is(.tender-panel, .decision-panel) > .section-heading { padding-bottom: 8px; }
+.app-shell .register-summary { margin-top: 2px; }
+.app-shell .compliance-home .compliance-heading-context {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+.app-shell .compliance-home .compliance-heading-context .register-summary { margin: 0; }
+.app-shell .compliance-home .tender-panel > .section-heading { align-items: center; gap: 6px 16px; padding-bottom: 4px; }
+.app-shell .compliance-home .table-scroll th { padding-block: 4px; vertical-align: top; text-align: left; }
+.app-shell .tender-home .cell-detail { margin-top: 2px; }
+.app-shell .register-filter { margin-bottom: 6px; }
+
+/* Evaluation context stays static; the released height goes to evidence. */
+.app-shell .evaluation-page .evaluation-heading { margin-bottom: 8px; gap: 8px 20px; }
+.app-shell .evaluation-page .bidder-tile { padding-block: 10px; gap: 3px; }
+.app-shell .evaluation-page .evaluation-demo-note { margin-block: 6px 8px; }
+.app-shell .evaluation-page .evaluation-shortcuts { padding-block: 4px; margin-bottom: 10px; }
+.app-shell .evaluation-page .evaluation-shortcuts .tender-action { min-height: 44px; padding-block: 4px; }
+.app-shell .evaluation-page .supplier-summary { padding-block: 14px; }
+.app-shell .supplier-label { margin-bottom: 6px; }
+.app-shell .evaluation-page .compliance-number { margin-top: 10px; }
+.app-shell .compliance-track { margin-block: 10px; }
+.app-shell .supplier-document-counts { margin-top: 10px; padding-block: 8px; }
+.app-shell .evaluation-page .supplier-summary dl { margin-top: 10px; }
+.app-shell .evaluation-page .supplier-summary dt { margin-top: 10px; }
+.app-shell .evaluation-page .supplier-summary dd { margin-top: 3px; }
+.app-shell :is(.sealed-note, .supplier-history, .supplier-exclusions) { margin-top: 12px; padding-top: 10px; }
+.app-shell .supplier-open { margin-top: 10px; }
+.app-shell .summary-source { min-height: 44px; padding-block: 8px; gap: 4px; }
+.app-shell .evaluation-page .category-overview { padding-block: 12px; }
+.app-shell .category-overview-heading { gap: 6px 12px; }
+.app-shell .category-disclosure { margin-block: 6px 8px; }
+.app-shell .category-bar-row { min-height: 55px; padding-block: 7px; }
+.app-shell .category-detail { margin-top: 3px; }
+.app-shell .evaluation-page .filter-panel { padding-block: 10px; margin-bottom: 8px; }
+.app-shell .evaluation-page .finding-card { margin-bottom: 8px; }
+.app-shell .evaluation-page .finding-main { padding-block: 12px; }
+.app-shell .evaluation-page .category-evidence-panel .finding-main { padding: 0; }
+.app-shell :is(.finding-description, .finding-evidence) { padding-block: 10px; }
+.app-shell .finding-main h3 { margin-bottom: 6px; }
+.app-shell .finding-meta { margin-bottom: 6px; }
+.app-shell .finding-source { margin-top: 6px; padding-block: 6px; }
+.app-shell .review-form summary { padding-block: 6px; }
+.app-shell .review-form[open] summary { margin-bottom: 8px; }
+.app-shell .review-fields { gap: 8px; padding-bottom: 10px; }
+.app-shell .evaluation-page .summary-counts { margin-block: 10px; padding-block: 10px; }
+.app-shell .evaluation-page .compliance-matrix-panel { padding-top: 6px; }
+.app-shell .evaluation-page .compliance-matrix-panel .summary-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+.app-shell .evaluation-page .compliance-matrix-panel .summary-counts > button {
+  --count-ink: #166399;
+  --count-tint: #e5f2fc;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--eval-line);
+  border-radius: 8px;
+  background: var(--theme-page, #f6f9fc);
+  color: var(--theme-text, #182330);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.app-shell .evaluation-page .compliance-matrix-panel .summary-counts > button[aria-pressed="true"] {
+  border-color: var(--theme-primary, #0078bf);
+  box-shadow: inset 0 0 0 1px var(--theme-primary, #0078bf);
+}
+.app-shell .evaluation-page .compliance-matrix-panel .summary-counts > button:focus-visible {
+  outline: 2px solid var(--theme-primary, #0078bf);
+  outline-offset: 3px;
+}
+.app-shell .evaluation-page .compliance-matrix-panel .summary-counts .matrix-count-qualified {
+  --count-ink: #24633f;
+  --count-tint: #e6f4eb;
+}
+.app-shell .evaluation-page .compliance-matrix-panel .summary-counts .matrix-count-review {
+  --count-ink: #805609;
+  --count-tint: #fff2d6;
+}
+.app-shell .evaluation-page .compliance-matrix-panel .summary-counts .matrix-count-disqualified {
+  --count-ink: #a0363d;
+  --count-tint: #fcebed;
+}
+.app-shell .evaluation-page .compliance-matrix-panel .summary-counts strong {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 36px;
+  height: 34px;
+  padding-inline: 6px;
+  border-radius: 6px;
+  background: var(--count-tint);
+  color: var(--count-ink);
+  font-size: 22px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 900px) {
+  .app-shell .evaluation-page .compliance-matrix-panel .summary-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .app-shell .evaluation-page .compliance-matrix-panel .summary-counts { grid-template-columns: 1fr; }
+}
+.app-shell .evaluation-page .category-list li { padding-block: 8px; }
+
+/* Drafting, document selection and review use the same compact rhythm. */
+.app-shell .context-nav { margin-block: 0 10px; padding-block: 4px; }
+.app-shell .draft-steps { padding-block: 12px; }
+.app-shell .draft-steps h2 { margin-bottom: 10px; }
+.app-shell .draft-steps ol { gap: 4px; }
+.app-shell .draft-steps button { padding-block: 6px; }
+.app-shell .draft-steps > p { margin-top: 12px; }
+.app-shell .form-stack { gap: 12px; margin-top: 12px; }
+.app-shell .check-label { min-height: 44px; padding-block: 6px; }
+.app-shell .clause { padding-block: 10px; }
+.app-shell .clause p { margin-block: 6px; }
+.app-shell .step-actions { margin-top: 10px; }
+.app-shell .drafting-assistant .example-button { padding-block: 8px; margin-block: 8px; }
+.app-shell .requirement-list { margin-block: 10px; }
+.app-shell .requirement-list li { padding-block: 8px; }
+.app-shell .document-row { margin-block: 10px; padding-block: 10px; }
+.app-shell .simple-stats > div { padding-block: 10px; }
+.app-shell .file-controls { margin-block: 12px; gap: 12px; }
+.app-shell .file-picker { padding-block: 12px; gap: 8px; }
+.app-shell .selected-files li { padding-block: 8px; }
+.app-shell .next-step { padding-block: 10px; margin-top: 12px; }
+.app-shell .review-heading { margin-bottom: 8px; }
+.app-shell .review-setup form { gap: 10px; }
+.app-shell .review-tender-context { gap: 6px; }
+.app-shell .review-file-selection { gap: 6px; margin-top: 8px; }
+.app-shell .review-picker { padding-block: 12px; gap: 8px; }
+.app-shell .review-file-list li { padding-block: 6px; }
+.app-shell .review-bidder { margin-top: 10px; padding-top: 10px; }
+.app-shell .review-bidder label { gap: 6px; }
+.app-shell .review-empty { gap: 8px; padding-top: 12px; }
+.app-shell :is(.chat-answer, .chat-question) { padding-block: 12px; margin-top: 10px; }
+.app-shell .chat-answer p { margin-block: 8px; }
+
+/* Source previews and sign-in stay readable on short screens as well. */
+.modal { padding-block: 16px; }
+.modal > .section-heading { margin-bottom: 10px; padding-bottom: 8px; }
+.modal :is(h3, p) { margin-top: 10px; }
+.modal .sample-paper { padding-block: 18px; margin-block: 12px; }
+.modal blockquote { margin-block: 14px; line-height: 1.6; }
+.signin-page .signin-footer { padding-block: 10px; }
+
+@media (min-width: 1024px) {
+  /* 55 layout pixels retain a 44px target at the existing .8 zoom. */
+  .app-shell .evaluation-shortcuts .tender-action,
+  .app-shell .summary-source, .app-shell .check-label,
+  .app-shell .source-link { min-height: 55px; }
+  .app-shell .file-picker input::file-selector-button { min-height: 55px; }
+}
+@media (max-width: 650px) {
+  .app-shell .header-inner { padding-block: 8px; }
+  .app-shell .tender-kpi { padding-block: 12px; }
+}

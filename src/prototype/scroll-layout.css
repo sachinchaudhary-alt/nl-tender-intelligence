@@ -1,0 +1,169 @@
+/* Keep workspace context in place; only the working records scroll.
+   Short/narrow viewports retain document scrolling so controls stay reachable. */
+:root,
+:root * {
+  scrollbar-width: thin;
+  scrollbar-color: #9bafc2 transparent;
+}
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: #9bafc2; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+::-webkit-scrollbar-button { display: none; }
+@media (forced-colors: active) {
+  :root, :root * { scrollbar-color: auto; }
+}
+
+.app-shell .table-scroll {
+  overflow: auto;
+  max-height: 65svh;
+  overscroll-behavior: contain;
+  scroll-padding-block: 64px 12px;
+}
+.app-shell .table-scroll thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+/* Give records the available space without shrinking reading text or targets. */
+.app-shell .main-container { padding-bottom: 10px; }
+.app-shell :is(.tender-panel, .decision-panel) { padding-block: 12px 8px; }
+.app-shell :is(.tender-panel, .decision-panel) > .section-heading {
+  padding-bottom: 10px;
+  gap: 10px 20px;
+}
+.app-shell .tender-kpis { margin-bottom: 14px; }
+.app-shell .table-scroll th { padding-block: 7px; line-height: 1.5; }
+.app-shell .table-scroll td { padding-block: 4px; line-height: 1.5; }
+.app-shell .table-scroll .status { padding-block: 3px; }
+.app-shell :is(.selected-files, .review-file-list) {
+  max-height: 40svh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 1024px) and (min-height: 650px) {
+  /* The root uses .8 layout zoom: 125svh renders as one viewport. */
+  .app-shell {
+    height: 125svh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .app-shell > :is(.site-header, .prototype-note, footer) { flex: none; }
+  .app-shell .main-container {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    margin-block: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .app-shell .main-container > * { flex-shrink: 0; }
+  .app-shell :is(.tender-home, .decision-trail, .evaluation-page, .review-setup) {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-shell :is(.tender-home, .decision-trail, .evaluation-page, .review-setup) > * { flex-shrink: 0; }
+  .app-shell :is(.tender-panel, .decision-panel),
+  .app-shell .evaluation-page > .panel:has(.table-scroll) {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-shell :is(.tender-panel, .decision-panel) > *,
+  .app-shell .evaluation-page > .panel:has(.table-scroll) > * { flex-shrink: 0; }
+  .app-shell :is(.tender-panel, .decision-panel, .evaluation-page > .panel) > .table-scroll {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+  }
+  .app-shell .evaluation-page > .evaluation-layout {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .app-shell .evaluation-layout > :is(.supplier-summary, .evaluation-content) {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .app-shell .evaluation-content .category-overview {
+    height: 100%;
+    min-height: 0;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-shell .category-overview > * { flex-shrink: 0; }
+  .app-shell .category-overview > .category-bars {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .app-shell .evaluation-page > .panel:not(:has(.table-scroll)) {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+  .app-shell .review-setup > form {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .app-shell .review-columns {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .app-shell .review-columns > section {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .app-shell[data-page="draft"] .draft-layout,
+  .app-shell[data-page="documents"] .documents-layout {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .app-shell :is(.draft-layout, .documents-layout) > * {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .app-shell .draft-layout { grid-template-columns: 200px minmax(0, 1fr) 260px; }
+  .app-shell .drafting-assistant { grid-column: auto; }
+  .app-shell .draft-content { display: flex; flex-direction: column; }
+  .app-shell .draft-content > .panel { min-height: 0; overflow: auto; }
+  .app-shell .step-actions { flex-shrink: 0; }
+}
+
+/* Shared top band: every table page starts its card at the same height as the Tenders stage tiles,
+   so switching pages never moves the table. Content is centred inside the band (no extra rows). */
+.app-shell .page-band { min-height: 129.6px; margin-bottom: 10px; display: flex; flex-direction: column; justify-content: center; }
+.app-shell .page-band-title { margin: 0; text-align: center; font-size: 24px; }
+
+/* Shared top band: every table page starts its card at the same height as the Tenders stage tiles,
+   so switching pages never moves the table. Content is centred inside the band (no extra rows). */
+.app-shell .page-band { min-height: 129.6px; margin-bottom: 10px; display: flex; flex-direction: column; justify-content: center; }
+.app-shell .page-band-title { margin: 0; text-align: center; font-size: 24px; }
+
+/* Decision trail: label beside the search box so its table header sits where Tenders' does. */
+@media (min-width: 701px) {
+  .app-shell .decision-search { display: flex; align-items: center; gap: 10px; width: 480px; }
+  .app-shell .decision-search > label { margin: 0; white-space: nowrap; }
+  .app-shell .decision-search .search { flex: 1; }
+}
+/* Fine alignment so the column headings land at the same height on every table page (desktop). */
+@media (min-width: 1024px) {
+  .app-shell .decision-panel > .section-heading { margin-bottom: -4px; }
+  .app-shell .evaluation-page .bidder-table-top { margin-bottom: 2px; }
+}
+@media (min-width: 1024px) { .app-shell .live-documents .tender-panel > .section-heading { margin-bottom: 1.5px; } }

@@ -1,0 +1,32 @@
+.app-shell .evaluation-simple .requirement-item .review-form { width: 100%; margin-left: 0; }
+.decision-editor { display: grid; grid-template-columns: minmax(0, 1fr) 160px; align-items: start; gap: 10px 16px; min-width: 0; }
+.decision-options { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; border: 0; min-width: 0; }
+.decision-option { position: relative; cursor: pointer; display: flex; }
+.app-shell .decision-option input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; padding: 0; }
+.decision-option > span { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid var(--theme-border, var(--eval-line)); border-radius: 999px; background: var(--theme-surface, white); color: var(--review-text); font-weight: 400; transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease; }
+.decision-option:hover > span { background: var(--theme-blue-hover, #f0f9fd); border-color: var(--theme-secondary, #b5d8e9); }
+.decision-option { --decision-color: #64748b; }
+.decision-option[data-result="Met"] { --decision-color: #238456; }
+.decision-option[data-result="Partly met"], .decision-option[data-result="Review"] { --decision-color: #976314; }
+.decision-option[data-result="Not met"] { --decision-color: #c53e52; }
+.decision-option[data-result="Not found"] { --decision-color: #8261a6; }
+.decision-option i { width: 10px; height: 10px; border-radius: 50%; background: var(--decision-color); flex-shrink: 0; }
+.decision-option input:checked + span { border-color: var(--theme-primary, #027cc5); background: var(--theme-blue-soft, #eaf5fc); color: var(--theme-blue-text, #005c93); font-weight: 500; }
+.decision-option input:focus-visible + span { outline: 3px solid var(--review-primary); outline-offset: 2px; z-index: 1; }
+.decision-reason { display: block; min-width: 0; }
+.decision-reason input { width: 100%; min-width: 0; }
+.decision-editor .decision-evidence, .decision-editor .decision-save { width: 100%; justify-self: stretch; }
+.decision-editor .decision-evidence { border-radius: 999px; }
+.decision-feedback { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) {
+  .decision-option > span { transition: none; }
+}
+@media (min-width: 1024px) {
+  .decision-option > span { min-height: 55px; }
+}
+@media (max-width: 600px) {
+  .decision-editor { grid-template-columns: minmax(0, 1fr); }
+  .decision-editor .decision-evidence { grid-row: 3; }
+  .decision-option { flex: 1 0 auto; }
+  .decision-option > span { width: 100%; }
+}

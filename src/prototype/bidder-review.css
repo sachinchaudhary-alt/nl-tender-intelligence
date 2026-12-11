@@ -1,0 +1,110 @@
+/* Table-first bidder review. Shared tokens keep theme changes color-only. */
+.app-shell .bidder-review-page .evaluation-heading { margin-bottom: 2px; }
+.app-shell .bidder-review-page .bidder-table-panel { padding-block: 4px 8px; }
+.bidder-table-top { display: grid; grid-template-columns: minmax(220px, .85fr) minmax(0, 4fr); align-items: start; gap: 8px 20px; }
+.bidder-table-top .bidder-table-heading { display: flex; justify-content: flex-start; align-self: stretch; margin-bottom: 6px; }
+.bidder-table-top .bidder-table-heading h2 { justify-content: flex-start; text-align: left; }
+.bidder-pagination .bidder-table-result { flex: 1 1 300px; justify-content: flex-start; gap: 0 12px; margin: 0; }
+.bidder-pagination .bidder-table-result p { margin: 0; }
+.bidder-pagination .bidder-table-result .text-button { padding-inline: 0; }
+.bidder-table-heading h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+.bidder-table-heading h2 > span { font-weight: 400; }
+.bidder-table-heading .bidder-table-result { margin: 0; }
+.app-shell .bidder-review-page .bidder-table-controls { margin-top: 0; margin-bottom: 6px; gap: 10px; }
+.app-shell .bidder-review-page .bidder-table-controls > label { gap: 3px; }
+.bidder-table-controls .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#bidder-matrix-records:focus-visible { outline: 2px solid var(--review-primary); outline-offset: 2px; }
+.bidder-review-page .bidder-view-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 10px; }
+.bidder-view-nav > .text-button { margin-left: auto; }
+.bidder-view-nav .button[aria-pressed="true"] { background: var(--review-soft); color: var(--review-primary); }
+.selected-bidder-heading { font-size: 21px; }
+.selected-bidder-heading > span { font-size: 16px; font-weight: 400; color: var(--review-muted); }
+.selected-bidder-heading:focus { outline: none; }
+.bidder-table-heading, .bidder-table-result, .bidder-pagination, .compliance-overview-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.bidder-table-heading h2 { font-size: 21px; }
+.bidder-table-heading p { margin-top: 4px; }
+.bidder-table-controls { display: grid; grid-template-columns: minmax(220px, 1.3fr) minmax(170px, .8fr) minmax(230px, 1fr) minmax(250px, 1.1fr); gap: 12px; margin-top: 14px; }
+.bidder-table-controls > label { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.bidder-table-controls select, .bidder-table-controls .search { width: 100%; min-width: 0; }
+.bidder-table-controls .search { display: flex; align-items: center; gap: 8px; }
+.bidder-table-controls .search input { width: 100%; min-width: 0; }
+.bidder-table-controls .search > svg { flex-shrink: 0; }
+.bidder-table-result { margin-block: 5px; color: var(--review-muted); }
+.bidder-review-table { min-width: 1080px; width: 100%; }
+html .app-shell .bidder-review-page .bidder-review-table tbody th { background: transparent; color: var(--review-text); font-weight: 500; }
+.bidder-table-hint { margin-bottom: 8px; }
+.bidder-review-table td, .bidder-review-table th { vertical-align: middle; }
+.table-cell-note { display: block; font-size: 16px; color: var(--review-muted); margin-top: 3px; }
+.bidder-review-table .bidder-name { padding-inline: 0; text-align: left; font-weight: 500; }
+.bidder-review-table .last-selected-bidder { background: var(--review-soft); }
+.attention-fail { color: var(--theme-red-text, #ad302d); font-weight: 500; }
+.app-shell .bidder-review-page .bidder-pagination { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--eval-line); padding-top: 2px; margin-top: 2px; gap: 2px 12px; }
+.app-shell .bidder-pagination > label { display: flex; flex-direction: row; align-items: center; flex: 0 0 auto; gap: 8px; margin: 0; white-space: nowrap; }
+.app-shell .bidder-pagination > label select { width: 80px; padding: 6px 10px; }
+.app-shell .bidder-pagination .actions { align-items: center; flex-wrap: nowrap; gap: 8px; margin: 0; white-space: nowrap; }
+.app-shell .bidder-pagination :is(.button, .text-button) { padding: 6px 12px; }
+.app-shell .bidder-pagination .bidder-table-result { gap: 0 8px; }
+.bidder-table-empty { padding: 28px 16px; text-align: center; }
+.bidder-table-empty p { margin-block: 8px 14px; color: var(--review-muted); }
+.compliance-overview { margin-bottom: 8px; }
+.compliance-overview-heading { margin-bottom: 10px; }
+.compliance-overview h2 { font-size: 21px; }
+.attention-summary { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; margin-bottom: 12px; border: 1px solid var(--eval-line); border-radius: 10px; color: var(--review-text); background: var(--review-soft); }
+.attention-summary > svg { flex-shrink: 0; margin-top: 2px; color: var(--review-primary); }
+.compliance-topic-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.compliance-topic { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 14px; border: 1px solid var(--eval-line); border-top: 3px solid var(--topic-color); border-radius: 12px; background: var(--review-surface); color: var(--review-text); }
+.topic-met { --topic-color: var(--theme-green-text, #2e7d42); }
+.topic-fail { --topic-color: var(--theme-red-text, #ad302d); }
+.topic-review { --topic-color: var(--theme-amber-text, #94640b); }
+.topic-unavailable { --topic-color: var(--review-muted); }
+.compliance-topic-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.compliance-topic h3 { font-size: 18px; }
+.compliance-topic .status { white-space: normal; }
+.topic-requirement > summary { min-height: 55px; display: flex; align-items: center; cursor: pointer; color: var(--review-primary); gap: 8px; }
+.topic-requirement > summary::after { content: '+'; margin-left: auto; }
+.topic-requirement[open] > summary::after { content: '-'; }
+.topic-requirement p { margin-block: 6px; }
+.topic-response { overflow-wrap: anywhere; }
+.topic-response > strong { display: block; font-weight: 500; margin-bottom: 4px; }
+.topic-source { overflow-wrap: anywhere; }
+.compliance-topic .button { margin-top: auto; align-self: flex-start; }
+.bidder-review-page :is(.compliance-topic summary, .bidder-name):focus-visible { outline: 3px solid var(--review-primary); outline-offset: 2px; }
+/* Supplier summaries stay visible; overview and requirement records share one scroll. */
+@media (min-width: 1024px) and (min-height: 650px) {
+  .app-shell .bidder-review-page .evaluation-content { overflow: auto; scroll-padding-block: 12px; }
+  .app-shell .bidder-review-page .supplier-workbench { height: auto; }
+  .bidder-review-page .category-choices { max-height: 620px; overflow: auto; }
+  .bidder-review-page .requirement-records { overflow: visible; }
+}
+@media (max-width: 1350px) {
+  .bidder-table-top { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .bidder-table-top .bidder-table-heading { display: flex; }
+  .compliance-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bidder-table-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .compliance-topic-grid, .bidder-table-controls { grid-template-columns: minmax(0, 1fr); }
+  .bidder-table-controls { margin-top: 10px; }
+  .app-shell .bidder-pagination .bidder-table-result { flex-basis: 100%; }
+  .app-shell .bidder-pagination > .actions { flex-wrap: wrap; }
+  .topic-requirement > summary { min-height: 44px; }
+}
+/* De-cluttered Supplier 360: counts first, details on demand. Tokens only, so themes stay color-only. */
+.attention-stats { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; padding: 0; }
+.attention-stats li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--eval-line); border-left: 4px solid var(--stat-color); border-radius: 10px; background: var(--review-surface); }
+.attention-stats strong { font-size: 32px; line-height: 1; font-weight: 600; color: var(--stat-color); }
+.attention-stats span { display: flex; flex-direction: column; font-weight: 500; color: var(--review-text); }
+.attention-stats small { font-size: 16px; font-weight: 400; color: var(--review-muted); }
+.stat-fail { --stat-color: var(--theme-red-text, #ad302d); }
+.stat-review { --stat-color: var(--theme-amber-text, #94640b); }
+.stat-met { --stat-color: var(--theme-green-text, #2e7d42); }
+.topic-grid-title { font-size: 18px; margin: 0 0 8px; }
+.topic-grid-title .small { font-weight: 400; margin-left: 8px; }
+.compliance-topic-grid { align-items: stretch; }
+.compliance-topic-heading { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+.compliance-topic > .topic-response { margin: 0; }
+.supplier-facts { display: grid; gap: 10px; margin: 14px 0 0; }
+.supplier-facts > div { display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 1px solid var(--eval-line); }
+.supplier-facts dt { color: var(--review-muted); }
+.supplier-facts dd { margin: 0; font-weight: 500; color: var(--review-text); }
+@media (max-width: 650px) { .attention-stats { grid-template-columns: minmax(0, 1fr); } }

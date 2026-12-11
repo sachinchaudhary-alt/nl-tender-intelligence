@@ -1,0 +1,66 @@
+/* Shared geometry for both themes. Side cards follow their content, while
+   longer drafting steps scroll above the always-available navigation. */
+.app-shell .draft-layout {
+  grid-template-columns: minmax(240px, 18fr) minmax(0, 57fr) minmax(300px, 25fr);
+  gap: 16px;
+  align-items: start;
+}
+.app-shell .draft-layout > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.app-shell .draft-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.app-shell .draft-step-body { min-width: 0; }
+.app-shell .draft-step-body > h2 { margin-bottom: 10px; }
+.app-shell .draft-steps button { align-items: center; }
+.app-shell .draft-steps .step-number { flex-shrink: 0; }
+.app-shell .drafting-assistant { grid-column: auto; }
+.app-shell .drafting-assistant h2 { display: flex; align-items: center; gap: 8px; }
+.app-shell .drafting-assistant h2 > svg { flex-shrink: 0; }
+.app-shell .draft-content .step-actions {
+  flex: none;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.app-shell .draft-content :is(input:not([type="checkbox"]), .form-stack > label) {
+  min-width: 0;
+  width: 100%;
+}
+.app-shell .draft-step-body .source-link { max-width: 100%; white-space: normal; }
+
+@media (min-width: 1024px) and (min-height: 650px) {
+  .app-shell[data-page="draft"] .draft-layout { align-items: start; }
+  .app-shell .draft-layout > * { max-height: 100%; }
+  .app-shell .draft-layout > .draft-content { overflow: hidden; }
+  .app-shell .draft-step-body {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  .app-shell .draft-content > .error { flex-shrink: 0; }
+}
+
+@media (min-width: 761px) and (max-width: 1023px) {
+  .app-shell .draft-layout { grid-template-columns: 240px minmax(0, 1fr); }
+  .app-shell .drafting-assistant { grid-column: 2; }
+  .app-shell .draft-steps { grid-row: 1 / span 2; }
+}
+
+@media (max-width: 760px) {
+  .app-shell .draft-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .app-shell .draft-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-shell .draft-layout > * { max-height: none; }
+}
+
+@media (max-width: 420px) {
+  .app-shell .draft-steps ol { grid-template-columns: minmax(0, 1fr); }
+  .app-shell .draft-content .step-actions { flex-wrap: wrap; }
+  .app-shell .draft-content .step-actions > .button { flex: 1 1 auto; }
+}

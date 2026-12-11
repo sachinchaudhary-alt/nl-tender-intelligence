@@ -1,0 +1,7 @@
+/* Icon-only actions: visible icon, accessible name via aria-label, tooltip via title. */
+.app-shell .button.icon-only, .button.icon-only, .ask-ai-widget .button.icon-only {
+  width: 44px; min-width: 44px; min-height: 44px; padding: 0; justify-content: center; gap: 0; flex: 0 0 auto;
+}
+.button.icon-only[data-loading="true"] svg { animation: icon-spin 1s linear infinite; }
+@keyframes icon-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .button.icon-only[data-loading="true"] svg { animation: none; } }

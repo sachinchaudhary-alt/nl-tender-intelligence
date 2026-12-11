@@ -1,40 +1,33 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { AppLayout } from '@/components/layout/AppLayout';
-import { AppStateProvider } from '@/hooks/useAppState';
-import { Overview } from '@/pages/Overview/Overview';
-import { TenderWorkspace } from '@/pages/TenderWorkspace/TenderWorkspace';
-import { ComplianceMatrix } from '@/pages/ComplianceMatrix/ComplianceMatrix';
-import { Supplier360 } from '@/pages/Supplier360/Supplier360';
-import { EvidenceMapping } from '@/pages/EvidenceMapping/EvidenceMapping';
-import { EvaluationCopilot } from '@/pages/EvaluationCopilot/EvaluationCopilot';
-import { DocumentsEvidence } from '@/pages/DocumentsEvidence/DocumentsEvidence';
-import { SupplierIntelligence } from '@/pages/SupplierIntelligence/SupplierIntelligence';
-import { EvaluationHistory } from '@/pages/EvaluationHistory/EvaluationHistory';
-import { Settings } from '@/pages/Settings/Settings';
-import { AccessManagement } from '@/pages/AccessManagement/AccessManagement';
-import { AuditLogs } from '@/pages/AuditLogs/AuditLogs';
-
+﻿import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { PrototypeProvider } from "./prototype/State";
+import { Shell, SignIn, TenderHome, AuditTrail } from "./prototype/Workspace";
+import { DraftTender } from "./prototype/DraftTender";
+import { Documents } from "./prototype/Documents";
+import { EvidenceSource } from "./prototype/EvidenceSource";
+import { Evaluation } from "./prototype/Evaluation";
+import { ReviewEvaluation } from "./prototype/ReviewEvaluation";
+import { ThemeProvider } from "./prototype/Theme";
+import { LiveTenderDocuments, LiveDemoEvaluation } from "./prototype/LiveTenders";
 export default function App() {
   return (
-    <AppStateProvider>
+    <ThemeProvider><PrototypeProvider>
       <BrowserRouter>
         <Routes>
-          <Route element={<AppLayout />}>
-            <Route path="/" element={<Overview />} />
-            <Route path="/workspace" element={<TenderWorkspace />} />
-            <Route path="/evaluation/compliance-matrix" element={<ComplianceMatrix />} />
-            <Route path="/evaluation/supplier-360" element={<Supplier360 />} />
-            <Route path="/evaluation/evidence-mapping" element={<EvidenceMapping />} />
-            <Route path="/copilot" element={<EvaluationCopilot />} />
-            <Route path="/documents" element={<DocumentsEvidence />} />
-            <Route path="/suppliers" element={<SupplierIntelligence />} />
-            <Route path="/history" element={<EvaluationHistory />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="/access" element={<AccessManagement />} />
-            <Route path="/audit-logs" element={<AuditLogs />} />
+          <Route path="/tenders/:id/evidence/:findingId" element={<EvidenceSource />} />
+          <Route path="/sign-in" element={<SignIn />} />
+          <Route element={<Shell />}>
+            <Route path="/tenders" element={<TenderHome />} />
+            <Route path="/live-tenders/:id/documents" element={<LiveTenderDocuments />} />
+            <Route path="/live-tenders/:id/demo-evaluation" element={<LiveDemoEvaluation />} />
+            <Route path="/review-evaluation" element={<ReviewEvaluation />} />
+            <Route path="/tenders/:id/draft" element={<DraftTender />} />
+            <Route path="/tenders/:id/documents" element={<Documents />} />
+            <Route path="/tenders/:id/evaluation" element={<Evaluation />} />
+            <Route path="/audit" element={<AuditTrail />} />
           </Route>
+          <Route path="*" element={<Navigate to="/tenders" replace />} />
         </Routes>
       </BrowserRouter>
-    </AppStateProvider>
+    </PrototypeProvider></ThemeProvider>
   );
 }
