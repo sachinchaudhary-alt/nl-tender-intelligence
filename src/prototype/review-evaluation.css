@@ -41,3 +41,53 @@
   .review-picker { padding: 14px; }
   .review-submit > .button { width: 100%; }
 }
+
+/* Tender-first intake: explicit selection, compact bidder queue and one editor. */
+.review-selected-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; border-left: 3px solid var(--theme-primary, #0078bf); padding-left: 10px; }
+.review-selected-context > strong { min-width: 0; overflow-wrap: anywhere; }
+.review-setup .review-tender-context { padding-block: 10px; gap: 6px; }
+.review-tender-context > .section-heading { margin: 0; gap: 8px; }
+.review-tender-context > .review-tender-heading { flex-wrap: wrap; align-items: center; }
+.review-tender-heading > h2, .review-tender-heading > .button { flex-shrink: 0; }
+.review-tender-heading > .review-selected-context { flex: 1; min-width: min(100%, 280px); }
+.review-tender-finder { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 12px; }
+.review-tender-finder > :is(p, ul) { grid-column: 1 / -1; }
+.review-tender-matches { list-style: none; margin: 0; padding: 0; max-height: 140px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+.review-tender-result { width: 100%; min-height: 55px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--border); text-align: left; background: var(--theme-surface, white); color: var(--theme-text, #182b42); }
+.review-tender-result > span { min-width: 0; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.review-tender-result > span > span { color: var(--theme-muted, #566477); }
+.review-tender-result > svg { flex-shrink: 0; }
+.review-tender-result:hover, .review-tender-result[aria-pressed="true"], .review-bidder-list tr[data-selected="true"], .review-result-queue tr[data-selected="true"] { background: var(--theme-blue-soft, #eaf5fc); }
+.review-no-tender { display: flex; align-items: center; gap: 12px; align-self: start; }
+.review-bidder-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: 8px; }
+.review-bidder-list, .review-result-queue { overflow: auto; max-height: 220px; border: 1px solid var(--border); border-radius: 8px; }
+.review-bidder-list table, .review-result-queue table { min-width: 490px; width: 100%; }
+.review-setup :is(.review-bidder-list, .review-result-queue) thead { position: sticky; top: 0; z-index: 1; background: var(--theme-surface, white); }
+.review-setup :is(.review-bidder-list, .review-result-queue) th { text-align: left; }
+.review-setup :is(.review-bidder-list, .review-result-queue) tbody th { background: transparent; font-weight: 400; }
+.review-setup :is(.review-bidder-list, .review-result-queue) .text-button { text-align: left; padding-inline: 0; }
+.review-list-empty { padding: 10px; color: var(--theme-muted, #566477); }
+.review-active-bidder { padding-top: 10px; margin-top: 8px; border-top: 1px solid var(--border); }
+.review-active-bidder > label { display: grid; gap: 6px; }
+.review-source-files { margin-top: 10px; }
+.review-source-files .check-label { display: flex; gap: 10px; margin-block: 6px; }
+.review-source-files .check-label span { overflow-wrap: anywhere; min-width: 0; }
+.review-setup .review-source-files input { width: 20px; height: 20px; min-height: 20px; flex: 0 0 auto; }
+.review-results details { margin-top: 10px; }
+.review-results summary { min-height: 55px; display: flex; align-items: center; cursor: pointer; color: var(--theme-primary, #0078bf); }
+.review-results .review-pending-areas { width: 100%; margin-top: 10px; }
+.review-results .review-pending-areas th { text-align: left; }
+@media (min-width: 1024px) and (min-height: 650px) {
+  .app-shell .review-intake > form { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .app-shell .review-intake > form:has(.review-tender-finder) { overflow: auto; grid-template-rows: auto auto auto; align-content: start; }
+  .app-shell .review-intake > form:has(.review-tender-finder) .review-columns > section { max-height: 60svh; }
+  .app-shell .review-results > .review-columns { flex-shrink: 1; }
+  .review-results .review-result-queue { max-height: none; }
+}
+@media (max-width: 760px) {
+  .review-tender-finder { grid-template-columns: minmax(0, 1fr); }
+  .review-tender-result > span { display: block; }
+  .review-tender-result > span > span { display: block; margin-top: 2px; }
+  .review-bidder-controls { grid-template-columns: 1fr; }
+  .review-results summary, .review-tender-result { min-height: 44px; }
+}

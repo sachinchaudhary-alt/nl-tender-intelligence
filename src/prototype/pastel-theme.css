@@ -91,10 +91,10 @@ html[data-theme="pastel"] .kpi-insight[data-tone="success"] { background: var(--
 html[data-theme="pastel"] .kpi-insight[data-tone="danger"] { background: var(--theme-danger); color: var(--theme-red-text); }
 html[data-theme="pastel"] .kpi-insight[data-tone="neutral"] { background: #ffffff80; color: var(--theme-muted); }
 
-/* Register, evidence tables, decision trail and reusable semantic badges. */
-html[data-theme="pastel"] :is(th, .tender-home th, .decision-panel th, .evaluation-page th) { background: #edf2f8; color: var(--theme-navy); border-color: var(--theme-border); }
+/* Register, evidence tables and reusable semantic badges. */
+html[data-theme="pastel"] :is(th, .tender-home th, .evaluation-page th) { background: #edf2f8; color: var(--theme-navy); border-color: var(--theme-border); }
 html[data-theme="pastel"] td { border-color: var(--theme-border); }
-html[data-theme="pastel"] :is(.tender-home, .decision-panel, .evaluation-page) tbody tr:is(:hover, :focus-within) { background: var(--theme-blue-hover); }
+html[data-theme="pastel"] :is(.tender-home, .evaluation-page) tbody tr:is(:hover, :focus-within) { background: var(--theme-blue-hover); }
 html[data-theme="pastel"] .register-file-icon { background: var(--theme-blue-soft); color: var(--theme-primary); }
 html[data-theme="pastel"] :is(.row-link, .source-link, .text-button) { color: var(--theme-blue-text); }
 html[data-theme="pastel"] .bidder-count { background: var(--theme-blue-soft); color: var(--theme-blue-text); }
@@ -133,11 +133,11 @@ html[data-theme="pastel"] :is(footer, .register-summary, .panel-foot, .context-l
    classic owns all geometry, typography, responsive rules and interactions. */
 html[data-theme="pastel"] :is(body, #root) { color: var(--theme-text); background-color: var(--theme-page); }
 html[data-theme="pastel"] :is(.modal, .tender-action, .draft-steps button, .example-button, .bidder-tile) { color: var(--theme-text); background-color: var(--theme-surface); border-color: var(--theme-border); }
-html[data-theme="pastel"] :is(.brand span, .register-filter, .decision-empty, .review-bidder, .review-file-list li, .sample-paper, .document-row, .clause, .selected-files li) { border-color: var(--theme-border); }
+html[data-theme="pastel"] :is(.brand span, .register-filter, .review-bidder, .review-file-list li, .sample-paper, .document-row, .clause, .selected-files li) { border-color: var(--theme-border); }
 html[data-theme="pastel"] :is(.page-title p, dd, .next-step p, .tender-action > span:last-child, .finding-facts dt, .supplier-history p, .supplier-document-counts, .evidence-context, .evaluation-page .evaluation-context, .category-legend > span, .category-disclosure, .category-evidence-heading p, .category-evidence-note, .category-evidence-empty p, .category-lock, .category-toggle, .summary-source, .review-search svg) { color: var(--theme-muted); }
 html[data-theme="pastel"] :is(.finding-facts dd, .summary-source strong, .category-name, .supplier-document-counts strong, .evaluation-page .bidder-tile strong) { color: var(--theme-navy); }
-html[data-theme="pastel"] :is(.evaluation-context svg, .review-columns h2 svg, .document-row > svg, .review-file-list li > svg, .finding-source > svg, .sealed-note > svg, .decision-panel h2 > svg, .decision-empty > svg, .account > svg) { color: var(--theme-primary); }
-html[data-theme="pastel"] :is(.activity-entry > svg, .decision-actor > svg, .summary-source-link, .review-form summary) { color: var(--theme-blue-text); }
+html[data-theme="pastel"] :is(.evaluation-context svg, .review-columns h2 svg, .document-row > svg, .review-file-list li > svg, .finding-source > svg, .sealed-note > svg, .account > svg) { color: var(--theme-primary); }
+html[data-theme="pastel"] :is(.summary-source-link, .review-form summary) { color: var(--theme-blue-text); }
 html[data-theme="pastel"] :is(.notice, .chat-answer, .saved-decision) { border-color: var(--theme-secondary); }
 html[data-theme="pastel"] .saved-decision { border-left-color: var(--theme-green-text); }
 html[data-theme="pastel"] :is(.source-link, .step-number, .simple-stats > div) { background: var(--theme-blue-soft); }

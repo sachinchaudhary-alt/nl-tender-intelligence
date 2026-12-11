@@ -21,6 +21,7 @@ import {
   Delete02Icon,
   Add01Icon,
   ListViewIcon,
+  GridViewIcon,
   Analytics01Icon,
   FolderOpenIcon,
 } from "@hugeicons/core-free-icons";
@@ -49,6 +50,7 @@ const icons: Record<string, IconSvgElement> = {
   remove: Delete02Icon,
   add: Add01Icon,
   list: ListViewIcon,
+  grid: GridViewIcon,
   analytics: Analytics01Icon,
   open: FolderOpenIcon,
 };

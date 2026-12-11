@@ -5,22 +5,25 @@ import { usePrototype } from "./StateContext";
 import { Evaluation } from "./Evaluation";
 import { Back, Icon, Modal, PageTitle, ScrollTable, Status, NavigationLink as Link } from "./UI";
 import "./live-tenders.css";
+import { TenderCards, TenderViewToggle } from "./TenderCards";
 
 function SourceLink() {
   return <a href="https://www.noidapower.com/tenders" target="_blank" rel="noopener noreferrer">NPCL source website</a>;
 }
 
 export function LiveTenderRegister({ onSample, onCreate }: { onSample: () => void; onCreate: () => void }) {
-  const { liveTenders: live, canEdit } = usePrototype();
+  const { liveTenders: live, canEdit, tenderView } = usePrototype();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [year, setYear] = useState("all");
   const years = [...new Set(live.items.map((t) => t.tender_date.slice(0, 4)).filter(Boolean))].sort().reverse();
   const filtered = live.items.filter((t) => (year === "all" || t.tender_date.startsWith(year)) && `${t.nitno} ${t.tender_desc}`.toLowerCase().includes(query.trim().toLowerCase()));
+  const emptyState = <div className="empty"><h3>{live.error ? "Live tenders unavailable" : "No matching tenders"}</h3><p>{live.error ? "Retry or open the NPCL source website." : "Try another search or year."}</p>{(query || year !== "all") && <button className="button" onClick={() => { setQuery(""); setYear("all"); }}>Clear filters</button>}</div>;
   return <section className="panel tender-panel" id="tender-register" aria-labelledby="live-register-heading">
     <div className="section-heading">
       <div><h2 id="live-register-heading">Live NPCL tenders</h2><p className="register-summary" role="status">{filtered.length} of {live.items.length} tenders · {live.updatedAt ? `Fetched ${live.updatedAt} IST` : "Public NPCL register"}</p></div>
       <div className="register-controls">
+        <TenderViewToggle />
         <Link className="button icon-only" to="/review-evaluation" aria-label="Review evaluation" title="Review evaluation"><Icon name="task" /></Link>
         <button className="button icon-only" onClick={onSample} aria-label="Sample workspace" title="Sample workspace"><Icon name="analytics" /></button>
         <button className="button icon-only" data-loading={live.loading} disabled={live.loading} onClick={() => void live.refresh()} aria-label={live.loading ? "Loading tenders" : "Refresh tenders"} title={live.loading ? "Loading…" : "Refresh"}><Icon name="refresh" /></button>
@@ -30,7 +33,11 @@ export function LiveTenderRegister({ onSample, onCreate }: { onSample: () => voi
       </div>
     </div>
     {live.error && <div className="notice" role="alert">{live.error} {live.items.length > 0 && "Showing the last fetched records."} <button className="button icon-only" disabled={live.loading} onClick={() => void live.refresh()} aria-label="Retry" title="Retry"><Icon name="refresh" /></button></div>}
-    {live.loading && !live.items.length ? <div className="empty" role="status">Loading tenders from NPCL…</div> : <ScrollTable label="Live NPCL tender register">
+    {live.loading && !live.items.length ? <div className="empty" role="status">Loading tenders from NPCL…</div> : tenderView === "cards" ? <TenderCards empty={emptyState} items={filtered.map((t) => ({
+      id: String(t.srno), title: t.tender_desc, reference: t.nitno, status: t.tender_status || "Unavailable",
+      details: [{ label: "Tender date", value: t.tender_date || "Unavailable" }, { label: "Valid to (source)", value: t.valid_to || "Unavailable" }, { label: "Documents", value: t.files.length }],
+      href: `/live-tenders/${t.srno}/documents`, action: "View documents",
+    }))} /> : <ScrollTable label="Live NPCL tender register">
       <table><thead><tr><th>Tender / NIT reference</th><th>Description</th><th>Tender date</th><th>Valid to (source)</th><th>Source status</th><th>Documents</th></tr></thead>
         <tbody>{filtered.map((t) => <tr key={t.srno} className="clickable-row" onClick={(e) => { if (!(e.target as HTMLElement).closest("a, button") && !window.getSelection()?.toString()) navigate(`/live-tenders/${t.srno}/documents`); }}>
           <td><strong>{t.nitno}</strong></td><td className="live-description">{t.tender_desc}</td><td>{t.tender_date || "Unavailable"}</td><td>{t.valid_to || "Unavailable"}</td>
@@ -38,7 +45,7 @@ export function LiveTenderRegister({ onSample, onCreate }: { onSample: () => voi
           <td><Link className="row-link" to={`/live-tenders/${t.srno}/documents`} aria-label={`View ${t.files.length} documents for ${t.nitno}`} title="View documents"><Icon name="folder" />{t.files.length}<Icon name="right" /></Link></td>
         </tr>)}</tbody>
       </table>
-      {!filtered.length && <div className="empty"><h3>{live.error ? "Live tenders unavailable" : "No matching tenders"}</h3><p>{live.error ? "Retry or open the NPCL source website." : "Try another search or year."}</p>{(query || year !== "all") && <button className="button" onClick={() => { setQuery(""); setYear("all"); }}>Clear filters</button>}</div>}
+      {!filtered.length && emptyState}
     </ScrollTable>}
   </section>;
 }
@@ -81,7 +88,7 @@ export function LiveTenderDocuments() {
   return <div className="live-documents">
     <div className="page-band tender-navigation-band"><div className="live-topbar"><Back>Live tenders</Back><PageTitle title={tender.nitno}>{tender.tender_desc}</PageTitle><Link className="button primary live-topbar-action" to={`/live-tenders/${tender.srno}/demo-evaluation`}><Icon name="analytics" />Open demo evaluation</Link></div></div>
     <section className="panel tender-panel">
-      <div className="section-heading"><div><h2>Tender documents</h2><p className="register-summary">{tender.files.length} attachments · Tender date: {tender.tender_date || "Unavailable"} · Valid to: {tender.valid_to || "Unavailable"}</p></div><div className="actions"><Status>{tender.tender_status || "Unavailable"}</Status></div></div>
+      <div className="section-heading"><div><h2>Tender documents</h2><p className="register-summary">{tender.files.length} attachments · Tender date: {tender.tender_date || "Unavailable"} · Valid to: {tender.valid_to || "Unavailable"}</p></div><div className="actions"><Status>{tender.tender_status || "Unavailable"}</Status><Link className="button" to={`/review-evaluation?tender=${encodeURIComponent(`live:${tender.srno}`)}`} data-help="Start a document-selection review for this live tender. Select public criteria references and add bidder files; no automated analysis is performed.">Review bidder submissions<Icon name="right" /></Link></div></div>
       {error && <p className="notice" role="alert">{error}</p>}
       {busy && <p role="status" className="live-source-note">Loading {busy}…</p>}
       <ScrollTable label={`Documents for ${tender.nitno}`}>

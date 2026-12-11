@@ -52,7 +52,7 @@ export function Evaluation({ tenderId, live }: { tenderId?: string; live?: LiveT
   const tableState: BidderTableState = {
     search: searchParams.get("q") ?? "",
     status: ["Qualified", "Review Needed", "Disqualified"].includes(searchParams.get("status") ?? "") ? searchParams.get("status")! : "All",
-    gap: ["Not met", "Needs review", "Missing evidence"].includes(searchParams.get("gap") ?? "") ? searchParams.get("gap")! : "All",
+    gap: ["Not met", "Needs review", "Missing evidence", "Financial concern", "Technical concern"].includes(searchParams.get("gap") ?? "") ? searchParams.get("gap")! : "All",
     sort: ["score-desc", "score-asc", "attention"].includes(searchParams.get("sort") ?? "") ? searchParams.get("sort")! : "name",
     page: Math.max(1, Math.floor(Number(searchParams.get("page")) || 1)),
     size: [25, 50, 100].includes(Number(searchParams.get("size"))) ? Number(searchParams.get("size")) : 25,
@@ -108,7 +108,7 @@ export function Evaluation({ tenderId, live }: { tenderId?: string; live?: LiveT
         </section>
       </>
     );
-  const chooseBidder = (bid: string) => {
+  const chooseBidder = (bid: string, finding?: Finding) => {
     setHasOpenedBidder(true);
     setSearchParams((current) => {
       const params = new URLSearchParams(current);
@@ -116,6 +116,8 @@ export function Evaluation({ tenderId, live }: { tenderId?: string; live?: LiveT
       params.set("view", "supplier");
       params.delete("category");
       params.delete("requirement");
+      params.delete("resultFilter");
+      if (finding) { params.set("category", finding.category); params.set("requirement", finding.id); }
       return params;
     });
   };
@@ -339,7 +341,6 @@ function FindingCard({
         at: new Date().toLocaleString("en-IN"),
       },
     ]);
-    s.log(`${bidder} · ${f.id}: ${result}. Reason: ${reason.trim()}`);
     setError("");
   };
   const locked = f.category === "Commercial Bid";
@@ -409,9 +410,9 @@ function FindingCard({
               <Icon name="search" />Evidence
             </a>
             <label className="decision-reason">
-              <span className="sr-only">Reason / clarification for {f.id}</span>
+              <span>Review note / exception reason</span>
               <input type="text" value={reason} onChange={(event) => { setReason(event.target.value); setError(""); }}
-                placeholder="Type the reason and press Enter, e.g. certificate on page 12, valid to 2027"
+                placeholder="State the gap, evidence or exception to be reviewed by the committee"
                 aria-invalid={!!error} aria-describedby={error ? `decision-error-${f.id}` : undefined} />
             </label>
             <button className="button primary decision-save" type="submit"

@@ -12,8 +12,7 @@ footer { padding-left: 24px; padding-right: 24px; }
 .tender-home .tender-panel table { min-width: 1160px; }
 .main-container.compact-top { padding-top: 16px; }
 .home-prototype-note { margin-bottom: 8px; }
-.tender-home > .sr-only,
-.decision-trail > .sr-only {
+.tender-home > .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -137,29 +136,6 @@ footer { padding-left: 24px; padding-right: 24px; }
 }
 
 /* Compact register actions and icon-led evaluation navigation. */
-.decision-panel { padding: 22px 24px 14px; border-color: #e0e6ed; border-radius: 12px; }
-.decision-panel .section-heading { align-items: center; flex-wrap: wrap; gap: 16px; padding-bottom: 18px; }
-.decision-panel h2, .decision-actor { display: flex; align-items: center; gap: 9px; }
-.decision-panel h2 svg { color: #0078bf; }
-.decision-search { width: 340px; max-width: 100%; }
-.decision-search > label { display: block; margin-bottom: 6px; font-weight: 600; }
-.decision-search .search { width: 100%; }
-.decision-panel table { min-width: 760px; table-layout: fixed; }
-.decision-panel th:first-child { width: 23%; }
-.decision-panel th:nth-child(2) { width: 21%; }
-.decision-panel th { background: #f5f8fa; color: #46596b; }
-.decision-panel td { padding-top: 18px; padding-bottom: 18px; vertical-align: top; }
-.decision-panel td:first-child { font-variant-numeric: tabular-nums; }
-.decision-actor svg { flex-shrink: 0; color: #566477; margin-top: 2px; }
-.decision-description { overflow-wrap: anywhere; }
-.decision-panel tbody tr:hover { background: #f8fbfd; }
-.decision-panel .panel-foot { margin-top: 0; padding-top: 16px; }
-.decision-empty { display: flex; align-items: center; flex-direction: column; gap: 12px; border-top: 1px solid #e5eaf0; }
-.decision-empty > svg { color: #0078bf; }
-@media (max-width: 650px) {
-  .decision-panel { padding: 18px 16px 14px; }
-  .decision-search { width: 100%; }
-}
 .register-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
 .tender-home .section-heading { align-items: flex-start; flex-wrap: wrap; }
 .create-options { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }

@@ -72,7 +72,6 @@ export function DraftTender() {
       return;
     }
     s.setDrafts((p) => ({ ...p, [id]: { ...p[id], submitted: true } }));
-    s.log(`${d.title}: draft sent for demo approval; nothing published`);
   };
   const approve = () => {
     if (s.role !== "Admin" || !ready || !d.submitted) return;
@@ -89,7 +88,6 @@ export function DraftTender() {
           : t,
       ),
     );
-    s.log(`${d.title}: demo approval recorded and requirement list frozen`);
   };
   return (
     <>
@@ -261,7 +259,6 @@ export function DraftTender() {
                         className={`button ${d.pbg === v ? "primary" : ""}`}
                         onClick={() => {
                           update({ pbg: v });
-                          s.log(`${d.title}: chose sample PBG ${v}%`);
                         }}
                       >
                         {v}% guarantee

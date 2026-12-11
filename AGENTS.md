@@ -623,3 +623,31 @@ the specific sizing and color choices below are not quoted PDF requirements.
   top band and reduce gaps above/below tender details to bring details and bidder
   records higher. This supersedes the fixed shared table-band height for Evaluation;
   retain navigation target sizes and identical spacing in both themes.
+
+- Decision trail removed on 11 December 2026 at the user's request: remove its
+  navigation, page, route, activity logging state/calls and dedicated styles.
+  Keep evaluator requirement decisions and drafting approval workflows intact.
+
+- Tender register card view authorized on 11 December 2026: add an icon control
+  to switch between table and cards for live and sample tenders. Retain all
+  filtered records, source dates/statuses, search, filters and existing actions.
+  Default to table; retain the view choice in session memory only. Use the same
+  compact geometry in both themes with responsive cards and panel scrolling.
+
+- Button help authorized on 11 December 2026: provide compact informational
+  popups explaining each button's purpose and action across the app, including
+  icon actions and navigation. Show help on hover and keyboard focus; support
+  touch press-and-hold without executing the action. Preserve normal clicks,
+  existing geometry, both themes, demo boundaries and sealed commercial bids.
+
+- Evaluator workflow revised on 11 December 2026: use explicit searchable tender
+  results and stable selected context in Review evaluation, including public live
+  notices and sample tenders. Keep selections separately per tender in session
+  memory. Public attachments may be selected as reference names without extracting
+  content. Manage bidders through a searchable checklist and one document editor.
+  Open review validates tender references and distinct named bidder submissions;
+  local submissions remain Not evaluated. Keep workbook examples separate. The
+  sample Evaluation table separates turnover and technical gaps with direct
+  requirement/evidence drill-downs and visible finding reasons. Evaluator notes
+  may document an exception for committee review; no automatic waiver, eligibility,
+  scoring, extraction, real AI or backend is authorized.

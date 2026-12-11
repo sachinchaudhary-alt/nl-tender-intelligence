@@ -13,6 +13,7 @@ import { ProfileMenu } from "./ProfileMenu";
 import { AskAI } from "./AskAI";
 import { TileComparison } from "./TileComparison";
 import { LiveTenderRegister } from "./LiveTenders";
+import { TenderCards, TenderViewToggle } from "./TenderCards";
 import { Icon, ScrollTable, Status, NavigationLink as Link } from "./UI";
 import "./signin.css";
 import "./workspace.css";
@@ -28,7 +29,7 @@ function BrandingFooter({ signIn = false }: { signIn?: boolean }) {
 export function Shell() {
   const s = usePrototype();
   const { pathname } = useLocation();
-  const compactPage = pathname === "/tenders" || pathname === "/audit" || pathname === "/review-evaluation" || pathname.endsWith("/evaluation");
+  const compactPage = pathname === "/tenders" || pathname === "/review-evaluation" || pathname.endsWith("/evaluation");
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
     document.getElementById("main")?.focus({ preventScroll: true });
@@ -53,7 +54,6 @@ export function Shell() {
           </Link>
           <nav aria-label="Main navigation">
             <NavLink to="/tenders"><Icon name="folder" />Tenders</NavLink>
-            <NavLink to="/audit"><Icon name="task" />Decision trail</NavLink>
           </nav>
           <div className="account">
             <ProfileMenu role={s.role} />
@@ -115,7 +115,6 @@ export function SignIn() {
     }
     setPassword("");
     s.setSignedIn(true);
-    s.log(`Entered prototype as ${s.role}`);
     navigate("/tenders");
   };
   if (s.signedIn) return <Navigate to="/tenders" replace />;
@@ -216,7 +215,6 @@ export function TenderHome() {
     const id = `demo-${Date.now()}`;
     s.setItems((items) => [...items, { id, title: "Untitled tender draft", reference: "New sample workspace", stage: "Draft", bids: 0, date: "Not published" }]);
     s.setDrafts((drafts) => ({ ...drafts, [id]: { ...initialDraft, title: "", quantity: "", references: [] } }));
-    s.log("Started a tender draft");
     navigate(`/tenders/${id}/draft`);
   };
   const [filter, setFilter] = useState<PqrStatus | "Bidders Evaluated">("Bidders Evaluated");
@@ -279,19 +277,31 @@ function TenderRegister({ stage }: { stage: Stage | "All tenders" }) {
       ...p,
       [id]: { ...initialDraft, title: "", quantity: "", references: [] },
     }));
-    s.log("Started a tender draft");
     navigate(`/tenders/${id}/draft`);
   };
   const filtered = s.items.filter(
     (t) =>
       (stage === "All tenders" || t.stage === stage) && `${t.title} ${t.reference}`.toLowerCase().includes(query.toLowerCase()),
   );
+  const emptyState = (<div className="empty">
+              <h3>No matching tenders</h3>
+              <p>Try another title or reference.</p>
+              <button
+                className="button"
+                onClick={() => {
+                  setQuery("");
+                }}
+              >
+                Clear filters
+              </button>
+            </div>);
   if (stage === "All tenders" && source === "live") return <LiveTenderRegister onSample={() => setSource("sample")} onCreate={create} />;
   return (
       <section className="panel tender-panel" id="tender-register" aria-labelledby="tender-register-heading">
         <div className="section-heading">
           <div><h2 id="tender-register-heading">Sample tender workspace</h2><p className="register-summary" aria-live="polite">{filtered.length} of {s.items.length} sample tenders · {stage}</p></div>
           <div className="register-controls">
+            <TenderViewToggle />
             {stage === "All tenders" && <button className="button icon-only" onClick={() => setSource("live")} aria-label="Live NPCL tenders" title="Live NPCL tenders"><Icon name="open" /></button>}
             <Link className="button icon-only" to="/review-evaluation" aria-label="Review evaluation" title="Review evaluation"><Icon name="task" /></Link>
           <label className="search">
@@ -307,7 +317,12 @@ function TenderRegister({ stage }: { stage: Stage | "All tenders" }) {
           </div>
         </div>
         {query && <div className="register-filter"><span>Search: {query}</span><button className="text-button" onClick={() => setQuery("")}>Clear search</button></div>}
-        <ScrollTable label="Tender list; scroll horizontally for all columns">
+        {s.tenderView === "cards" ? <TenderCards empty={emptyState} items={filtered.map((t) => ({
+          id: t.id, title: t.title, reference: t.reference, status: t.stage,
+          details: [{ label: "Bidders", value: t.bids }, { label: "Due date / status", value: t.date }],
+          href: `/tenders/${t.id}/${t.stage === "Draft" ? "draft" : t.stage === "Open for bids" ? "documents" : "evaluation"}`,
+          action: t.stage === "Draft" ? "Continue draft" : t.stage === "Open for bids" ? "Manage documents" : t.stage === "Decided" ? "View results" : "Open evaluation",
+        }))} /> : <ScrollTable label="Tender list; scroll horizontally for all columns">
           <table>
             <thead>
               <tr>
@@ -350,71 +365,8 @@ function TenderRegister({ stage }: { stage: Stage | "All tenders" }) {
               ))}
             </tbody>
           </table>
-          {!filtered.length && (
-            <div className="empty">
-              <h3>No matching tenders</h3>
-              <p>Try another title or reference.</p>
-              <button
-                className="button"
-                onClick={() => {
-                  setQuery("");
-                }}
-              >
-                Clear filters
-              </button>
-            </div>
-          )}
-        </ScrollTable>
+          {!filtered.length && emptyState}
+        </ScrollTable>}
       </section>
-  );
-}
-export function AuditTrail() {
-  const s = usePrototype();
-  const [query, setQuery] = useState("");
-  const filtered = s.events.filter((event) =>
-    `${event.text} ${event.actor} ${event.at}`.toLowerCase().includes(query.trim().toLowerCase()),
-  );
-  return (
-    <div className="decision-trail">
-      <div className="page-band"><h1 className="page-band-title">Decision trail</h1></div>
-      <section className="panel decision-panel" aria-labelledby="session-activity-heading">
-        <div className="section-heading">
-          <div>
-            <h2 id="session-activity-heading"><Icon name="clock" />Session activity</h2>
-            <p className="register-summary" role="status">{filtered.length} of {s.events.length} {s.events.length === 1 ? "entry" : "entries"} · Latest first</p>
-          </div>
-          <div className="decision-search">
-            <label htmlFor="decision-search">Search activity</label>
-            <div className="search"><Icon name="search" /><input id="decision-search" type="search" placeholder="Search action, user or date" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
-          </div>
-        </div>
-        {query && <div className="register-filter"><span>Search: {query}</span><button className="text-button" onClick={() => setQuery("")}>Clear search</button></div>}
-        {filtered.length > 0 ? <ScrollTable label="Session decision trail; scroll horizontally for all columns">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Date & time</th>
-                <th scope="col">Demo user</th>
-                <th scope="col">Action / decision</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((e, i) => (
-                <tr key={`${e.at}-${i}`}>
-                  <td>{e.at}</td>
-                  <td><span className="decision-actor"><Icon name="user" size={19} />{e.actor}</span></td>
-                  <td className="decision-description"><span className="activity-entry"><Icon name="task" size={19} />{e.text}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ScrollTable> : <div className="empty decision-empty">
-          <Icon name={query ? "search" : "task"} size={28} />
-          <h3>{query ? "No matching activity" : "No activity recorded yet"}</h3>
-          <p>{query ? "Try another action, user or date." : "Actions taken while preparing or reviewing a tender will appear here."}</p>
-          {query ? <button className="button" onClick={() => setQuery("")}>Clear search</button> : <Link className="button" to="/tenders">Go to tenders<Icon name="right" /></Link>}
-        </div>}
-      </section>
-    </div>
   );
 }

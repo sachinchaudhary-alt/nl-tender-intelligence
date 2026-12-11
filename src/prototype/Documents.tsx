@@ -42,10 +42,6 @@ export function Documents() {
     setMessage(
       `${ok.length} file(s) selected for this demo.${incoming.length > ok.length ? " Unsupported formats skipped; choose PDF, DOCX, XLSX, ZIP, PNG or JPG." : ""} No upload, extraction or evaluation took place.`,
     );
-    if (ok.length)
-      s.log(
-        `${tender.title}: selected ${ok.length} ${kind.toLowerCase()} file(s) for demo`,
-      );
     e.target.value = "";
   };
   return (

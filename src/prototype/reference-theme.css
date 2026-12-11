@@ -75,7 +75,7 @@ label { font-weight: 500; }
 .search input:focus-visible { outline: none; }
 .search input { min-height: 44px; }
 .table-scroll { border-radius: 12px; }
-th, .tender-home th, .decision-panel th, .evaluation-page th {
+th, .tender-home th, .evaluation-page th {
   background: #f7f8fa;
   color: #596575;
   font-weight: 500;
@@ -90,13 +90,12 @@ td { padding: 18px; border-color: #ececef; }
 .tender-home td:nth-child(4) { font-variant-numeric: tabular-nums; }
 .row-link { font-weight: 500; gap: 6px; }
 .status, .tender-home .status { border-radius: 8px; font-weight: 500; padding: 4px 10px; }
-.tender-home .panel-foot, .decision-panel .panel-foot { padding-top: 16px; }
+.tender-home .panel-foot { padding-top: 16px; }
 .tabs button { border-color: #dfe1e6; border-radius: 999px; font-weight: 500; }
 .tabs button.active { background: #f1f8fe; border-color: #cfe6f7; }
 .notice { border-radius: 12px; background: #f4f7fa; }
 .modal { border-color: #e8e8eb; border-radius: 22px; padding: 24px; }
 .modal::backdrop { background: #17212e66; }
-.decision-panel { padding: 24px 24px 16px; }
 .evaluation-page { --eval-line: #e8e8eb; }
 .evaluation-page .evaluation-heading { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 18px; }
 .evaluation-title { min-width: 0; }
@@ -139,7 +138,7 @@ td { padding: 18px; border-color: #ececef; }
 .tender-home td:last-child { white-space: nowrap; }
 .tender-home .row-link { padding: 8px 12px; margin-left: -12px; border-radius: 10px; }
 .tender-home .row-link:is(:hover, :focus-visible) { background: #eaf5fc; text-decoration: none; }
-.tender-home tbody tr:focus-within, .decision-panel tbody tr:focus-within, .evaluation-page tbody tr:focus-within { background: #f8fbfd; }
+.tender-home tbody tr:focus-within, .evaluation-page tbody tr:focus-within { background: #f8fbfd; }
 .button > svg, .row-link > svg, .search > svg { flex-shrink: 0; }
 .kpi-heading { min-height: 28px; }
 .tender-kpi .kpi-detail { line-height: 1.5; }
@@ -215,9 +214,6 @@ html:not([data-theme="pastel"]) .tender-home .tender-kpi:is(:hover, :focus-visib
 .category-evidence-panel .finding-meta .status[data-tone] { background: white; color: #182f46; }
 .bidder-count { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 58px; padding: 5px 10px; border-radius: 8px; background: #eaf5fc; color: var(--signal-blue); }
 .bidder-count.is-empty { background: #f0f3f6; color: #596575; }
-.activity-entry { display: flex; align-items: flex-start; gap: 10px; }
-.activity-entry > svg { flex-shrink: 0; margin-top: 2px; color: var(--signal-blue); }
-.decision-actor > svg, .decision-panel h2 > svg { color: var(--signal-blue); }
 .document-row > svg, .review-file-list > li > svg, .finding-source > svg { color: var(--signal-blue); }
 .file-picker > svg, .review-picker .inline-icon > svg { color: var(--signal-cyan); }
 .source-link { color: var(--signal-blue); text-decoration-color: #4fbde3; }
@@ -256,7 +252,7 @@ html:not([data-theme="pastel"]) .tender-home .tender-kpi:is(:hover, :focus-visib
   .draft-content .padded, .drafting-assistant, .documents-layout > .padded { padding: 18px 16px; }
   .context-nav > * { flex: 1 1 auto; justify-content: center; padding-inline: 12px; }
   .modal .create-options { grid-template-columns: 1fr; }
-  .tender-home .tender-panel, .decision-panel { padding: 20px 16px 14px; }
+  .tender-home .tender-panel { padding: 20px 16px 14px; }
   .tender-kpi { padding: 16px; }
   .tender-kpis { border-radius: 18px; margin-bottom: 18px; }
   .panel, .tender-home .panel, .evaluation-page .panel { border-radius: 16px; }

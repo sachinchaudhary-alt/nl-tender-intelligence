@@ -19,6 +19,7 @@ function usePrototypeState() {
   const [items, setItems] = useState<Tender[]>(tenders);
   const [tenderHomeStage, setTenderHomeStage] = useState<Stage | "All tenders">("All tenders");
   const [tenderHomeQuery, setTenderHomeQuery] = useState("");
+  const [tenderView, setTenderView] = useState<"table" | "cards">("table");
   const [drafts, setDrafts] = useState<Record<string, DraftState>>({
     meters: initialDraft,
     conductors: {
@@ -30,19 +31,8 @@ function usePrototypeState() {
   });
   const [files, setFiles] = useState<SelectedFile[]>([]);
   const [reviewSessions, setReviewSessions] = useState<Record<string, ReviewSession>>({});
+  const [reviewTenderId, setReviewTenderId] = useState("");
   const [decisions, setDecisions] = useState<Decision[]>([]);
-  const [events, setEvents] = useState<
-    { text: string; actor: string; at: string }[]
-  >([]);
-  const log = (text: string) =>
-    setEvents((prev) => [
-      {
-        text,
-        actor: `Demo ${role.toLowerCase()}`,
-        at: new Date().toLocaleString("en-IN"),
-      },
-      ...prev,
-    ]);
   return {
     role,
     setRole,
@@ -55,16 +45,18 @@ function usePrototypeState() {
     setTenderHomeStage,
     tenderHomeQuery,
     setTenderHomeQuery,
+    tenderView,
+    setTenderView,
     drafts,
     setDrafts,
     files,
     reviewSessions,
     setReviewSessions,
+    reviewTenderId,
+    setReviewTenderId,
     setFiles,
     decisions,
     setDecisions,
-    events,
-    log,
     canEdit: role !== "Committee viewer",
   };
 }

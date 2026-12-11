@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { usePrototype } from "./StateContext";
 import type { Tender } from "./data";
@@ -7,10 +7,14 @@ import "./review-evaluation.css";
 
 type ReviewFile = { id: string; name: string; size: number; modified: number };
 type ReviewBidder = { id: string; name: string; files: ReviewFile[] };
-export type ReviewSession = { tenderFiles: ReviewFile[]; bidders: ReviewBidder[]; submitted: boolean };
+export type ReviewSession = { tenderFiles: ReviewFile[]; bidders: ReviewBidder[]; submitted: boolean; sourceFiles?: string[] };
+type ReviewTender = Pick<Tender, "id" | "title" | "reference"> & { source?: string; documentsHref?: string; publicFiles?: string[] };
 const newBidder = (): ReviewBidder => ({ id: crypto.randomUUID(), name: "", files: [] });
 const newSession = (): ReviewSession => ({ tenderFiles: [], bidders: [], submitted: false });
 const accepted = ".pdf,.doc,.docx,.xls,.xlsx,.zip,.png,.jpg,.jpeg";
+const normalise = (text: string) => text.toLowerCase().replace(/\s+/g, " ").trim();
+const matchesSearch = (text: string, query: string) => normalise(query).split(" ").every((word) => normalise(text).includes(word));
+const readyBidder = (b: ReviewBidder) => !!b.name.trim() && b.files.length > 0;
 
 function FileSelection({ label, files, onChange, disabled }: {
   label: string; files: ReviewFile[]; onChange: (files: ReviewFile[]) => void; disabled: boolean;
@@ -32,16 +36,15 @@ function FileSelection({ label, files, onChange, disabled }: {
   return <div className="review-file-selection">
     <label className="review-picker">
       <span className="inline-icon"><Icon name="upload" />{label}</span>
-      <span className="small muted">Choose one or more files. In the folder, press Ctrl+A to select all.</span>
+      <span className="small muted">Select multiple files together, or add more later. Ctrl+A selects all files in the folder.</span>
       <input type="file" multiple accept={accepted} aria-label={label} onChange={select} disabled={disabled} />
     </label>
-    <p className="small muted">PDF, Word, Excel, ZIP or images · {files.length} selected</p>
+    <p className="small muted">PDF, Word, Excel, ZIP or images · {files.length} selected locally</p>
     {message && <p className="small" role="status">{message}</p>}
     {files.length > 0 && <ul className="review-file-list" aria-label={`${label}: selected files`}>
-      {files.map((file) => <li key={file.id}>
-        <Icon name="file" />
-        <span><strong>{file.name}</strong><span className="cell-detail">{(file.size / 1024).toFixed(1)} KB · Selected locally</span></span>
-        <button type="button" className="button icon-only" disabled={disabled} aria-label={`Remove ${file.name}`} title="Remove file" onClick={() => onChange(files.filter((f) => f.id !== file.id))}><Icon name="remove" /></button>
+      {files.map((file) => <li key={file.id}><Icon name="file" />
+        <span><strong>{file.name}</strong><span className="cell-detail">{(file.size / 1024).toFixed(1)} KB · Not analysed</span></span>
+        <button type="button" className="button icon-only" disabled={disabled} aria-label={`Remove ${file.name}`} title="Remove file" onClick={() => { onChange(files.filter((f) => f.id !== file.id)); setMessage("File removed from this selection."); }}><Icon name="remove" /></button>
       </li>)}
     </ul>}
   </div>;
@@ -50,80 +53,116 @@ function FileSelection({ label, files, onChange, disabled }: {
 export function ReviewEvaluation() {
   const s = usePrototype();
   const navigate = useNavigate();
-  const [params] = useSearchParams();
-  const [tenderId, setTenderId] = useState(() => s.items.some((t) => t.id === params.get("tender")) ? params.get("tender")! : s.items[0]?.id ?? "");
+  const [params, setParams] = useSearchParams();
+  const choices: ReviewTender[] = [
+    ...s.liveTenders.items.map((t) => ({ id: `live:${t.srno}`, title: t.tender_desc, reference: t.nitno, source: "Live NPCL notice", publicFiles: t.files, documentsHref: `/live-tenders/${t.srno}/documents` })),
+    ...s.items.map((t) => ({ ...t, source: "Sample tender", documentsHref: `/tenders/${t.id}/documents` })),
+  ];
+  const tenderId = params.get("tender") ?? s.reviewTenderId;
+  const selectedTender = choices.find((t) => t.id === tenderId);
   const [error, setError] = useState("");
   const [tenderSearch, setTenderSearch] = useState("");
-  const matchingTenders = s.items.filter((t) => `${t.title} ${t.reference}`.toLowerCase().includes(tenderSearch.trim().toLowerCase()));
-  const selectedTender = s.items.find((t) => t.id === tenderId);
-  const session = s.reviewSessions[tenderId] ?? null;
+  const [chooseTender, setChooseTender] = useState(false);
+  const [bidderSearch, setBidderSearch] = useState("");
+  const [bidderFilter, setBidderFilter] = useState("All");
+  const [activeId, setActiveId] = useState("");
+  const companyInput = useRef<HTMLInputElement>(null);
+  const matchingTenders = choices.filter((t) => matchesSearch(`${t.title} ${t.reference} ${t.source}`, tenderSearch));
+  const current = s.reviewSessions[tenderId] ?? newSession();
+  const active = current.bidders.find((b) => b.id === activeId) ?? current.bidders[0];
+  const incomplete = current.bidders.filter((b) => !readyBidder(b));
+  const visibleBidders = current.bidders.filter((b) => matchesSearch(b.name || "Unnamed bidder", bidderSearch) && (bidderFilter === "All" || !readyBidder(b)));
+  const sourceFiles = current.sourceFiles ?? [];
+  const documentCount = current.tenderFiles.length + sourceFiles.length;
   const update = (change: Partial<ReviewSession>) => {
     setError("");
-    s.setReviewSessions((prev) => ({
-      ...prev, [tenderId]: { ...(prev[tenderId] ?? newSession()), ...change, submitted: false },
-    }));
+    s.setReviewTenderId(tenderId);
+    s.setReviewSessions((prev) => ({ ...prev, [tenderId]: { ...(prev[tenderId] ?? newSession()), ...change, submitted: false } }));
   };
-  const current = session ?? { tenderFiles: [], bidders: [], submitted: false };
-  const updateBidder = (bidderId: string, change: Partial<ReviewBidder>) => update({ bidders: current.bidders.map((b) => b.id === bidderId ? { ...b, ...change } : b) });
+  const addBidder = () => {
+    const bidder = newBidder();
+    update({ bidders: [...current.bidders, bidder] });
+    setActiveId(bidder.id); setBidderSearch(""); setBidderFilter("All");
+    requestAnimationFrame(() => companyInput.current?.focus());
+  };
   const evaluate = (event: FormEvent) => {
     event.preventDefault();
-    if (!s.canEdit) return;
-    if (!current.tenderFiles.length) return setError("Select at least one tender document.");
-    if (!current.bidders.length || current.bidders.some((b) => !b.name.trim() || !b.files.length)) return setError("Enter a name and select at least one document for every bidder.");
-    const names = current.bidders.map((b) => b.name.trim().toLowerCase());
-    if (new Set(names).size !== names.length) return setError("Use a different company name for each bidder.");
+    if (!s.canEdit || !selectedTender) return;
+    if (!documentCount) return setError("Select the tender's criteria documents first: NIT / PQR, specifications or other applicable terms.");
+    const invalid = current.bidders.find((b) => !readyBidder(b));
+    if (!current.bidders.length || invalid) {
+      if (invalid) setActiveId(invalid.id);
+      setBidderSearch(""); setBidderFilter("All");
+      return setError("Add at least one bidder. Each bidder needs a company name and at least one submission document.");
+    }
+    const names = current.bidders.map((b) => normalise(b.name));
+    const duplicate = names.findIndex((name, index) => names.indexOf(name) !== index);
+    if (duplicate !== -1) { setActiveId(current.bidders[duplicate].id); setBidderSearch(""); setBidderFilter("All"); return setError("Two bidders have the same company name. Give each company a distinct name before continuing."); }
     s.setReviewSessions((prev) => ({ ...prev, [tenderId]: { ...current, bidders: current.bidders.map((b) => ({ ...b, name: b.name.trim() })), submitted: true } }));
-    s.log(`Opened evaluation demo with ${current.tenderFiles.length} tender document(s) and ${current.bidders.length} bidder(s); no files analysed`);
-    navigate(`/tenders/${tenderId}/evaluation`);
+    navigate(`/review-evaluation?tender=${encodeURIComponent(tenderId)}&view=review`);
   };
-  return <div className="review-setup">
-    <div className="review-heading"><Back /><PageTitle title="Review evaluation">Select tender documents and organise each bidder’s submissions before opening evaluation.</PageTitle></div>
-    <form onSubmit={evaluate}>
-      <section className="panel padded review-tender-context">
-        <div className="review-tender-controls">
-          <label>Tender<select value={matchingTenders.some((t) => t.id === tenderId) ? tenderId : ""} onChange={(e) => { setTenderId(e.target.value); setTenderSearch(""); setError(""); }}>
-            <option value="" disabled>{matchingTenders.length ? "Select a matching tender" : "No matching tenders"}</option>
-            {matchingTenders.map((t) => <option key={t.id} value={t.id}>{t.title} — {t.reference}</option>)}
-          </select></label>
-          <label>Search tender<span className="review-search"><Icon name="search" /><input type="search" value={tenderSearch} onChange={(e) => setTenderSearch(e.target.value)} placeholder="Search by tender name or reference" /></span></label>
-        </div>
-        {tenderSearch.trim() && <p className="small muted" role="status">{matchingTenders.length} matching tenders. Selected: {selectedTender?.title} — {selectedTender?.reference}. Search does not change your document selection.</p>}
-        <p className="small muted">Local selection demo. Only file names and sizes are held in memory. Files are not uploaded, read or evaluated.</p>
+  if (params.get("view") === "review" && selectedTender && current.submitted) return <ReviewResults tender={selectedTender} session={current} />;
+  return <div className="review-setup review-intake">
+    <div className="review-heading"><Back /><PageTitle title="Review evaluation">1. Select tender → 2. Add bidder submissions → 3. Open review</PageTitle></div>
+    <form onSubmit={evaluate} noValidate onKeyDown={(event) => { if (event.key === "Enter" && event.target instanceof HTMLInputElement && event.target.type === "search") event.preventDefault(); }}>
+      <section className="panel padded review-tender-context" aria-labelledby="review-select-heading">
+        <div className="section-heading review-tender-heading"><h2 id="review-select-heading">1. Tender to review</h2>{selectedTender && <div className="review-selected-context"><strong>{selectedTender.title}</strong><span>{selectedTender.reference} · {selectedTender.source}</span><span className="small muted">Documents and bidders below belong to this tender only.</span></div>}{selectedTender && <button className="button" type="button" onClick={() => setChooseTender(!chooseTender)} data-help="Show tender search to select a different tender. Each tender keeps its own document and bidder selections in this session.">{chooseTender ? "Keep selected tender" : "Change tender"}</button>}</div>
+        {(!selectedTender || chooseTender) && <div className="review-tender-finder">
+          <label htmlFor="review-tender-search">Search tender name or NIT / reference</label>
+          <span className="review-search"><Icon name="search" /><input id="review-tender-search" type="search" autoComplete="off" value={tenderSearch} onChange={(e) => setTenderSearch(e.target.value)} placeholder="e.g. LT cables or NIT number" aria-controls="review-tender-matches" /></span>
+          <p className="small muted" role="status">{matchingTenders.length} matching tenders{ s.liveTenders.loading ? " · Loading live notices…" : ""}. Choose a result to select it.</p>
+          <ul className="review-tender-matches" id="review-tender-matches" aria-label="Matching tenders">{matchingTenders.map((t) => <li key={t.id}><button type="button" className="review-tender-result" aria-pressed={tenderId === t.id} data-help="Select this tender. Existing files and bidder groups for other tenders remain separately in this session." onClick={() => {
+            s.setReviewTenderId(t.id); setParams({ tender: t.id }, { replace: true }); setChooseTender(false); setTenderSearch(""); setActiveId(""); setBidderSearch(""); setBidderFilter("All"); setError("");
+          }}><span><strong>{t.title}</strong><span>{t.reference} · {t.source}</span></span><Icon name={tenderId === t.id ? "check" : "right"} /></button></li>)}</ul>
+          {!matchingTenders.length && <p>No matching tender. Try fewer words or a different reference. {selectedTender ? "Your selected tender and files are unchanged." : ""}</p>}
+          {s.liveTenders.error && <p className="small muted">Live notices unavailable. Sample tenders are still listed. <button className="text-button" type="button" disabled={s.liveTenders.loading} onClick={() => void s.liveTenders.refresh()}>Refresh live tenders</button></p>}
+        </div>}
       </section>
-      <div className="review-columns">
-        <section className="panel padded" tabIndex={0} aria-labelledby="review-tender-heading">
-          <h2 id="review-tender-heading"><Icon name="folder" />Tender documents</h2>
-          <p className="muted">Select NIT / PQR, technical specifications, GCC / SCC and BoQ files.</p>
-          <FileSelection label="Choose tender documents" files={current.tenderFiles} onChange={(tenderFiles) => update({ tenderFiles })} disabled={!s.canEdit} />
-        </section>
-        <section className="panel padded" tabIndex={0} aria-labelledby="review-bidder-heading">
-          <div className="section-heading"><h2 id="review-bidder-heading"><Icon name="user" />Bidder documents</h2><button type="button" className="button icon-only" disabled={!s.canEdit} aria-label="Add bidder" title="Add bidder" onClick={() => update({ bidders: [...current.bidders, newBidder()] })}><Icon name="add" /></button></div>
-          <p className="muted">Add each company separately and select all of its documents together.</p>
-          {!current.bidders.length && <div className="review-empty"><p>No bidders added yet.</p><button type="button" className="button" disabled={!s.canEdit} onClick={() => update({ bidders: [newBidder()] })}>Add first bidder</button></div>}
-          {current.bidders.map((bidder, index) => <section className="review-bidder" key={bidder.id} aria-label={`Bidder ${index + 1}`}>
-            <div className="section-heading"><h3>Bidder {index + 1}</h3><button type="button" className="button icon-only" disabled={!s.canEdit} aria-label={`Remove bidder ${index + 1}`} title="Remove bidder" onClick={() => update({ bidders: current.bidders.filter((b) => b.id !== bidder.id) })}><Icon name="remove" /></button></div>
-            <label>Company name<input required value={bidder.name} disabled={!s.canEdit} placeholder="Enter bidder company name" onChange={(e) => updateBidder(bidder.id, { name: e.target.value })} /></label>
-            <FileSelection label={`Choose documents for bidder ${index + 1}`} files={bidder.files} onChange={(files) => updateBidder(bidder.id, { files })} disabled={!s.canEdit} />
-          </section>)}
-        </section>
-      </div>
-      <div className="panel padded review-submit">
-        <div><strong>{current.tenderFiles.length} tender documents · {current.bidders.length} bidders · {current.bidders.reduce((total, b) => total + b.files.length, 0)} bidder documents</strong><p className="small muted">Evaluate opens the demo review. No AI analysis or scoring takes place. Price bids remain sealed.</p></div>
-        <button type="submit" className="button primary" disabled={!s.canEdit || !tenderId}><Icon name="task" />Evaluate (demo)<Icon name="right" /></button>
-        {error && <p className="review-error" role="alert">{error}</p>}
-      </div>
+      {selectedTender ? <>
+        <div className="review-columns">
+          <section className="panel padded" tabIndex={0} aria-labelledby="review-tender-heading">
+            <div className="section-heading"><h2 id="review-tender-heading"><Icon name="folder" />Tender criteria documents</h2><Link className="button" to={selectedTender.documentsHref!}>View tender documents</Link></div>
+            <p className="muted">The reference for checking PQR, turnover, technical specifications and applicable terms.</p>
+            {!!selectedTender.publicFiles?.length && <div className="review-source-files"><h3>Available public attachments</h3><p className="small muted">Select the references for this review. Original files can be viewed on the documents page; their contents are not extracted.</p>{selectedTender.publicFiles.map((file) => <label className="check-label" key={file}><input type="checkbox" checked={sourceFiles.includes(file)} disabled={!s.canEdit} onChange={(e) => update({ sourceFiles: e.target.checked ? [...sourceFiles, file] : sourceFiles.filter((f) => f !== file) })} /><span>{file}</span></label>)}</div>}
+            <FileSelection key={tenderId} label="Choose tender criteria files" files={current.tenderFiles} onChange={(tenderFiles) => update({ tenderFiles })} disabled={!s.canEdit} />
+            <p className="small muted">Include NIT / PQR, specifications, GCC / SCC and BoQ as applicable. Selecting a file does not extract its requirements.</p>
+          </section>
+          <section className="panel padded review-bidders-panel" aria-labelledby="review-bidder-heading">
+            <div className="section-heading"><h2 id="review-bidder-heading"><Icon name="user" />2. Bidder submissions <span className="small muted">({current.bidders.length})</span></h2><button type="button" className="button" disabled={!s.canEdit} onClick={addBidder}><Icon name="add" />Add bidder</button></div>
+            <div className="review-bidder-controls"><label>Search bidder<input type="search" value={bidderSearch} onChange={(e) => setBidderSearch(e.target.value)} placeholder="Company name" /></label><label>Submission checklist<select value={bidderFilter} onChange={(e) => setBidderFilter(e.target.value)}><option value="All">All bidders</option><option value="Incomplete">Name / files missing ({incomplete.length})</option></select></label></div>
+            <div className="review-bidder-list" tabIndex={0} role="region" aria-label="Bidder submission list; scroll for more"><table><thead><tr><th>Company</th><th>Files</th><th>Selection checklist</th></tr></thead><tbody>{visibleBidders.map((b) => <tr key={b.id} data-selected={active?.id === b.id}><th scope="row"><button className="text-button" type="button" aria-pressed={active?.id === b.id} data-help="Open this bidder's document selection. This changes only the active editor; other bidders keep their files." onClick={() => setActiveId(b.id)}>{b.name.trim() || "Unnamed bidder"}</button></th><td>{b.files.length}</td><td>{!b.name.trim() ? "Name needed" : !b.files.length ? "Files needed" : "Files selected"}</td></tr>)}</tbody></table>
+              {!visibleBidders.length && <p className="review-list-empty">{current.bidders.length ? "No matching bidders. Clear the search or change the checklist filter." : "Add a bidder, enter its company name and select its submission files."}</p>}
+            </div>
+            <p className="small muted" role="status">{visibleBidders.length} of {current.bidders.length} bidders shown · {incomplete.length} incomplete selections</p>
+            {active && <section className="review-active-bidder" key={active.id} aria-label="Selected bidder documents"><div className="section-heading"><h3>{active.name.trim() || "New bidder"}</h3><button type="button" className="button icon-only" disabled={!s.canEdit} aria-label={`Remove bidder ${active.name || "unnamed"}`} title="Remove bidder" onClick={() => { update({ bidders: current.bidders.filter((b) => b.id !== active.id) }); setActiveId(""); }}><Icon name="remove" /></button></div>
+              <label>Company name<input ref={companyInput} value={active.name} disabled={!s.canEdit} placeholder="Enter bidder company name" onChange={(e) => update({ bidders: current.bidders.map((b) => b.id === active.id ? { ...b, name: e.target.value } : b) })} /></label>
+              <FileSelection label={`Choose submission files for ${active.name.trim() || "this bidder"}`} files={active.files} onChange={(files) => update({ bidders: current.bidders.map((b) => b.id === active.id ? { ...b, files } : b) })} disabled={!s.canEdit} />
+              <p className="small muted">Add technical, financial and eligibility documents together. A selected file is not a verified or complete submission. Price bids remain sealed.</p>
+            </section>}
+          </section>
+        </div>
+        <div className="panel padded review-submit"><div><strong>{documentCount} tender references · {current.bidders.length} bidders · {current.bidders.reduce((n, b) => n + b.files.length, 0)} submission files</strong><p className="small muted">Local selection demo · Files are not uploaded, read or analysed. Review starts as Not evaluated.</p></div><button type="submit" className="button primary" disabled={!s.canEdit} data-help="Check the tender references, bidder names and selected files, then open a session review marked Not evaluated. No analysis or scores are generated.">Open review workspace<Icon name="right" /></button>{error && <p className="review-error" role="alert">{error}</p>}</div>
+      </> : <div className="panel padded review-no-tender"><Icon name="folder" /><p>Select a tender above to add its criteria documents and bidder submissions.</p></div>}
     </form>
   </div>;
 }
 
-export function ReviewResults({ tender, session }: { tender: Tender; session: ReviewSession }) {
-  return <div className="review-setup">
-    <PageTitle title="Evaluation" actions={<Link className="button" to={`/review-evaluation?tender=${tender.id}`}><Icon name="back" />Edit document selection</Link>}>{tender.title} · {tender.reference}</PageTitle>
-    <p className="notice">UI demo · Your selected files have not been read or evaluated. Compliance, PQR eligibility and evidence findings are unavailable for these submissions.</p>
+export function ReviewResults({ tender, session }: { tender: ReviewTender; session: ReviewSession }) {
+  const [query, setQuery] = useState("");
+  const [activeId, setActiveId] = useState(session.bidders[0]?.id ?? "");
+  const active = session.bidders.find((b) => b.id === activeId);
+  const visible = session.bidders.filter((b) => matchesSearch(b.name, query));
+  return <div className="review-setup review-results">
+    <div className="review-heading"><Back /><PageTitle title="Evaluation review" actions={<Link className="button" to={`/review-evaluation?tender=${encodeURIComponent(tender.id)}`}>Edit document selection</Link>}>{tender.title} · {tender.reference}</PageTitle></div>
+    <p className="notice">Selection demo · {session.bidders.length} bidders awaiting evaluation. Files have not been read; no compliance result, technical score or eligibility is inferred. Price bids stay sealed.</p>
     <div className="review-columns">
-      <section className="panel padded"><h2>Tender documents</h2><p>{session.tenderFiles.length} selected locally</p><ul className="compact-list">{session.tenderFiles.map((f) => <li key={f.id}>{f.name}</li>)}</ul></section>
-      <section className="panel padded"><h2>Bidder review</h2><p>{session.bidders.length} bidders · Price bids sealed</p>{session.bidders.map((b) => <section className="review-bidder" key={b.id}><div className="section-heading"><h3>{b.name}</h3><Status>Not evaluated</Status></div><ul className="compact-list">{b.files.map((f) => <li key={f.id}>{f.name}</li>)}</ul><p className="small muted">Source preview and evaluation evidence unavailable. No document content was loaded.</p></section>)}</section>
+      <section className="panel padded"><div className="section-heading"><h2>Bidder review queue</h2><span className="small muted">{visible.length} of {session.bidders.length}</span></div><label>Search bidder<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Company name" /></label><div className="review-result-queue" tabIndex={0} role="region" aria-label="Bidder review queue"><table><thead><tr><th>Bidder</th><th>Files</th><th>Review status</th></tr></thead><tbody>{visible.map((b) => <tr key={b.id} data-selected={activeId === b.id}><th scope="row"><button type="button" className="text-button" aria-pressed={activeId === b.id} data-help="Show this bidder's selected documents and pending evaluation areas. No findings have been generated." onClick={() => setActiveId(b.id)}>{b.name}</button></th><td>{b.files.length}</td><td><Status>Not evaluated</Status></td></tr>)}</tbody></table>{!visible.length && <p className="review-list-empty">No matching bidders. Try another name.</p>}</div></section>
+      <section className="panel padded" tabIndex={0} aria-label="Selected bidder review"><h2>{active?.name || "Select a bidder"}</h2><p className="muted">Check each requirement against the tender and record evidence before reaching a decision.</p><table className="review-pending-areas"><thead><tr><th>Review area</th><th>Current position</th></tr></thead><tbody>{["PQR / eligibility", "Financial / turnover", "Technical specifications", "Other applicable terms"].map((area) => <tr key={area}><th scope="row">{area}</th><td>Not evaluated · findings unavailable</td></tr>)}</tbody></table>
+        <details open><summary>Selected bidder documents ({active?.files.length ?? 0})</summary><ul className="compact-list">{active?.files.map((f) => <li key={f.id}>{f.name}</li>)}</ul></details>
+        <details><summary>Tender criteria references ({session.tenderFiles.length + (session.sourceFiles?.length ?? 0)})</summary><ul className="compact-list">{session.tenderFiles.map((f) => <li key={f.id}>{f.name}</li>)}{session.sourceFiles?.map((f) => <li key={f}>{f} · Public NPCL attachment</li>)}</ul></details>
+        <p className="small muted">Missing evidence, unmet criteria and exception reasons require document review. None are assumed from file names. Final eligibility and exceptions remain with the Evaluation Committee.</p>
+      </section>
     </div>
-    <section className="panel padded review-submit"><div><h2>Explore prepared sample findings</h2><p className="muted">The LT cables example uses separate fixtures, unrelated to your selected files or bidders.</p></div><Link className="button" to="/tenders/lt-cables/evaluation?sample=1">Open sample evaluation<Icon name="right" /></Link></section>
+    <section className="panel padded review-submit"><div><strong>See the criteria → finding → evidence → evaluator decision flow</strong><p className="small muted">Separate LT-cables workbook example · 6 sample bidders, 47 requirements each. Unrelated to these selections.</p></div><Link className="button" to="/tenders/lt-cables/evaluation?sample=1">Open workbook example<Icon name="right" /></Link></section>
   </div>;
 }

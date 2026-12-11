@@ -28,8 +28,8 @@
 }
 /* Give records the available space without shrinking reading text or targets. */
 .app-shell .main-container { padding-bottom: 10px; }
-.app-shell :is(.tender-panel, .decision-panel) { padding-block: 12px 8px; }
-.app-shell :is(.tender-panel, .decision-panel) > .section-heading {
+.app-shell :is(.tender-panel) { padding-block: 12px 8px; }
+.app-shell :is(.tender-panel) > .section-heading {
   padding-bottom: 10px;
   gap: 10px 20px;
 }
@@ -62,23 +62,23 @@
     overflow: hidden;
   }
   .app-shell .main-container > * { flex-shrink: 0; }
-  .app-shell :is(.tender-home, .decision-trail, .evaluation-page, .review-setup) {
+  .app-shell :is(.tender-home, .evaluation-page, .review-setup) {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
   }
-  .app-shell :is(.tender-home, .decision-trail, .evaluation-page, .review-setup) > * { flex-shrink: 0; }
-  .app-shell :is(.tender-panel, .decision-panel),
+  .app-shell :is(.tender-home, .evaluation-page, .review-setup) > * { flex-shrink: 0; }
+  .app-shell :is(.tender-panel),
   .app-shell .evaluation-page > .panel:has(.table-scroll) {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
   }
-  .app-shell :is(.tender-panel, .decision-panel) > *,
+  .app-shell :is(.tender-panel) > *,
   .app-shell .evaluation-page > .panel:has(.table-scroll) > * { flex-shrink: 0; }
-  .app-shell :is(.tender-panel, .decision-panel, .evaluation-page > .panel) > .table-scroll {
+  .app-shell :is(.tender-panel, .evaluation-page > .panel) > .table-scroll {
     flex: 1;
     min-height: 0;
     max-height: none;
@@ -155,15 +155,8 @@
 .app-shell .page-band { min-height: 129.6px; margin-bottom: 10px; display: flex; flex-direction: column; justify-content: center; }
 .app-shell .page-band-title { margin: 0; text-align: center; font-size: 24px; }
 
-/* Decision trail: label beside the search box so its table header sits where Tenders' does. */
-@media (min-width: 701px) {
-  .app-shell .decision-search { display: flex; align-items: center; gap: 10px; width: 480px; }
-  .app-shell .decision-search > label { margin: 0; white-space: nowrap; }
-  .app-shell .decision-search .search { flex: 1; }
-}
 /* Fine alignment so the column headings land at the same height on every table page (desktop). */
 @media (min-width: 1024px) {
-  .app-shell .decision-panel > .section-heading { margin-bottom: -4px; }
   .app-shell .evaluation-page .bidder-table-top { margin-bottom: 2px; }
 }
 @media (min-width: 1024px) { .app-shell .live-documents .tender-panel > .section-heading { margin-bottom: 1.5px; } }

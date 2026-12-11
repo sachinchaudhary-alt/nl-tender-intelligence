@@ -14,4 +14,15 @@ export function attentionCounts(findings: Finding[]) {
     available: visible.length > 0,
   };
 }
-export const bidderReviewRows = workbookBidders.map((b) => ({ ...b, counts: attentionCounts(bidderFindings.get(b.id) ?? []) }));
+export function technicalSummary(findings: Finding[]) {
+  const records = findings.filter((f) => f.category === 'Technical Specifications' && !f.excluded);
+  const gaps = records.filter((f) => !['Met', 'Not applicable'].includes(f.result));
+  return { total: records.length, met: records.filter((f) => f.result === 'Met').length,
+    notMet: records.filter((f) => f.result === 'Not met').length,
+    review: gaps.filter((f) => f.result !== 'Not met').length,
+    firstGap: gaps.find((f) => f.result === 'Not met') ?? gaps[0], first: records[0] };
+}
+export const bidderReviewRows = workbookBidders.map((b) => {
+  const findings = bidderFindings.get(b.id) ?? [];
+  return { ...b, counts: attentionCounts(findings), turnover: findings.find((f) => f.id === 'R16'), technical: technicalSummary(findings) };
+});

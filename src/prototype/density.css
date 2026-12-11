@@ -52,8 +52,8 @@
 .app-shell .tender-kpis { margin-bottom: 10px; }
 .app-shell .tender-kpi { padding-block: 12px; gap: 4px; }
 .app-shell .tender-kpi > strong { margin-top: 0; }
-.app-shell :is(.tender-panel, .decision-panel) { padding-block: 10px 6px; }
-.app-shell :is(.tender-panel, .decision-panel) > .section-heading { padding-bottom: 8px; }
+.app-shell :is(.tender-panel) { padding-block: 10px 6px; }
+.app-shell :is(.tender-panel) > .section-heading { padding-bottom: 8px; }
 .app-shell .register-summary { margin-top: 2px; }
 .app-shell .compliance-home .compliance-heading-context {
   display: flex;
