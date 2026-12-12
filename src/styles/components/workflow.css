@@ -1,0 +1,62 @@
+/* Arrange the visible workflow steps. */
+/* Style shared workflow steps and their helper text. */
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  gap: 22px;
+}
+
+.workflow > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  min-width: 0;
+}
+
+.workflow strong {
+  overflow-wrap: anywhere;
+}
+
+/* Keep record columns aligned. */
+.table-hint {
+  display: none;
+}
+
+/* Keep local file selection visible and accessible. */
+.file-picker + h3,
+.padded > .button + h3 {
+  margin-top: 18px;
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 900px) {
+  .table-hint {
+    display: block;
+    font-size: 16px;
+    color: #566477;
+    margin: 12px 0;
+  }
+}
+
+.workflow > div > svg {
+  margin-left: auto;
+  color: #69788b;
+}
+
+/* Mark each workflow step with its number. */
+.step-number {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: #edf2f9;
+  color: var(--navy);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 16px;
+}

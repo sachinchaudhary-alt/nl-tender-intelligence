@@ -1,0 +1,655 @@
+/* Arrange category navigation and expandable requirement records. */
+/* Supplier 360 trial: one category and progressive evidence review. */
+.evaluation-simple {
+  --review-surface: var(--theme-surface, #fff);
+  --review-soft: var(--theme-blue-soft, #eef7fc);
+  --review-text: var(--theme-text, #182f46);
+  --review-muted: var(--theme-muted, #566477);
+  --review-primary: var(--theme-blue-text, #0066a3);
+}
+
+.app-shell .evaluation-simple .evaluation-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.evaluation-simple .evaluation-shortcuts > .text-button {
+  margin-left: auto;
+}
+
+.evaluation-simple .evaluation-shortcuts > .text-button.active {
+  background: var(--review-soft);
+}
+
+.app-shell .evaluation-simple .evaluation-layout {
+  grid-template-columns: minmax(250px, 21%) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.evaluation-simple .supplier-review-count {
+  color: var(--review-muted);
+  margin-top: 12px;
+}
+
+.evaluation-simple .supplier-more {
+  margin-top: 12px;
+  border-block: 1px solid var(--eval-line);
+}
+
+.evaluation-simple .supplier-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  min-height: 55px;
+  color: var(--review-primary);
+}
+
+.evaluation-simple .supplier-more summary::after {
+  content: '+';
+}
+
+.evaluation-simple .supplier-more[open] summary::after {
+  content: '-';
+}
+
+.evaluation-simple .supplier-more > :last-child {
+  margin-bottom: 12px;
+}
+
+.evaluation-simple .supplier-workbench {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.review-guidance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--eval-line);
+}
+
+.review-guidance strong {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.review-guidance > span {
+  color: var(--review-muted);
+}
+
+.category-workspace {
+  display: grid;
+  grid-template-columns: minmax(235px, 29%) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.category-navigation {
+  border-right: 1px solid var(--eval-line);
+  min-width: 0;
+}
+
+.category-navigation > h2 {
+  padding: 14px 16px;
+  font-size: 18px;
+  border-bottom: 1px solid var(--eval-line);
+}
+
+.category-navigation > h2 > span {
+  font-weight: 400;
+  color: var(--review-muted);
+}
+
+.category-choices {
+  padding: 6px;
+}
+
+/* Show the selected category and its coverage. */
+.category-choice {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 10px;
+  min-height: 70px;
+  border: 0;
+  border-radius: 6px;
+  text-align: left;
+  background: transparent;
+  color: var(--review-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.category-choice > small {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  color: var(--review-muted);
+}
+
+.category-choice > svg {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.category-choice small svg {
+  width: 16px;
+}
+
+.category-choice:is(.selected, :hover) {
+  background: var(--review-soft);
+}
+
+.category-choice.selected > span {
+  color: var(--review-primary);
+  font-weight: 500;
+}
+
+/* Keep categories beside their requirement records. */
+.supplier-workbench .coverage-verified {
+  --bar-color: var(--theme-green-text, #2e7d42);
+}
+
+.supplier-workbench .coverage-review {
+  --bar-color: var(--theme-amber-text, #94640b);
+}
+
+.supplier-workbench .coverage-missing {
+  --bar-color: var(--theme-red-text, #bd4037);
+}
+
+.supplier-workbench .coverage-unavailable {
+  --bar-color: var(--review-muted);
+}
+
+.evaluation-simple .category-choice {
+  grid-template-columns: minmax(0, 1fr) auto 18px;
+  gap: 6px 8px;
+  padding-block: 12px;
+}
+
+.category-choice .category-choice-name {
+  grid-column: 1 / 3;
+}
+
+.category-choice > .category-choice-percent {
+  grid-column: 2;
+  grid-row: 2;
+  color: var(--bar-color);
+  font-weight: 600;
+}
+
+.category-choice > .category-progress {
+  grid-column: 1;
+  grid-row: 2;
+  height: 5px;
+  min-width: 0;
+  align-self: center;
+  background: color-mix(in srgb, var(--bar-color) 16%, white);
+}
+
+/* Display category progress with the existing sweep. */
+.category-progress .category-fill {
+  min-width: 3px;
+}
+
+.category-progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 0%, #ffffff20 22%, #ffffffed 48%, #ffffff50 65%, transparent 100%);
+  transform: translateX(-100%);
+}
+
+.category-choice:is(:hover, :focus-visible) .category-progress::after {
+  animation: category-bar-glass 1s ease-out both;
+}
+
+/* Define the movement used by this visual effect. */
+@keyframes category-bar-glass {
+  0% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .category-choice:is(:hover, :focus-visible) .category-progress::after {
+    animation: none;
+  }
+}
+
+.category-choice > small {
+  grid-column: 1 / 3;
+  grid-row: 3;
+}
+
+.evaluation-simple .category-choice > svg {
+  grid-column: 3;
+  grid-row: 1 / 4;
+}
+
+/* Arrange requirements for the selected category. */
+.category-review {
+  min-width: 0;
+  padding: 16px;
+}
+
+.category-review-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.category-review-heading {
+  min-width: 0;
+}
+
+.category-review-heading h2 {
+  font-size: 20px;
+}
+
+.category-review-heading p {
+  margin-top: 4px;
+  color: var(--review-muted);
+}
+
+.requirement-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.evaluation-simple .requirement-filters .button {
+  background: var(--review-surface);
+  color: var(--review-muted);
+  box-shadow: none;
+}
+
+.evaluation-simple .requirement-filters .button[aria-pressed="true"] {
+  background: var(--review-soft);
+  color: var(--review-primary);
+  border-color: var(--review-primary);
+}
+
+.requirement-records {
+  min-height: 0;
+}
+
+/* Keep each expandable requirement in one record. */
+.requirement-item {
+  border-bottom: 1px solid var(--eval-line);
+}
+
+/* Show the requirement result before expansion. */
+.requirement-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 14px 4px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 55px;
+}
+
+.requirement-summary::-webkit-details-marker {
+  display: none;
+}
+
+.requirement-summary:hover {
+  background: var(--review-soft);
+}
+
+.requirement-title {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.requirement-title strong {
+  font-weight: 500;
+}
+
+.requirement-title > span,
+.requirement-reference {
+  color: var(--review-muted);
+}
+
+.requirement-reference {
+  overflow-wrap: anywhere;
+}
+
+.requirement-open {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  color: var(--review-primary);
+}
+
+.requirement-open svg {
+  width: 18px;
+}
+
+.requirement-item[open] > summary .requirement-open svg {
+  transform: rotate(90deg);
+}
+
+.evaluation-simple .requirement-item .finding-card {
+  margin: 0 0 12px;
+  border: 1px solid var(--eval-line);
+}
+
+.evaluation-simple .finding-main {
+  padding: 0;
+}
+
+.evaluation-simple .finding-description,
+.evaluation-simple .finding-evidence {
+  padding: 12px;
+}
+
+.evaluation-simple .finding-description {
+  padding-bottom: 0;
+}
+
+/* Match the selected category's evidence status, including its expanded card. */
+.evaluation-simple .requirement-item {
+  --evidence-tint: color-mix(in srgb, var(--bar-color) 7%, white);
+  margin-bottom: 10px;
+  border: 1px solid color-mix(in srgb, var(--bar-color) 22%, white);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.evaluation-simple .requirement-summary {
+  position: relative;
+  isolation: isolate;
+  padding: 14px 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.evaluation-simple .requirement-summary::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  background: var(--evidence-tint);
+  z-index: -1;
+}
+
+.evaluation-simple .requirement-summary .requirement-title {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  padding-right: 12px;
+}
+
+.evaluation-simple .requirement-title {
+  color: var(--review-text);
+}
+
+.evaluation-simple .requirement-title > span {
+  color: var(--review-muted);
+}
+
+.evaluation-simple .requirement-summary > .status {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.evaluation-simple .requirement-reference {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.evaluation-simple .requirement-open {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.evaluation-simple .requirement-item .finding-card {
+  border: 0;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+.app-shell .evaluation-simple .requirement-item .finding-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 0;
+}
+
+.evaluation-simple .finding-description {
+  background: var(--evidence-tint);
+  padding: 12px;
+}
+
+.evaluation-simple .finding-description :is(h3, p),
+.evaluation-simple .finding-description .notice {
+  color: var(--review-text);
+}
+
+.evaluation-simple .finding-description .finding-meta {
+  color: var(--review-muted);
+}
+
+.evaluation-simple .finding-description .notice {
+  background: transparent;
+  border-color: var(--eval-line);
+}
+
+.evaluation-simple .finding-description .status[data-tone] {
+  background: white;
+  color: #182f46;
+}
+
+.evaluation-simple .requirement-item .review-form {
+  width: 50%;
+  margin-left: 50%;
+}
+
+.evaluation-simple .requirement-summary:is(:hover, :focus-visible)::before {
+  background: color-mix(in srgb, var(--bar-color) 10%, white);
+}
+
+.workbench-note {
+  padding: 10px 16px;
+  border-top: 1px solid var(--eval-line);
+  color: var(--review-muted);
+}
+
+.evaluation-simple :is(.category-choice, .requirement-summary, .supplier-more summary):focus-visible {
+  outline: 3px solid var(--review-primary);
+  outline-offset: -3px;
+}
+
+/* Adapt panel scrolling to the available screen height. */
+@media (min-width: 1024px) and (min-height: 650px) {
+  .app-shell .evaluation-simple .evaluation-content {
+    overflow: hidden;
+  }
+
+  .app-shell .evaluation-simple .supplier-workbench {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .evaluation-simple .review-guidance,
+  .evaluation-simple .workbench-note {
+    flex-shrink: 0;
+  }
+
+  .evaluation-simple .category-workspace {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .evaluation-simple .category-navigation,
+  .evaluation-simple .category-review {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .evaluation-simple .category-navigation > h2,
+  .evaluation-simple .category-review-heading,
+  .evaluation-simple .requirement-filters {
+    flex-shrink: 0;
+  }
+
+  .evaluation-simple .category-choices,
+  .evaluation-simple .requirement-records {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 1100px) {
+  .app-shell .evaluation-simple .evaluation-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-shell .evaluation-simple .supplier-summary {
+    display: block;
+  }
+
+  .evaluation-simple .supplier-summary .compliance-number {
+    display: inline-block;
+    margin-right: 16px;
+  }
+
+  .evaluation-simple .supplier-summary > .small {
+    display: inline-block;
+  }
+}
+
+/* Adapt panel scrolling to the available screen height. */
+@media (max-width: 1100px) and (min-width: 1024px) and (min-height: 650px) {
+  .app-shell .evaluation-simple .evaluation-layout {
+    overflow: auto;
+    display: block;
+  }
+
+  .app-shell .evaluation-simple .evaluation-content {
+    overflow: visible;
+    margin-top: 12px;
+  }
+
+  .app-shell .evaluation-simple .supplier-workbench {
+    height: auto;
+  }
+
+  .evaluation-simple .category-choices {
+    max-height: 55svh;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 700px) {
+  .category-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .category-navigation {
+    border-right: 0;
+    border-bottom: 1px solid var(--eval-line);
+  }
+
+  .category-choices {
+    max-height: 220px;
+    overflow: auto;
+  }
+
+  .category-review {
+    padding: 12px;
+  }
+
+  .requirement-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .requirement-summary .status {
+    justify-self: start;
+  }
+
+  .requirement-open {
+    justify-content: flex-start;
+  }
+
+  .evaluation-simple .supplier-more summary {
+    min-height: 44px;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 1300px) {
+  .evaluation-simple .requirement-summary {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    gap: 0;
+  }
+
+  .evaluation-simple .requirement-summary::before {
+    display: none;
+  }
+
+  .evaluation-simple .requirement-summary .requirement-title {
+    grid-column: 1;
+    grid-row: auto;
+    background: var(--evidence-tint);
+    padding: 14px 12px;
+  }
+
+  .evaluation-simple .requirement-summary > .status {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 12px 12px 0;
+  }
+
+  .evaluation-simple .requirement-reference,
+  .evaluation-simple .requirement-open {
+    grid-column: 1;
+    grid-row: auto;
+    padding: 8px 12px;
+  }
+
+  .app-shell .evaluation-simple .requirement-item .finding-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .evaluation-simple .requirement-item .review-form {
+    width: 100%;
+    margin-left: 0;
+  }
+}

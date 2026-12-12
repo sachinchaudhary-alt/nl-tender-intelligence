@@ -1,0 +1,117 @@
+/* Cover detail-page colors while preserving shared geometry. */
+/* Complete the detail-page palette. These overrides change colors only;
+   classic owns all geometry, typography, responsive rules and interactions. */
+html[data-theme="pastel"] :is(body, #root) {
+  color: var(--theme-text);
+  background-color: var(--theme-page);
+}
+
+html[data-theme="pastel"] :is(.modal, .tender-action, .draft-steps button, .example-button, .bidder-tile) {
+  color: var(--theme-text);
+  background-color: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="pastel"] :is(.brand span, .register-filter, .review-bidder, .review-file-list li, .sample-paper, .document-row, .clause, .selected-files li) {
+  border-color: var(--theme-border);
+}
+
+html[data-theme="pastel"] :is(.page-title p, dd, .next-step p, .tender-action > span:last-child, .finding-facts dt, .supplier-history p, .supplier-document-counts, .evidence-context, .evaluation-page .evaluation-context, .category-legend > span, .category-disclosure, .category-evidence-heading p, .category-evidence-note, .category-evidence-empty p, .category-lock, .category-toggle, .summary-source, .review-search svg) {
+  color: var(--theme-muted);
+}
+
+html[data-theme="pastel"] :is(.finding-facts dd, .summary-source strong, .category-name, .supplier-document-counts strong, .evaluation-page .bidder-tile strong) {
+  color: var(--theme-navy);
+}
+
+html[data-theme="pastel"] :is(.evaluation-context svg, .review-columns h2 svg, .document-row > svg, .review-file-list li > svg, .finding-source > svg, .sealed-note > svg, .account > svg) {
+  color: var(--theme-primary);
+}
+
+html[data-theme="pastel"] :is(.summary-source-link, .review-form summary) {
+  color: var(--theme-blue-text);
+}
+
+html[data-theme="pastel"] :is(.notice, .chat-answer, .saved-decision) {
+  border-color: var(--theme-secondary);
+}
+
+/* Distinguish a saved session decision from workbook data. */
+html[data-theme="pastel"] .saved-decision {
+  border-left-color: var(--theme-green-text);
+}
+
+html[data-theme="pastel"] :is(.source-link, .step-number, .simple-stats > div) {
+  background: var(--theme-blue-soft);
+}
+
+html[data-theme="pastel"] :is(.source-link, .simple-stats strong) {
+  color: var(--theme-blue-text);
+}
+
+html[data-theme="pastel"] :is(.source-link, .text-button, .example-button, .draft-steps button):not(:disabled):is(:hover, :focus-visible) {
+  background-color: var(--theme-blue-hover);
+  color: var(--theme-blue-text);
+}
+
+/* Keep drafting stages readable and selectable. */
+html[data-theme="pastel"] .draft-steps button.selected {
+  background: var(--theme-blue-soft);
+  color: var(--theme-blue-text);
+  border-color: var(--theme-secondary);
+}
+
+html[data-theme="pastel"] .draft-steps button.selected .step-number {
+  background: var(--theme-primary);
+  color: white;
+}
+
+/* Keep workflow context links aligned. */
+html[data-theme="pastel"] .context-nav {
+  background: transparent;
+}
+
+html[data-theme="pastel"] .context-nav > [aria-current="page"] {
+  background: var(--theme-blue-soft);
+  color: var(--theme-blue-text);
+  border-color: var(--theme-primary);
+}
+
+/* Keep form fields readable and easy to use. */
+html[data-theme="pastel"] input::file-selector-button {
+  background: var(--theme-blue-soft);
+  color: var(--theme-blue-text);
+  border-color: var(--theme-secondary);
+}
+
+html[data-theme="pastel"] input::file-selector-button:hover {
+  background: var(--theme-blue-hover);
+}
+
+html[data-theme="pastel"] :is(.review-error, .signin-error) {
+  color: var(--theme-red-text);
+}
+
+html[data-theme="pastel"] .signin-page .signin-form input[aria-invalid="true"] {
+  border-color: var(--theme-red-text);
+}
+
+html[data-theme="pastel"] :is(.signin-credentials, .chat-answer) {
+  border-left-color: var(--theme-secondary);
+}
+
+/* Pair result colors with visible labels. */
+html[data-theme="pastel"] .status[data-tone="neutral"] {
+  background: #eef2f7;
+  color: #45556b;
+}
+
+html[data-theme="pastel"] .sample-paper {
+  background: var(--theme-subtle);
+  color: var(--theme-text);
+}
+
+html[data-theme="pastel"] mark {
+  background: var(--theme-amber);
+  color: var(--theme-amber-text);
+}

@@ -1,0 +1,102 @@
+/* Separate the header from page content. */
+/* Align the NPCL brand, navigation and account controls. */
+.site-header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Align branding, navigation and account actions. */
+.header-inner {
+  max-width: 1440px;
+  min-height: 68px;
+  margin: auto;
+  padding: 8px 28px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+/* Keep the NPCL logo and name together. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: #122644;
+  flex-shrink: 0;
+}
+
+.brand strong {
+  font-size: 26px;
+  letter-spacing: -1.4px;
+  color: var(--navy);
+}
+
+.brand .npcl-logo {
+  display: block;
+  width: 112px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 650px) {
+  .brand .npcl-logo {
+    width: 120px;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 359px) {
+  .brand {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .brand span {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+.brand span {
+  border-left: 1px solid #bac5d4;
+  padding-left: 16px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.header-inner nav {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-inner nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  color: #364759;
+}
+
+.header-inner nav a.active {
+  border-color: var(--navy);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* Align the user context and sign-out control. */
+.account {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  flex-wrap: wrap;
+}

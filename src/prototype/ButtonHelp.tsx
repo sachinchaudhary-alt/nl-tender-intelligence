@@ -1,5 +1,6 @@
+// Explain actions on hover, focus and touch hold.
 import { useEffect } from "react";
-import "./button-help.css";
+import "../styles/components/button-help.css";
 
 const selector = 'button, a[href], summary, [role="button"], input[type="file"], input[type="radio"]';
 
@@ -74,7 +75,9 @@ function describe(el: HTMLElement): { label: string; text: string } {
   return { label: label.slice(0, 180), text };
 }
 
+// Manage help popups without changing normal button clicks.
 export function ButtonHelp() {
+  // Register help events and remove listeners during cleanup.
   useEffect(() => {
     const popup = document.createElement("div");
     popup.id = "action-help-popup";
@@ -91,7 +94,9 @@ export function ButtonHelp() {
     let touchTimer = 0;
     let held: HTMLElement | null = null;
     let touchStart: { x: number; y: number } | null = null;
+// Find the nearest action that supports help.
     const find = (target: EventTarget | null) => target instanceof Element ? target.closest<HTMLElement>(selector) : null;
+// Remove the popup and its accessibility reference.
     const hide = () => {
       window.clearTimeout(timer);
       if (active) {
@@ -102,6 +107,7 @@ export function ButtonHelp() {
       active = null;
       popup.hidePopover();
     };
+// Position help near the action and link its description.
     const show = (el: HTMLElement) => {
       hide();
       if (!el.isConnected) return;
@@ -119,19 +125,24 @@ export function ButtonHelp() {
       const below = rect.bottom + 8;
       popup.style.top = `${Math.max(8, Math.min(below + box.height > window.innerHeight - 8 ? rect.top - box.height - 8 : below, window.innerHeight - box.height - 8))}px`;
     };
+// Show hover help for pointer users.
     const over = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
       if (popup.contains(e.target as Node)) { window.clearTimeout(timer); return; }
       const el = find(e.target);
       if (el && el !== active) { window.clearTimeout(timer); timer = window.setTimeout(() => show(el), 300); }
     };
+// Hide help after leaving the action and popup.
     const out = (e: PointerEvent) => {
       if (e.relatedTarget instanceof Node && (active?.contains(e.relatedTarget) || popup.contains(e.relatedTarget))) return;
       window.clearTimeout(timer);
       timer = window.setTimeout(hide, 120);
     };
+// Show the same help for keyboard focus.
     const focus = (e: FocusEvent) => { const el = find(e.target); if (el) show(el); };
+// Cancel a pending long-press gesture.
     const cancelTouch = () => { window.clearTimeout(touchTimer); touchStart = null; };
+// Start touch-hold help without executing the action.
     const down = (e: PointerEvent) => {
       hide(); held = null;
       if (e.pointerType !== "touch") return;
@@ -140,11 +151,14 @@ export function ButtonHelp() {
       touchStart = { x: e.clientX, y: e.clientY };
       touchTimer = window.setTimeout(() => { held = el; show(el); }, 600);
     };
+// Cancel touch help when the user starts scrolling.
     const move = (e: PointerEvent) => { if (touchStart && Math.hypot(e.clientX - touchStart.x, e.clientY - touchStart.y) > 10) { cancelTouch(); held = null; hide(); } };
+// Suppress the click produced by a completed touch hold.
     const click = (e: MouseEvent) => {
       if (held && find(e.target) === held) { e.preventDefault(); e.stopPropagation(); held = null; return; }
       hide();
     };
+// Allow Escape to dismiss action help.
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") hide(); };
     document.addEventListener("pointerover", over);
     document.addEventListener("pointerout", out);
@@ -156,7 +170,9 @@ export function ButtonHelp() {
     document.addEventListener("pointercancel", cancelTouch, true);
     document.addEventListener("click", click, true);
     document.addEventListener("keydown", key);
+// Hide help when its anchor moves during scrolling.
     const scroll = (e: Event) => { if (!popup.contains(e.target as Node)) hide(); };
+// Avoid the browser menu after showing touch-hold help.
     const contextMenu = (e: MouseEvent) => { if (held && find(e.target) === held) e.preventDefault(); };
     document.addEventListener("contextmenu", contextMenu);
     document.addEventListener("scroll", scroll, true);

@@ -1,16 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+// Show public notices, original attachments and demo evaluation links.
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { fetchTenderDocument } from "../services/liveTenders";
 import { usePrototype } from "./StateContext";
-import { Evaluation } from "./Evaluation";
+const Evaluation = lazy(() => import("./Evaluation").then((m) => ({ default: m.Evaluation })));
 import { Back, Icon, Modal, PageTitle, ScrollTable, Status, NavigationLink as Link } from "./UI";
-import "./live-tenders.css";
+import "../styles/pages/tenders/live-tenders.css";
 import { TenderCards, TenderViewToggle } from "./TenderCards";
 
+// Link directly to the public NPCL tender website.
 function SourceLink() {
   return <a href="https://www.noidapower.com/tenders" target="_blank" rel="noopener noreferrer">NPCL source website</a>;
 }
 
+// Search public notices without changing their source statuses.
 export function LiveTenderRegister({ onSample, onCreate }: { onSample: () => void; onCreate: () => void }) {
   const { liveTenders: live, canEdit, tenderView } = usePrototype();
   const navigate = useNavigate();
@@ -50,6 +53,7 @@ export function LiveTenderRegister({ onSample, onCreate }: { onSample: () => voi
   </section>;
 }
 
+// View or download original public attachments.
 export function LiveTenderDocuments() {
   const { id } = useParams();
   const { liveTenders: live } = usePrototype();
@@ -59,8 +63,11 @@ export function LiveTenderDocuments() {
   const [preview, setPreview] = useState<{ url: string; name: string } | null>(null);
   const requestRef = useRef<AbortController | null>(null);
   const previewUrl = useRef("");
+  // Cancel attachment requests and release preview URLs on exit.
   useEffect(() => () => { requestRef.current?.abort(); requestRef.current = null; URL.revokeObjectURL(previewUrl.current); }, [id]);
+  // Release the temporary file URL when closing its preview.
   const closePreview = () => { URL.revokeObjectURL(previewUrl.current); previewUrl.current = ""; setPreview(null); };
+  // Fetch one original attachment for viewing or download.
   const open = async (filename: string, action: "view" | "download") => {
     if (!tender?.files.includes(filename)) return;
     requestRef.current?.abort();
@@ -86,7 +93,7 @@ export function LiveTenderDocuments() {
   };
   if (!tender) return <><Back /><PageTitle title={live.loading ? "Loading tender…" : "Tender unavailable"} /><p role="status">{live.error || (live.loading ? "Fetching the public NPCL register." : "This tender is not in the current NPCL response.")}</p><button className="button icon-only" disabled={live.loading} onClick={() => void live.refresh()} aria-label="Retry" title="Retry"><Icon name="refresh" /></button><SourceLink /></>;
   return <div className="live-documents">
-    <div className="page-band tender-navigation-band"><div className="live-topbar"><Back>Live tenders</Back><PageTitle title={tender.nitno}>{tender.tender_desc}</PageTitle><Link className="button primary live-topbar-action" to={`/live-tenders/${tender.srno}/demo-evaluation`}><Icon name="analytics" />Open demo evaluation</Link></div></div>
+    <div className="page-band tender-navigation-band"><div className="live-topbar"><Back>Live tenders</Back><div className="live-tender-heading"><h1>{tender.nitno}</h1><details className="compact-page-help"><summary>Tender description</summary><p>{tender.tender_desc}</p></details></div><Link className="button primary live-topbar-action" to={`/live-tenders/${tender.srno}/demo-evaluation`}><Icon name="analytics" />Open demo evaluation</Link></div></div>
     <section className="panel tender-panel">
       <div className="section-heading"><div><h2>Tender documents</h2><p className="register-summary">{tender.files.length} attachments · Tender date: {tender.tender_date || "Unavailable"} · Valid to: {tender.valid_to || "Unavailable"}</p></div><div className="actions"><Status>{tender.tender_status || "Unavailable"}</Status><Link className="button" to={`/review-evaluation?tender=${encodeURIComponent(`live:${tender.srno}`)}`} data-help="Start a document-selection review for this live tender. Select public criteria references and add bidder files; no automated analysis is performed.">Review bidder submissions<Icon name="right" /></Link></div></div>
       {error && <p className="notice" role="alert">{error}</p>}
@@ -103,10 +110,11 @@ export function LiveTenderDocuments() {
   </div>;
 }
 
+// Pair live notice context with the fixed workbook example.
 export function LiveDemoEvaluation() {
   const { id } = useParams();
   const { liveTenders: live } = usePrototype();
   const tender = live.items.find((t) => String(t.srno) === id);
   if (!tender) return <><Back to="/tenders">Live tenders</Back><PageTitle title={live.loading ? "Loading tender…" : "Tender unavailable"} /><p role="status">{live.error || (live.loading ? "Fetching the public NPCL register." : "This tender is not in the current NPCL response.")}</p></>;
-  return <Evaluation tenderId="lt-cables" live={tender} />;
+  return <Suspense fallback={<p role="status">Loading evaluation…</p>}><Evaluation tenderId="lt-cables" live={tender} /></Suspense>;
 }

@@ -1,0 +1,8 @@
+/* Load pastel color overrides after the classic layer. */
+@import "../../components/profile-menu.css";
+@import "tokens-and-surfaces.css";
+@import "register.css";
+@import "workflow.css";
+@import "detail-pages.css";
+@import "evaluation.css";
+@import "transitions.css";

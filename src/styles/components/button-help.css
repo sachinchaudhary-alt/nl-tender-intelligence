@@ -1,0 +1,39 @@
+/* Show compact action explanations above the page. */
+.action-help-popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 16px));
+  padding: 12px 14px;
+  border: 1px solid #d5e3ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #182b42;
+  box-shadow: 0 5px 20px #142b4926;
+  font: 400 16px/1.45 Inter, sans-serif;
+  overflow-wrap: anywhere;
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+}
+
+.action-help-popup strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: #0078bf;
+}
+
+.action-help-popup span {
+  display: block;
+}
+
+[data-theme="pastel"] .action-help-popup {
+  border-color: #e1e8f0;
+  color: #182b42;
+}
+
+[data-theme="pastel"] .action-help-popup strong {
+  color: #2478b5;
+}

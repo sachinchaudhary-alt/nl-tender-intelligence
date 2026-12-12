@@ -1,9 +1,10 @@
+// Show tender references and local file selections for the demo.
 import { useState, type ChangeEvent } from "react";
 import { useParams } from "react-router-dom";
 import { usePrototype } from "./StateContext";
-import { bidders } from "./data";
-import { bidderRecords } from './workbook';
+import { workbookBidders as bidders, bidderRecords } from './workbook';
 import { Back, Icon, Modal, PageTitle, ScrollTable, Status, NavigationLink as Link } from "./UI";
+// Keep selected file metadata with the current tender.
 export function Documents() {
   const { id = "" } = useParams();
   const s = usePrototype();
@@ -22,6 +23,7 @@ export function Documents() {
     );
   const sample = id === "lt-cables";
   const selected = s.files.filter((f) => f.tenderId === id);
+  // Add selected file metadata to this tender in memory.
   const select = (e: ChangeEvent<HTMLInputElement>) => {
     const incoming = Array.from(e.target.files ?? []);
     if (!incoming.length) return;
@@ -46,16 +48,12 @@ export function Documents() {
   };
   return (
     <>
-      <Back />
-      <PageTitle title={tender.title}>
-        Select the tender documents, review the requirement examples, then
-        organise bidder files.
-      </PageTitle>
+      <div className="compact-page-heading"><Back /><h1>{tender.title}</h1>
       <nav className="context-nav" aria-label="Tender workflow">
         <Link to={`/tenders/${id}/draft`}>Tender draft</Link>
         <span aria-current="page">Documents & bids</span>
         <Link to={`/tenders/${id}/evaluation`}>Evaluation</Link>
-      </nav>
+      </nav></div>
       <div className="documents-layout">
         <section className="panel padded" tabIndex={0} aria-label="Tender documents; scroll for more">
           <h2>

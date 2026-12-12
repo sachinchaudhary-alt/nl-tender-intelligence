@@ -1,0 +1,172 @@
+/* Adapt this section to the matching screen width. */
+/* Adapt category evidence and bidder controls to screen size. */
+@media (max-width: 1000px) {
+  .evaluation-page .evaluation-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .category-bar-row {
+    grid-template-columns: minmax(0, 1fr) 100px 24px;
+    gap: 8px 12px;
+  }
+
+  .category-name {
+    grid-column: 1;
+  }
+
+  .category-coverage {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .category-value {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .category-toggle {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .evaluation-page .supplier-summary {
+    padding: 18px;
+  }
+
+  .evaluation-page .evaluation-shortcuts .tender-action {
+    padding: 10px;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 900px) {
+  .evaluation-page .evaluation-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .evaluation-page .bidder-rail {
+    grid-template-columns: repeat(6, 185px);
+  }
+
+  .evaluation-page .supplier-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 20px;
+  }
+
+  .supplier-summary .supplier-label,
+  .supplier-summary h2,
+  .supplier-summary dl,
+  .supplier-summary .sealed-note,
+  .supplier-summary .supplier-open,
+  .supplier-summary > h3,
+  .supplier-summary > p:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .evaluation-page .supplier-summary .compliance-number {
+    margin-top: 12px;
+  }
+
+  .supplier-summary > .small {
+    align-self: center;
+  }
+
+  .supplier-summary .supplier-document-counts {
+    grid-column: 1 / -1;
+  }
+
+  .supplier-summary .supplier-history,
+  .supplier-summary .supplier-exclusions {
+    grid-column: 1 / -1;
+  }
+
+  .evidence-filters {
+    width: 100%;
+  }
+
+  .evaluation-page .filter-panel label,
+  .evaluation-page .filter-panel label:last-child {
+    width: auto;
+    flex: 1 1 180px;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (min-width: 1024px) {
+  .category-bar-row {
+    min-height: 75px;
+  }
+
+  .category-evidence-heading select {
+    min-height: 55px;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 1200px) {
+  .evaluation-page .category-evidence-panel .finding-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .category-evidence-panel .finding-card::before {
+    display: none;
+  }
+
+  .category-evidence-panel .finding-description {
+    background: var(--bar-color);
+  }
+
+  .evaluation-page .category-evidence-panel .review-form {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* Respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .category-expansion {
+    transition: none;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 480px) {
+  .evaluation-page .evaluation-heading .actions {
+    width: 100%;
+  }
+
+  .evaluation-page .evaluation-heading .actions > .button {
+    flex: 1 1 100%;
+  }
+
+  .evaluation-page .evaluation-shortcuts .tender-action {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .evaluation-page .evaluation-shortcuts .action-icon {
+    width: 24px;
+  }
+
+  .evaluation-page .finding-main,
+  .evaluation-page .filter-panel {
+    padding: 12px;
+  }
+
+  .review-form summary {
+    padding: 8px 12px;
+    flex-wrap: wrap;
+  }
+
+  .review-form summary > span {
+    margin-left: 0;
+  }
+
+  .review-fields {
+    padding: 4px 16px 16px;
+  }
+}

@@ -1,12 +1,16 @@
+// Check public-response handling with mocked requests, without network calls.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 
+// Load the frontend helpers directly for isolated checks.
 const code = stripTypeScriptTypes(readFileSync(new URL('../src/services/liveTenders.ts', import.meta.url), 'utf8'));
 const { fetchLiveTenders, fetchTenderDocument } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
+// Keep the real fetch function so cleanup can restore it.
 const originalFetch = globalThis.fetch;
 const sample = { srno: 1, nitno: 'NPCL/TEST', tender_desc: 'Public test notice', tender_date: '2026-11-19', valid_to: '2025-01-01', tender_status: 'ACTIVE', status: 'APPROVED', files: ['Bid & Corrigendum #1.pdf', null] };
 try {
+// Verify notice ordering and unchanged source dates and statuses.
   globalThis.fetch = async () => Response.json([sample, { ...sample, srno: 2, tender_date: '2026-12-01' }]);
   const rows = await fetchLiveTenders();
   assert.equal(rows[0].srno, 2);
@@ -20,6 +24,7 @@ try {
   globalThis.fetch = async () => new Response('', { status: 503 });
   await assert.rejects(fetchLiveTenders(), /503/);
 
+// Check attachment decoding and safe filename encoding.
   const pdf = '%PDF-1.7\npublic document test';
   globalThis.fetch = async (url) => {
     assert.ok(url.endsWith('filename=Bid%20%26%20Corrigendum%20%231.pdf'));
@@ -32,6 +37,7 @@ try {
   assert.equal(await (await fetchTenderDocument('a.pdf')).text(), pdf);
   globalThis.fetch = async () => new Response(Buffer.from('PK\x03\x04').toString('base64'), { headers: { 'Content-Type': 'text/plain' } });
   assert.equal((await fetchTenderDocument('a.docx')).type, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+// Verify invalid files and HTTP errors are rejected.
   globalThis.fetch = async () => new Response('<html>Error</html>', { headers: { 'Content-Type': 'text/html' } });
   await assert.rejects(fetchTenderDocument('a.pdf'), /error instead/);
   globalThis.fetch = async () => new Response('not-base64!', { headers: { 'Content-Type': 'text/plain' } });

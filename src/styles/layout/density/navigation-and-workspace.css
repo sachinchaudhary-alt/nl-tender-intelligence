@@ -1,0 +1,356 @@
+/* Keep shared navigation and tender controls compact. */
+/* Shared compact spacing for both appearances. Keep reading type, control
+   targets and the existing responsive/document-scrolling fallbacks intact. */
+/* Reciprocal Documents/Evaluation navigation uses the same top edge and hit areas. */
+.app-shell .page-band.tender-navigation-band {
+  justify-content: flex-start;
+}
+
+.app-shell .tender-navigation-band :is(.live-topbar, .evaluation-topbar) {
+  min-height: 55px;
+  align-items: start;
+  margin-block: 0 6px;
+}
+
+.app-shell .tender-navigation-band :is(.evaluation-topbar-actions, .evaluation-topbar-left) {
+  margin: 0;
+  align-self: start;
+}
+
+.app-shell .tender-navigation-band :is(.live-topbar-action, .evaluation-topbar-actions > .button) {
+  width: 250px;
+  min-height: 55px;
+  justify-content: center;
+}
+
+.app-shell .tender-navigation-band :is(.live-topbar > .back-link, .evaluation-topbar-left > .button) {
+  width: 220px;
+  min-height: 55px;
+  justify-content: center;
+  margin: 0;
+}
+
+.app-shell .tender-navigation-band .evaluation-topbar-title {
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Evaluation context uses its content height so details and bidder records sit higher. */
+.app-shell .evaluation-page > .page-band {
+  min-height: 0;
+  justify-content: flex-start;
+  margin-bottom: 6px;
+}
+
+/* Keep return navigation, title and actions aligned. */
+.app-shell .evaluation-page .evaluation-topbar {
+  margin-block: 0 2px;
+}
+
+/* Show compact tender context above evaluation records. */
+.app-shell .evaluation-page .evaluation-details {
+  margin-bottom: 0;
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 900px) {
+  .app-shell .tender-navigation-band :is(.live-topbar, .evaluation-topbar) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+
+  .app-shell .tender-navigation-band :is(.live-topbar > .back-link, .evaluation-topbar-left) {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .app-shell .tender-navigation-band .evaluation-topbar-actions {
+    display: contents;
+  }
+
+  .app-shell .tender-navigation-band :is(.live-topbar-action, .evaluation-topbar-actions > .button) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .app-shell .tender-navigation-band :is(.live-topbar > .back-link, .evaluation-topbar-left > .button) {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .app-shell .tender-navigation-band .evaluation-topbar-left {
+    width: 100%;
+  }
+
+  .app-shell .tender-navigation-band :is(.live-topbar .page-title, .evaluation-topbar-title) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    order: 0;
+  }
+
+  .app-shell .tender-navigation-band .evaluation-topbar-actions > .text-button {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: end;
+  }
+}
+
+.app-branding,
+.signin-page .app-branding.signin-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--theme-surface, white);
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.app-branding > img {
+  width: 48px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* Align branding, navigation and account actions. */
+.app-shell .header-inner {
+  min-height: 72px;
+  padding-block: 4px;
+}
+
+/* Use the available page width. */
+.app-shell .main-container {
+  padding-top: 12px;
+}
+
+.app-shell .main-container.compact-top {
+  padding-top: 12px;
+}
+
+/* Align the page title and its actions. */
+.app-shell .compact-page-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.app-shell .compact-page-heading > .back-link {
+  margin: 0;
+}
+
+.app-shell .compact-page-heading h1 {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .compact-page-heading > h1,
+.app-shell .compact-heading-context {
+  flex: 1;
+  min-width: min(100%, 240px);
+}
+
+.compact-heading-context {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.compact-heading-context > span {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.compact-page-help summary {
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.compact-page-help p {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .compact-page-heading .context-nav {
+  margin: 0;
+  padding: 0;
+}
+
+.app-shell .live-documents > .page-band {
+  min-height: 0;
+  margin-bottom: 6px;
+}
+
+.app-shell .live-documents .live-topbar {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  margin-bottom: 0;
+}
+
+.live-tender-heading {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.live-tender-heading h1 {
+  font-size: 22px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.live-tender-heading .compact-page-help summary {
+  min-height: 55px;
+}
+
+@media (max-width: 900px) {
+  .app-shell .live-documents .live-topbar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .live-tender-heading {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1023px) {
+  .compact-page-help summary,
+  .live-tender-heading .compact-page-help summary {
+    min-height: 44px;
+  }
+}
+
+.app-shell .page-title {
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.app-shell .page-title p {
+  margin-top: 4px;
+}
+
+/* Keep return navigation recognizable. */
+.app-shell .back-link {
+  margin-bottom: 6px;
+}
+
+/* Provide a shared content surface. */
+.app-shell .panel.padded {
+  padding-block: 14px;
+}
+
+/* Align section labels and controls. */
+.app-shell .section-heading {
+  padding-bottom: 8px;
+  gap: 8px 16px;
+}
+
+/* Highlight contextual guidance without changing the workflow. */
+.app-shell .notice {
+  padding-block: 8px;
+  margin-block: 8px;
+}
+
+/* Make validation errors visible. */
+.app-shell .error {
+  padding-block: 8px;
+  margin-block: 8px;
+}
+
+/* Provide a clear state when records are unavailable. */
+.app-shell .empty {
+  padding-block: 18px;
+}
+
+.app-shell .empty p {
+  margin-block: 8px 12px;
+}
+
+/* Keep record columns aligned. */
+.app-shell .table-hint {
+  margin-block: 0 6px;
+}
+
+.app-shell :is(.button, .back-link, .text-button, .row-link) {
+  padding-block: 6px;
+}
+
+/* Keep stage tiles in a consistent row. */
+.app-shell .tender-kpis {
+  margin-bottom: 10px;
+}
+
+/* Show the selected tender stage without moving the tile. */
+.app-shell .tender-kpi {
+  padding-block: 12px;
+  gap: 4px;
+}
+
+.app-shell .tender-kpi > strong {
+  margin-top: 0;
+}
+
+.app-shell :is(.tender-panel) {
+  padding-block: 10px 6px;
+}
+
+.app-shell :is(.tender-panel) > .section-heading {
+  padding-bottom: 8px;
+}
+
+.app-shell .register-summary {
+  margin-top: 2px;
+}
+
+.app-shell .compliance-home .compliance-heading-context {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+
+.app-shell .compliance-home .compliance-heading-context .register-summary {
+  margin: 0;
+}
+
+.app-shell .compliance-home .tender-panel > .section-heading {
+  align-items: center;
+  gap: 6px 16px;
+  padding-bottom: 4px;
+}
+
+.app-shell .compliance-home .table-scroll th {
+  padding-block: 4px;
+  vertical-align: top;
+  text-align: left;
+}
+
+.app-shell .tender-home .cell-detail {
+  margin-top: 2px;
+}
+
+.app-shell .register-filter {
+  margin-bottom: 6px;
+}

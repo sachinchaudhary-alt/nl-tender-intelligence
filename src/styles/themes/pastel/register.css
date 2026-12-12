@@ -1,0 +1,158 @@
+/* Apply pastel KPI, table and status colors. */
+/* Fill the existing KPI layout; sizing and spacing come from the classic layer. */
+html[data-theme="pastel"] .tender-kpis {
+  background: transparent;
+}
+
+/* Show the selected tender stage without moving the tile. */
+html[data-theme="pastel"] .tender-kpi {
+  --stage-start: #eaf5ff;
+  --stage-end: #dceeff;
+  --stage-accent: #2478b5;
+  background: linear-gradient(120deg, var(--stage-start), var(--stage-end));
+  color: var(--theme-text);
+  box-shadow: var(--theme-shadow);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+html[data-theme="pastel"] .tender-kpi[data-stage="Draft"] {
+  --stage-start: #f5f0ff;
+  --stage-end: #ede7fa;
+  --stage-accent: #7652ba;
+}
+
+html[data-theme="pastel"] .tender-kpi[data-stage="Open for bids"] {
+  --stage-start: #edf6ff;
+  --stage-end: #dfedfc;
+  --stage-accent: #2478b5;
+}
+
+html[data-theme="pastel"] .tender-kpi[data-stage="Evaluating"] {
+  --stage-start: #fffaec;
+  --stage-end: #fff1cf;
+  --stage-accent: #aa6b0d;
+}
+
+html[data-theme="pastel"] .tender-kpi[data-stage="Decided"] {
+  --stage-start: #edf9f5;
+  --stage-end: #ddf4ec;
+  --stage-accent: #27805c;
+}
+
+html[data-theme="pastel"] .tender-kpi.selected {
+  border-bottom-color: var(--stage-accent);
+}
+
+html[data-theme="pastel"] .tender-kpi.selected::after {
+  background: var(--stage-accent);
+}
+
+html[data-theme="pastel"] .tender-kpi:is(:hover, :focus-visible) {
+  color: var(--theme-text);
+  background: linear-gradient(120deg, var(--stage-start), var(--stage-end));
+  box-shadow: 0 3px 12px #142b4910;
+}
+
+html[data-theme="pastel"] .tender-kpi:not(.selected):is(:hover, :focus-visible)::after {
+  background: transparent;
+}
+
+html[data-theme="pastel"] .tender-kpi .kpi-signal {
+  color: var(--stage-accent);
+  background: transparent;
+}
+
+html[data-theme="pastel"] .tender-kpi .kpi-heading svg {
+  color: var(--stage-accent);
+}
+
+html[data-theme="pastel"] .tender-kpi > strong {
+  color: var(--theme-navy);
+}
+
+/* Keep the tile insight inside its existing helper row. */
+html[data-theme="pastel"] .kpi-insight {
+  background: #ffffff80;
+  color: var(--theme-blue-text);
+}
+
+html[data-theme="pastel"] .kpi-insight[data-tone="review"] {
+  background: var(--theme-amber);
+  color: var(--theme-amber-text);
+}
+
+html[data-theme="pastel"] .kpi-insight[data-tone="success"] {
+  background: var(--theme-mint);
+  color: var(--theme-green-text);
+}
+
+html[data-theme="pastel"] .kpi-insight[data-tone="danger"] {
+  background: var(--theme-danger);
+  color: var(--theme-red-text);
+}
+
+html[data-theme="pastel"] .kpi-insight[data-tone="neutral"] {
+  background: #ffffff80;
+  color: var(--theme-muted);
+}
+
+/* Register, evidence tables and reusable semantic badges. */
+html[data-theme="pastel"] :is(th, .tender-home th, .evaluation-page th) {
+  background: #edf2f8;
+  color: var(--theme-navy);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="pastel"] td {
+  border-color: var(--theme-border);
+}
+
+html[data-theme="pastel"] :is(.tender-home, .evaluation-page) tbody tr:is(:hover, :focus-within) {
+  background: var(--theme-blue-hover);
+}
+
+html[data-theme="pastel"] .register-file-icon {
+  background: var(--theme-blue-soft);
+  color: var(--theme-primary);
+}
+
+html[data-theme="pastel"] :is(.row-link, .source-link, .text-button) {
+  color: var(--theme-blue-text);
+}
+
+html[data-theme="pastel"] .bidder-count {
+  background: var(--theme-blue-soft);
+  color: var(--theme-blue-text);
+}
+
+html[data-theme="pastel"] .bidder-count.is-empty {
+  background: #eef2f7;
+  color: var(--theme-muted);
+}
+
+/* Pair result colors with visible labels. */
+html[data-theme="pastel"] .status[data-tone="info"] {
+  background: var(--theme-blue-soft);
+  color: var(--theme-blue-text);
+}
+
+html[data-theme="pastel"] .status[data-tone="success"],
+html[data-theme="pastel"] .status.decided {
+  background: var(--theme-mint);
+  color: var(--theme-green-text);
+}
+
+html[data-theme="pastel"] .status[data-tone="review"] {
+  background: var(--theme-amber);
+  color: var(--theme-amber-text);
+}
+
+html[data-theme="pastel"] .status[data-tone="danger"] {
+  background: var(--theme-danger);
+  color: var(--theme-red-text);
+}
+
+html[data-theme="pastel"] .status.draft {
+  background: var(--theme-lavender);
+  color: var(--theme-purple-text);
+}

@@ -1,19 +1,26 @@
-﻿import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+﻿// Connect demo state, themes and page routes.
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import { PrototypeProvider } from "./prototype/State";
-import { Shell, SignIn, TenderHome } from "./prototype/Workspace";
-import { DraftTender } from "./prototype/DraftTender";
-import { Documents } from "./prototype/Documents";
-import { EvidenceSource } from "./prototype/EvidenceSource";
-import { Evaluation } from "./prototype/Evaluation";
-import { ReviewEvaluation } from "./prototype/ReviewEvaluation";
+import { SignIn } from "./prototype/SignIn";
 import { ThemeProvider } from "./prototype/Theme";
-import { LiveTenderDocuments, LiveDemoEvaluation } from "./prototype/LiveTenders";
 import { ButtonHelp } from "./prototype/ButtonHelp";
+const Shell = lazy(() => import("./prototype/Workspace").then((m) => ({ default: m.Shell })));
+const TenderHome = lazy(() => import("./prototype/Workspace").then((m) => ({ default: m.TenderHome })));
+const DraftTender = lazy(() => import("./prototype/DraftTender").then((m) => ({ default: m.DraftTender })));
+const Documents = lazy(() => import("./prototype/Documents").then((m) => ({ default: m.Documents })));
+const EvidenceSource = lazy(() => import("./prototype/EvidenceSource").then((m) => ({ default: m.EvidenceSource })));
+const Evaluation = lazy(() => import("./prototype/Evaluation").then((m) => ({ default: m.Evaluation })));
+const ReviewEvaluation = lazy(() => import("./prototype/ReviewEvaluation").then((m) => ({ default: m.ReviewEvaluation })));
+const LiveTenderDocuments = lazy(() => import("./prototype/LiveTenders").then((m) => ({ default: m.LiveTenderDocuments })));
+const LiveDemoEvaluation = lazy(() => import("./prototype/LiveTenders").then((m) => ({ default: m.LiveDemoEvaluation })));
+// Provide shared state and render the matching route.
 export default function App() {
   return (
     <ThemeProvider><PrototypeProvider>
       <BrowserRouter>
         <ButtonHelp />
+        <Suspense fallback={<p className="muted" role="status">Loading page…</p>}>
         <Routes>
           <Route path="/tenders/:id/evidence/:findingId" element={<EvidenceSource />} />
           <Route path="/sign-in" element={<SignIn />} />
@@ -28,6 +35,7 @@ export default function App() {
           </Route>
           <Route path="*" element={<Navigate to="/tenders" replace />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </PrototypeProvider></ThemeProvider>
   );

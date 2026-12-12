@@ -1,0 +1,165 @@
+/* Align section labels and controls. */
+/* Keep forms, filters and table records aligned. */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 14px;
+}
+
+.tender-panel {
+  padding: 18px;
+}
+
+/* Keep the search icon and field aligned. */
+.search {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #b9c5d5;
+  border-radius: 8px;
+  padding: 0 14px;
+  width: 280px;
+  max-width: 100%;
+  color: #5a687a;
+}
+
+.search input {
+  border: 0;
+  padding-left: 0;
+  width: 100%;
+  background: transparent;
+}
+
+/* Keep form fields readable and easy to use. */
+input,
+select,
+textarea {
+  min-height: 44px;
+  padding: 9px 12px;
+  background: white;
+  border: 1px solid #b9c5d5;
+  border-radius: 8px;
+  width: 100%;
+  min-width: 0;
+  color: #182330;
+}
+
+/* Allow longer input without hiding its content. */
+textarea {
+  resize: vertical;
+}
+
+/* Keep form labels visible. */
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Show the active workflow view. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tabs button {
+  min-height: 44px;
+  border: 1px solid #ccd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #223751;
+  padding: 8px 14px;
+  font-size: 16px;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.tabs button.active {
+  background: #edf6fc;
+  color: #00649f;
+  border-color: #a3cce4;
+}
+
+.tabs button span {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #edf1f7;
+  color: #25364d;
+}
+
+.tender-tabs {
+  margin: 0 0 16px;
+}
+
+/* Allow records to scroll within their working panel. */
+.table-scroll {
+  overflow-x: auto;
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Keep record columns aligned. */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 16px;
+}
+
+/* Keep column headings distinct from records. */
+th {
+  background: #f5f7fa;
+  font-weight: 600;
+  color: #4d5e74;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e4e9ef;
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tender-panel table {
+  min-width: 1040px;
+}
+
+.tender-panel table td:first-child {
+  min-width: 320px;
+}
+
+/* Show supporting details beneath the primary value. */
+.cell-detail {
+  display: block;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+
+/* Make record actions clear and keyboard-accessible. */
+.row-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}

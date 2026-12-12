@@ -1,0 +1,152 @@
+/* Arrange tender documents and bidder files. */
+/* Style document lists and local file-selection controls. */
+.documents-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* Align document names, icons and actions. */
+.document-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.document-row svg {
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.document-row strong {
+  overflow-wrap: anywhere;
+}
+
+/* Display compact document and review counts. */
+.simple-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.simple-stats > div {
+  background: #f4f6fa;
+  border-radius: 8px;
+  padding: 15px;
+  font-size: 16px;
+}
+
+.simple-stats strong {
+  display: block;
+  font-size: 24px;
+  color: var(--navy);
+}
+
+.compact-list {
+  padding-left: 22px;
+  font-size: 16px;
+}
+
+.compact-list li {
+  padding: 5px 0;
+}
+
+.file-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 22px 0;
+}
+
+/* Keep local file selection visible and accessible. */
+.file-picker {
+  background: #f7faff;
+  border: 1px dashed #92adcf;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.file-picker svg {
+  color: var(--navy);
+}
+
+.file-picker p {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.file-picker input {
+  border: 0;
+  padding: 8px;
+  font-size: 16px;
+}
+
+/* Keep form fields readable and easy to use. */
+input::file-selector-button {
+  border: 1px solid #a9bcd4;
+  padding: 10px 14px;
+  background: white;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--navy);
+  margin-right: 12px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+/* List the files selected for this session. */
+.selected-files {
+  list-style: none;
+  padding: 0;
+}
+
+.selected-files li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+}
+
+.selected-files strong {
+  overflow-wrap: anywhere;
+}
+
+.documents-layout table {
+  min-width: 630px;
+}
+
+.inline-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+/* Make the next workflow action easy to find. */
+.next-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  margin-top: 26px;
+}
+
+.next-step h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.next-step p {
+  font-size: 16px;
+  color: #526176;
+}

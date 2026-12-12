@@ -1,0 +1,36 @@
+/* Apply the established page colors and text hierarchy. */
+/* User's Paytm reference: quiet type, soft surfaces and clearly aligned rows.
+   This shared visual layer does not change the prototype's workflows. */
+:root {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #17212e;
+  background: #f5f5f5;
+  --border: #e8e8eb;
+  --muted: #596575;
+  font-optical-sizing: auto;
+}
+
+/* Set the page heading hierarchy. */
+h1,
+h2,
+h3,
+h4 {
+  color: #17212e;
+  font-weight: 600;
+}
+
+h1 {
+  letter-spacing: -.6px;
+}
+
+h2 {
+  letter-spacing: -.35px;
+}
+
+h3 {
+  letter-spacing: -.2px;
+}
+
+strong {
+  font-weight: 600;
+}

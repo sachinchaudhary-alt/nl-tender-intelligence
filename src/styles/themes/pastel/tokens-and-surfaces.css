@@ -1,0 +1,133 @@
+/* Define pastel tokens and shared surface colors. */
+/* Reference palette. Component styles consume these tokens throughout the app;
+   removing this root attribute restores the unchanged classic visual layer. */
+:root[data-theme="pastel"] {
+  --theme-primary: #2478b5;
+  --theme-navy: #142b49;
+  --theme-secondary: #60a5d8;
+  --theme-page: #f3f7fc;
+  --theme-surface: #fff;
+  --theme-border: #e1e8f0;
+  --theme-text: #182b42;
+  --theme-muted: #64748b;
+  --theme-subtle: #f6f9fd;
+  --theme-blue-soft: #eaf4ff;
+  --theme-blue-hover: #f0f7ff;
+  --theme-blue-text: #2169a8;
+  --theme-lavender: #eee7fb;
+  --theme-purple-text: #6845a5;
+  --theme-amber: #fff3d6;
+  --theme-amber-text: #85530b;
+  --theme-mint: #e1f4eb;
+  --theme-green-text: #246044;
+  --theme-danger: #fbecec;
+  --theme-red-text: #943939;
+  --theme-shadow: 0 2px 8px #142b4904;
+  /* Quiet navy overlay keeps white button labels readable at the light stop. */
+  --theme-primary-gradient: linear-gradient(#142b4947, #142b4947), linear-gradient(115deg, #3595d4, #2169a8);
+  --navy: var(--theme-primary);
+  --border: var(--theme-border);
+  --muted: var(--theme-muted);
+  --signal-blue: var(--theme-blue-text);
+  --signal-cyan: #087b96;
+  --signal-green: var(--theme-green-text);
+  --signal-amber: var(--theme-amber-text);
+  --signal-red: var(--theme-red-text);
+  color: var(--theme-text);
+  background: var(--theme-page);
+}
+
+html[data-theme="pastel"] :is(h1, h2, h3, h4, .brand, .tender-name) {
+  color: var(--theme-navy);
+}
+
+html[data-theme="pastel"] :is(input, select, textarea) {
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+  background-color: var(--theme-surface);
+}
+
+html[data-theme="pastel"] :is(input, textarea)::placeholder {
+  color: var(--theme-muted);
+}
+
+html[data-theme="pastel"] :focus-visible {
+  outline-color: var(--theme-primary);
+}
+
+/* Separate the header from page content. */
+html[data-theme="pastel"] .site-header {
+  background: var(--theme-surface);
+  box-shadow: 0 3px 12px #2478b508;
+}
+
+/* Align branding, navigation and account actions. */
+html[data-theme="pastel"] .header-inner nav a {
+  color: var(--theme-text);
+}
+
+html[data-theme="pastel"] .header-inner nav a:is(.active, :hover, :focus-visible) {
+  color: var(--theme-blue-text);
+  background: var(--theme-blue-soft);
+}
+
+/* Align the user context and sign-out control. */
+html[data-theme="pastel"] .account {
+  color: var(--theme-text);
+}
+
+html[data-theme="pastel"] :is(.panel, .tender-home .panel, .evaluation-page .panel, .modal, .signin-page .signin-form) {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+  box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="pastel"] .evaluation-page {
+  --eval-line: var(--theme-border);
+}
+
+html[data-theme="pastel"] :is(.button, .back-link, .tabs button) {
+  border-color: var(--theme-border);
+  color: var(--theme-blue-text);
+  background: var(--theme-surface);
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+/* Keep shared button states readable and interactive. */
+html[data-theme="pastel"] .button.primary {
+  color: white;
+  border-color: var(--theme-primary);
+  background: var(--theme-primary-gradient);
+  box-shadow: 0 3px 8px #2478b519;
+}
+
+html[data-theme="pastel"] .button.primary:hover:not(:disabled) {
+  background: var(--theme-primary-gradient);
+  box-shadow: 0 4px 12px #2478b533;
+}
+
+html[data-theme="pastel"] :is(.button:not(.primary), .back-link, .tabs button):not(:disabled):is(:hover, :focus-visible) {
+  background: var(--theme-blue-soft);
+  border-color: var(--theme-secondary);
+  color: var(--theme-blue-text);
+}
+
+html[data-theme="pastel"] .button:disabled {
+  box-shadow: none;
+}
+
+html[data-theme="pastel"] :is(.search, .tender-home .search) {
+  color: var(--theme-muted);
+  border-color: var(--theme-border);
+  background: var(--theme-surface);
+  box-shadow: 0 1px 3px #142b4905;
+}
+
+/* Keep the search icon and field aligned. */
+html[data-theme="pastel"] .search input {
+  background: transparent;
+}
+
+html[data-theme="pastel"] .search:focus-within {
+  outline-color: var(--theme-primary);
+}

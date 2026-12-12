@@ -1,0 +1,104 @@
+/* Style compact tender cards and their view switch. */
+.tender-cards-scroll {
+  min-height: 0;
+  overflow: auto;
+  max-height: 65svh;
+  overscroll-behavior: contain;
+}
+
+.tender-cards-scroll:focus-visible {
+  outline: 3px solid var(--theme-primary, #027cc5);
+  outline-offset: 2px;
+}
+
+.tender-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+  gap: 14px;
+  padding: 2px;
+  margin: 0;
+  list-style: none;
+}
+
+.tender-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--theme-border, #e1e8f0);
+  border-radius: 12px;
+  background: var(--theme-surface, white);
+}
+
+.tender-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.tender-card-reference {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--theme-muted, #566477);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.tender-card-reference svg {
+  flex: none;
+  color: var(--theme-primary, #027cc5);
+}
+
+.tender-card h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tender-card h3 a {
+  color: var(--theme-navy, #182b42);
+  text-decoration: none;
+}
+
+.tender-card h3 a:hover {
+  text-decoration: underline;
+}
+
+.tender-card dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0;
+}
+
+.tender-card dl > div {
+  min-width: 0;
+}
+
+.tender-card dt {
+  color: var(--theme-muted, #566477);
+}
+
+.tender-card dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .tender-card-action {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Adapt panel scrolling to the available screen height. */
+@media (min-width: 1024px) and (min-height: 650px) {
+  .app-shell .tender-panel > .tender-cards-scroll {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+  }
+}

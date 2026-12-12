@@ -1,0 +1,433 @@
+/* Style category coverage, expansion and linked evidence. */
+.evaluation-page .summary-counts {
+  margin: 20px 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--eval-line);
+}
+
+/* Keep column headings distinct from records. */
+.evaluation-page th {
+  background: #f5f8fa;
+  color: #46596b;
+}
+
+.evaluation-page tbody tr:hover {
+  background: #f8fbfd;
+}
+
+.evaluation-page .category-list li {
+  padding: 16px 0;
+}
+
+.supplier-history,
+.supplier-exclusions {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--eval-line);
+}
+
+.supplier-history h3,
+.supplier-exclusions h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.supplier-history p {
+  color: #566477;
+  line-height: 1.65;
+}
+
+.summary-source {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 14px 0;
+  text-align: left;
+  background: transparent;
+  color: #46596b;
+  border: 0;
+  border-bottom: 1px solid var(--eval-line);
+  font: inherit;
+  cursor: pointer;
+}
+
+.summary-source:last-child {
+  border-bottom: 0;
+}
+
+.summary-source strong {
+  color: #182f46;
+  font-weight: 500;
+}
+
+.summary-source-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #0066a3;
+}
+
+.summary-source:hover .summary-source-link {
+  text-decoration: underline;
+}
+
+.summary-source svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Group category coverage and evidence navigation. */
+.evaluation-page .category-overview {
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.category-overview-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.category-overview-heading h2 {
+  font-size: 20px;
+}
+
+.category-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.category-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #566477;
+}
+
+.category-legend > span::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bar-color);
+}
+
+.category-overview .verified {
+  --bar-color: #2e7d42;
+}
+
+.category-overview .review {
+  --bar-color: #94640b;
+}
+
+.category-overview .missing {
+  --bar-color: #bd4037;
+}
+
+.category-disclosure {
+  margin: 10px 0 16px;
+  color: #566477;
+  line-height: 1.6;
+}
+
+/* Show available category coverage. */
+.category-bars {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.category-bar-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 25%) minmax(0, 1fr) 100px 24px;
+  align-items: start;
+  gap: 16px;
+  width: 100%;
+  min-height: 66px;
+  padding: 12px 8px;
+  text-align: left;
+  font: inherit;
+  color: #182f46;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+
+/* Keep shared button states readable and interactive. */
+button.category-bar-row {
+  cursor: pointer;
+}
+
+button.category-bar-row:hover,
+.category-bar-row.selected {
+  background: #f0f7fc;
+}
+
+.category-bar-row:focus-visible,
+.summary-source:focus-visible {
+  outline: 3px solid #0078bf;
+  outline-offset: 2px;
+}
+
+.category-name {
+  padding-top: 3px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.category-coverage {
+  min-width: 0;
+}
+
+.category-track {
+  display: block;
+  position: relative;
+  height: 28px;
+  border-radius: 999px;
+  background: #edf0f3;
+  overflow: hidden;
+}
+
+.category-track.missing {
+  background: #fae9e7;
+}
+
+.category-track.review {
+  background: #fbf0d9;
+}
+
+.category-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bar-color);
+}
+
+.category-detail {
+  display: block;
+  margin-top: 7px;
+  color: #566477;
+  line-height: 1.5;
+}
+
+.category-value {
+  text-align: right;
+  padding-top: 3px;
+  font-weight: 600;
+  color: var(--bar-color, #566477);
+  font-variant-numeric: tabular-nums;
+}
+
+.category-track.locked {
+  height: 32px;
+  background: transparent;
+  border: 1px dashed #aab6c2;
+}
+
+.category-lock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 12px;
+  color: #566477;
+  white-space: nowrap;
+}
+
+.category-lock svg {
+  width: 18px;
+  height: 18px;
+}
+
+.category-overview-heading > .button {
+  margin-left: auto;
+}
+
+.category-legend {
+  flex-basis: 100%;
+}
+
+.category-toggle {
+  text-align: center;
+  font-size: 24px;
+  line-height: 28px;
+  color: #566477;
+}
+
+/* Keep category expansion attached to its heading. */
+.category-accordion {
+  border-bottom: 1px solid var(--eval-line);
+}
+
+.category-accordion:last-child {
+  border-bottom: 0;
+}
+
+.category-expansion {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 480ms cubic-bezier(.22, 1, .36, 1), visibility 480ms;
+}
+
+.category-expansion[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.category-expansion-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Keep expanded evidence within its category. */
+.category-evidence-panel {
+  padding: 10px 0 6px;
+}
+
+.category-evidence-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+  padding: 0 8px;
+}
+
+.category-evidence-heading h3 {
+  font-size: 18px;
+}
+
+.category-evidence-heading p {
+  color: #566477;
+  margin-top: 2px;
+}
+
+.category-evidence-heading label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-evidence-heading select {
+  min-height: 44px;
+  max-width: 100%;
+}
+
+.category-evidence-note {
+  color: #566477;
+  padding: 6px 8px 0;
+  line-height: 1.6;
+}
+
+.category-evidence-empty {
+  padding: 12px 14px;
+  background: #f5f7f9;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+
+.category-evidence-empty h3 {
+  margin-bottom: 8px;
+}
+
+.category-evidence-empty p {
+  color: #566477;
+}
+
+.category-accordion.unavailable {
+  --bar-color: #566477;
+}
+
+/* The left half retains the category status while evidence and controls stay white. */
+.evaluation-page .category-evidence-panel .finding-card {
+  position: relative;
+  isolation: isolate;
+  border-color: var(--bar-color);
+  margin-bottom: 6px;
+}
+
+.category-evidence-panel .finding-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  background: var(--bar-color);
+  z-index: -1;
+}
+
+.evaluation-page .category-evidence-panel .finding-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 0;
+}
+
+.finding-description,
+.finding-evidence {
+  padding: 12px 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.category-evidence-panel .finding-description {
+  color: white;
+}
+
+.category-evidence-panel .finding-description h3 {
+  color: white;
+}
+
+.category-evidence-panel .finding-description p {
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.category-evidence-panel .finding-meta {
+  flex-wrap: wrap;
+  color: white;
+}
+
+.category-evidence-panel .finding-meta .status {
+  background: white;
+  color: #182f46;
+}
+
+.category-evidence-panel .finding-description .notice {
+  color: white;
+  background: transparent;
+  border-color: #ffffff70;
+}
+
+.category-evidence-panel .finding-source {
+  margin-top: 8px;
+  padding: 8px 10px;
+  gap: 8px;
+}
+
+.evaluation-page .category-evidence-panel .review-form {
+  width: 50%;
+  margin-left: 50%;
+}
+
+.category-evidence-panel .review-form summary {
+  flex-wrap: wrap;
+}
+
+.category-evidence-panel .review-form summary > span {
+  margin-left: 0;
+}
+
+.category-evidence-panel .finding-facts {
+  gap: 12px;
+}
+
+.category-evidence-panel .finding-facts > div {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}

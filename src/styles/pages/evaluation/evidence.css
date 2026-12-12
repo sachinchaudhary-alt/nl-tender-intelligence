@@ -1,0 +1,185 @@
+/* Group evidence filters above the findings. */
+/* Keep finding details, source references and review fields readable. */
+.evaluation-page .filter-panel {
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.evaluation-page .filter-panel h2 {
+  font-size: 20px;
+}
+
+.evidence-context {
+  margin-top: 5px;
+  color: #566477;
+}
+
+.evidence-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.evaluation-page .filter-panel label {
+  min-width: 0;
+  width: 210px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.evaluation-page .filter-panel label:last-child {
+  width: 175px;
+}
+
+.evaluation-page .filter-panel select {
+  width: 100%;
+  min-width: 0;
+}
+
+.evaluation-page .filter-panel > p {
+  margin-top: 8px;
+}
+
+.evaluation-page .filter-panel .section-heading {
+  gap: 10px 20px;
+  align-items: center;
+}
+
+/* Keep each requirement with its result and source. */
+.evaluation-page .finding-card {
+  display: block;
+  padding: 0;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.evaluation-page .finding-main {
+  padding: 14px 16px;
+}
+
+.evaluation-page .finding-main > p {
+  margin: 8px 0;
+}
+
+.evaluation-page .finding-meta {
+  margin-bottom: 8px;
+}
+
+.evaluation-page .finding-main h3 {
+  font-size: 18px;
+  max-width: 80ch;
+  margin-bottom: 8px;
+}
+
+.evaluation-page .finding-main > p {
+  max-width: 85ch;
+}
+
+/* Present evidence details as labeled values. */
+.finding-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 8px 0;
+}
+
+.finding-facts > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.finding-facts dt,
+.finding-facts dd {
+  margin: 0;
+}
+
+.finding-facts dt {
+  color: #566477;
+  font-weight: 400;
+}
+
+.finding-facts dd {
+  color: #182330;
+  font-weight: 600;
+}
+
+/* Align source references with preview actions. */
+.finding-source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f5f8fa;
+  border-radius: 6px;
+  margin: 10px 0 0;
+  flex-wrap: wrap;
+}
+
+.finding-source > div {
+  flex: 1 1 250px;
+  min-width: 0;
+}
+
+.finding-source .button {
+  flex-shrink: 0;
+}
+
+.finding-source > svg {
+  color: #0078bf;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.finding-source p {
+  color: #566477;
+  margin-top: 4px;
+}
+
+/* Keep manual review inputs with their finding. */
+.evaluation-page .review-form {
+  display: block;
+  border: 0;
+  border-top: 1px solid var(--eval-line);
+  padding: 0;
+  background: #fbfcfd;
+}
+
+.review-form summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0066a3;
+}
+
+.review-form summary::after {
+  content: '+';
+  font-size: 22px;
+  margin-left: 4px;
+}
+
+.review-form[open] summary::after {
+  content: '−';
+}
+
+.review-form summary > span {
+  margin-left: auto;
+  font-weight: 400;
+}
+
+.review-fields {
+  display: grid;
+  gap: 12px;
+  padding: 4px 16px 16px;
+}
+
+.review-fields .button {
+  justify-self: start;
+}

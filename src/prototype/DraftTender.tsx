@@ -1,14 +1,17 @@
+// Demonstrate tender drafting, checks and approval in memory.
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { usePrototype } from "./StateContext";
 import { draftSources, type DraftState } from "./data";
 import { Back, Icon, Modal, PageTitle, NavigationLink as Link } from "./UI";
+// Keep the authorized drafting stages in order.
 const steps = [
   "Brief & reference tenders",
   "Draft",
   "Requirement list",
   "Approve and publish",
 ];
+// Guide the demo brief through draft review and approval.
 export function DraftTender() {
   const { id = "" } = useParams();
   const s = usePrototype();
@@ -25,6 +28,7 @@ export function DraftTender() {
         </PageTitle>
       </>
     );
+  // Apply editable draft changes and reset prior demo approval.
   const update = (patch: Partial<DraftState>) => {
     const navigationOnly = Object.keys(patch).every((key) => key === "step");
     if (!navigationOnly && (!s.canEdit || d.approved)) return;
@@ -46,6 +50,7 @@ export function DraftTender() {
     [draftSources[0], draftSources[2]].every((reference) =>
       d.references.includes(reference),
     );
+  // Check the brief and references before advancing.
   const next = () => {
     if (d.step === 0 && (!d.title.trim() || !d.quantity.trim())) {
       setError("Enter a tender title and quantity before continuing.");
@@ -64,6 +69,7 @@ export function DraftTender() {
     }
     update({ step: Math.min(steps.length - 1, d.step + 1) });
   };
+  // Require resolved draft choices before requesting demo approval.
   const submit = () => {
     if (!ready) {
       setError(
@@ -73,6 +79,7 @@ export function DraftTender() {
     }
     s.setDrafts((p) => ({ ...p, [id]: { ...p[id], submitted: true } }));
   };
+  // Record admin demo approval without publishing externally.
   const approve = () => {
     if (s.role !== "Admin" || !ready || !d.submitted) return;
     s.setDrafts((p) => ({ ...p, [id]: { ...p[id], approved: true } }));
@@ -91,10 +98,7 @@ export function DraftTender() {
   };
   return (
     <>
-      <Back />
-      <PageTitle title={d.title || "Create a tender with AI"}>
-        Source-linked drafting concept · Sample clauses only; no AI generation.
-      </PageTitle>
+      <div className="compact-page-heading"><Back /><h1>{d.title || "Create a tender with AI"}</h1><details className="compact-page-help"><summary>Demo details</summary><p>Source-linked drafting concept / Sample clauses only; no AI generation.</p></details></div>
       <div className="draft-layout">
         <aside className="draft-steps panel">
           <h2>New tender</h2>

@@ -1,0 +1,133 @@
+/* Add the existing glass sweep to enabled action controls. */
+/* Shared action and navigation effect, including Continue / Sign in. */
+.navigation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Keep return navigation recognizable. */
+.back-link {
+  padding: 8px 18px 8px 14px;
+  border: 1px solid #dfe7ed;
+  border-radius: 999px;
+  background: white;
+  color: #0066a3;
+  font-weight: 500;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.back-link > svg {
+  flex-shrink: 0;
+}
+
+/* Align branding, navigation and account actions. */
+.header-inner nav a {
+  border-radius: 999px;
+  padding-inline: 18px;
+  border-bottom: 0;
+}
+
+.header-inner nav a:is(:hover, :focus-visible),
+.header-inner nav a.active {
+  background: #eaf6fc;
+  color: #0066a3;
+}
+
+.header-inner nav a.active {
+  box-shadow: none;
+}
+
+/* Keep workflow context links aligned. */
+.context-nav > [aria-current="page"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: none;
+}
+
+:is(.button, .signin-submit, .back-link, .navigation-link, .header-inner nav a, .context-nav a, .tabs button):not(:disabled):not([aria-disabled="true"]) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+:is(.button, .signin-submit, .back-link, .navigation-link, .header-inner nav a, .context-nav a, .tabs button):not(:disabled):not([aria-disabled="true"])::before,
+:is(.button, .signin-submit, .back-link, .navigation-link, .header-inner nav a, .context-nav a, .tabs button):not(:disabled):not([aria-disabled="true"])::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+}
+
+:is(.button, .signin-submit, .back-link, .navigation-link, .header-inner nav a, .context-nav a, .tabs button):not(:disabled):not([aria-disabled="true"])::before {
+  inset: -30% auto -30% -70%;
+  width: 58%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, #4fbde326 30%, #ffffffb8 55%, #4fbde338 72%, transparent);
+}
+
+:is(.button, .signin-submit, .back-link, .navigation-link, .header-inner nav a, .context-nav a, .tabs button):not(:disabled):not([aria-disabled="true"])::after {
+  left: -70%;
+  top: 32%;
+  width: 54%;
+  height: 36%;
+  background: #4fbde3;
+  clip-path: polygon(0 48%, 30% 48%, 40% 12%, 50% 78%, 60% 32%, 70% 48%, 100% 48%, 100% 54%, 68% 54%, 60% 42%, 49% 94%, 40% 28%, 32% 54%, 0 54%);
+}
+
+:is(.button, .signin-submit, .back-link, .navigation-link, .header-inner nav a, .context-nav a, .tabs button):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  text-decoration: none;
+}
+
+.back-link:is(:hover, :focus-visible),
+.navigation-link:not(.primary):is(:hover, :focus-visible),
+.button:not(.primary):not(:disabled):is(:hover, :focus-visible) {
+  background: #f0f9fd;
+  border-color: #b5d8e9;
+  color: #005c93;
+  box-shadow: none;
+}
+
+:is(.button, .signin-submit, .back-link, .navigation-link, .header-inner nav a, .context-nav a, .tabs button):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)::before {
+  animation: navigation-current 1000ms ease-out both;
+}
+
+:is(.button, .signin-submit, .back-link, .navigation-link, .header-inner nav a, .context-nav a, .tabs button):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)::after {
+  animation: navigation-current 1000ms ease-out both;
+}
+
+/* Define the movement used by this visual effect. */
+@keyframes navigation-current {
+  0% {
+    left: -35%;
+    opacity: .65;
+  }
+
+  75% {
+    opacity: .5;
+  }
+
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+.navigation-link:focus-visible,
+.back-link:focus-visible,
+.header-inner nav a:focus-visible {
+  outline: 3px solid #0078bf;
+  outline-offset: 3px;
+}
+
+/* Respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  :is(.button, .signin-submit, .back-link, .navigation-link, .header-inner nav a, .context-nav a, .tabs button):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)::before,
+  :is(.button, .signin-submit, .back-link, .navigation-link, .header-inner nav a, .context-nav a, .tabs button):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)::after {
+    animation: none;
+  }
+}

@@ -1,3 +1,4 @@
+// Provide a movable chat panel with local workbook demo answers.
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
@@ -5,11 +6,15 @@ import { Icon } from './UI';
 import { useTheme } from './ThemeContext';
 import { answerDemoQuestion, type DemoAnswer } from './askAiDemo';
 import { workbookBidders, workbookSourceHref } from './workbook';
-import './ask-ai.css';
+import '../styles/components/ask-ai.css';
 
+// Pair a local question with its workbook demo answer.
 type Message = { id: number; question: string; answer: DemoAnswer };
+// Keep a coordinate within the supplied bounds.
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), Math.max(min, max));
+// Keep the floating launcher inside the viewport.
 const keepInView = (point: { x: number; y: number }, width: number, height: number) => ({ x: clamp(point.x, 8, width - 64), y: clamp(point.y, 8, height - 64) });
+// Keep workbook chat and launcher position in session memory.
 export function AskAI() {
   const location = useLocation();
   const routeBidder = new URLSearchParams(location.search).get('bidder') ?? new URLSearchParams(location.search).get('presentation');
@@ -30,7 +35,9 @@ export function AskAI() {
   const drag = useRef<{ pointer: number; startX: number; startY: number; x: number; y: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
   const [dragging, setDragging] = useState(false);
+  // Keep the launcher inside the viewport after resizing.
   useEffect(() => {
+// Clamp the launcher position after the viewport changes.
     const resize = () => {
       setViewport({ width: window.innerWidth, height: window.innerHeight });
       setPosition((point) => keepInView(point, window.innerWidth, window.innerHeight));
@@ -38,12 +45,14 @@ export function AskAI() {
     window.addEventListener('resize', resize);
     return () => window.removeEventListener('resize', resize);
   }, []);
+  // Capture the pointer before moving the launcher.
   const startDrag = (event: PointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0 || !event.isPrimary) return;
     suppressClick.current = false;
     drag.current = { pointer: event.pointerId, startX: event.clientX, startY: event.clientY, ...position, moved: false };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
+  // Move the launcher after the drag threshold is reached.
   const moveDrag = (event: PointerEvent<HTMLButtonElement>) => {
     const current = drag.current;
     if (!current || current.pointer !== event.pointerId) return;
@@ -53,6 +62,7 @@ export function AskAI() {
     setDragging(true);
     setPosition(keepInView({ x: current.x + dx, y: current.y + dy }, viewport.width, viewport.height));
   };
+  // End the drag and suppress its accidental click.
   const endDrag = (event: PointerEvent<HTMLButtonElement>) => {
     if (drag.current?.pointer !== event.pointerId) return;
     suppressClick.current = drag.current.moved;
@@ -60,6 +70,7 @@ export function AskAI() {
     setDragging(false);
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
   };
+// Place the conversation beside or above the launcher within the viewport.
   const panelWidth = Math.min(480, viewport.width - 32);
   const beside = position.x >= panelWidth + 20 || viewport.width - position.x - 56 >= panelWidth + 20;
   const above = position.y - 28 >= viewport.height - position.y - 84;
@@ -67,14 +78,20 @@ export function AskAI() {
   const panelLeft = clamp(beside ? (position.x >= panelWidth + 20 ? position.x - panelWidth - 12 : position.x + 68) : position.x + 56 - panelWidth, 16, viewport.width - panelWidth - 16);
   const panelTop = clamp(beside ? position.y + 56 - panelHeight : above ? position.y - panelHeight - 12 : position.y + 68, 16, viewport.height - panelHeight - 16);
   const { theme } = useTheme();
+  // Allow other controls to open the floating assistant.
   useEffect(() => {
+// Open chat when another action requests it.
     const show = () => setOpen(true);
     window.addEventListener('open-ask-ai', show);
     return () => window.removeEventListener('open-ask-ai', show);
   }, []);
+  // Focus the question field when chat opens.
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
+  // Scroll the conversation to its latest answer.
   useEffect(() => { if (open) end.current?.scrollIntoView({ block: 'nearest' }); }, [messages, open]);
+  // Close chat and return focus to its launcher.
   const close = () => { setOpen(false); launcher.current?.focus(); };
+  // Append a supported workbook answer to the local conversation.
   const ask = async (value: string) => {
     const text = value.trim();
     if (!text || busy) return;
@@ -85,6 +102,7 @@ export function AskAI() {
     } catch { setError('The demo answer could not be prepared. Please try again.'); setQuestion(text); }
     finally { setBusy(false); input.current?.focus(); }
   };
+  // Handle question submission without reloading the page.
   const submit = (event: FormEvent) => { event.preventDefault(); void ask(question); };
   return createPortal(<div className="ask-ai-widget" style={{ left: position.x, top: position.y }}>
     {open && <section id="ask-ai-panel" role="dialog" aria-modal="false" aria-labelledby="ask-ai-title" className="ask-ai-panel" style={{ left: panelLeft, top: panelTop, width: panelWidth, height: panelHeight }} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } }}>

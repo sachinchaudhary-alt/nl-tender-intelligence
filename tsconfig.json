@@ -1,5 +1,7 @@
+/* Build the browser app and tooling with separate TypeScript settings. */
 {
   "files": [],
+/* Include both TypeScript project configurations. */
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }

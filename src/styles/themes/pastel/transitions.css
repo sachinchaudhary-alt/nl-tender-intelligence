@@ -1,0 +1,31 @@
+/* Cross-fade themes while respecting reduced motion. */
+/* Only opacity changes during theme switching. Geometry stays identical. */
+::view-transition-old(root) {
+  animation: theme-fade-out 220ms ease both;
+}
+
+::view-transition-new(root) {
+  animation: theme-fade-in 220ms ease both;
+}
+
+/* Define the movement used by this visual effect. */
+@keyframes theme-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Define the movement used by this visual effect. */
+@keyframes theme-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

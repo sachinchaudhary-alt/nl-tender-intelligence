@@ -1,0 +1,244 @@
+/* Keep drafting stages readable and selectable. */
+/* Refine shared draft, document and source details. */
+.draft-steps button,
+.example-button,
+.file-picker,
+.chat-answer,
+.chat-question {
+  border-radius: 12px;
+}
+
+.draft-steps button.selected {
+  font-weight: 600;
+}
+
+.signin-page {
+  background: #f5f5f5;
+}
+
+.signin-page .signin-form {
+  border-color: #e8e8eb;
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.signin-page .signin-form input {
+  border-color: #dcdfe4;
+  border-radius: 12px;
+}
+
+.signin-page .signin-form label {
+  font-weight: 500;
+}
+
+/* Second refinement: strengthen alignment without adding visual density. */
+.register-tender {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.register-file-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 46px;
+  flex-shrink: 0;
+  background: #f0f7fc;
+  color: #0078bf;
+  border-radius: 12px;
+}
+
+.tender-home th:nth-child(4),
+.tender-home td:nth-child(4) {
+  text-align: center;
+}
+
+.tender-home td:nth-child(4) {
+  font-weight: 500;
+}
+
+.tender-home td:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+}
+
+.tender-home td:last-child {
+  white-space: nowrap;
+}
+
+.tender-home .row-link {
+  padding: 8px 12px;
+  margin-left: -12px;
+  border-radius: 10px;
+}
+
+.tender-home .row-link:is(:hover, :focus-visible) {
+  background: #eaf5fc;
+  text-decoration: none;
+}
+
+.tender-home tbody tr:focus-within,
+.evaluation-page tbody tr:focus-within {
+  background: #f8fbfd;
+}
+
+/* Keep shared button states readable and interactive. */
+.button > svg,
+.row-link > svg,
+.search > svg {
+  flex-shrink: 0;
+}
+
+.kpi-heading {
+  min-height: 28px;
+}
+
+/* Show the selected tender stage without moving the tile. */
+.tender-kpi .kpi-detail {
+  line-height: 1.5;
+}
+
+.tender-kpi > strong {
+  margin-top: 4px;
+}
+
+/* Keep workflow context links aligned. */
+.context-nav {
+  gap: 8px;
+  padding: 6px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.context-nav > * {
+  padding: 8px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.context-nav span {
+  font-weight: 600;
+  border-bottom: 0;
+  background: #edf7fc;
+  color: #0066a3;
+}
+
+.context-nav a:hover {
+  background: #f5f8fa;
+  text-decoration: none;
+}
+
+.draft-steps {
+  padding: 20px 12px;
+}
+
+.draft-steps h2 {
+  margin-bottom: 16px;
+}
+
+.draft-steps button {
+  padding: 12px 10px;
+  gap: 12px;
+  line-height: 1.5;
+}
+
+.draft-steps button.selected {
+  border-color: transparent;
+  background: #edf7fc;
+  color: #0066a3;
+}
+
+.draft-steps button.selected .step-number {
+  background: #0078bf;
+  color: white;
+}
+
+.draft-content .padded,
+.drafting-assistant,
+.documents-layout > .padded {
+  padding: 24px;
+}
+
+.drafting-assistant .example-button {
+  border-color: #e3e7ec;
+  padding: 14px;
+  line-height: 1.5;
+}
+
+/* Align document names, icons and actions. */
+.document-row {
+  align-items: flex-start;
+  padding-block: 16px;
+  margin-block: 16px;
+  border-block: 1px solid var(--border);
+}
+
+.document-row > svg {
+  margin-top: 3px;
+}
+
+/* Display compact document and review counts. */
+.simple-stats > div {
+  background: #f7f8fa;
+  border-radius: 12px;
+}
+
+.simple-stats strong {
+  color: #17212e;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep local file selection visible and accessible. */
+.file-picker {
+  border-color: #afc9dc;
+  background: #f8fbfd;
+  padding: 24px 18px;
+}
+
+.file-picker input {
+  max-width: 100%;
+}
+
+/* Present evidence details as labeled values. */
+.finding-facts {
+  gap: 12px 28px;
+}
+
+/* Align source references with preview actions. */
+.finding-source strong {
+  font-weight: 500;
+}
+
+/* Keep manual review inputs with their finding. */
+.review-form summary:hover {
+  background: #f5f9fc;
+}
+
+.review-form[open] summary {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+/* Keep dialog content inside the available viewport. */
+.modal > .section-heading {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.modal .create-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.modal .create-options .button {
+  min-height: 64px;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+/* Provide a shared content surface. */
+.panel-foot {
+  line-height: 1.6;
+}

@@ -1,12 +1,15 @@
+// Load and refresh public notices while the demo is signed in.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchLiveTenders, type LiveTender } from "../services/liveTenders";
 
+// Keep public notices and request status in session memory.
 export function useLiveTenders(enabled: boolean) {
   const [items, setItems] = useState<LiveTender[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [updatedAt, setUpdatedAt] = useState("");
   const controller = useRef<AbortController | null>(null);
+// Cancel the previous request and refresh the session notice list.
   const refresh = useCallback(async () => {
     controller.current?.abort();
     const request = new AbortController();
@@ -24,6 +27,7 @@ export function useLiveTenders(enabled: boolean) {
       if (controller.current === request) setLoading(false);
     }
   }, []);
+  // Load public notices when enabled and cancel stale requests.
   useEffect(() => {
     // Synchronize the session with an external API when demo sign-in changes.
     // oxlint-disable-next-line react/set-state-in-effect

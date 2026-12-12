@@ -1,0 +1,8 @@
+/* Load the shared classic visual layer in its existing order. */
+@import "typography.css";
+@import "navigation.css";
+@import "controls-and-register.css";
+@import "evaluation.css";
+@import "workflow-details.css";
+@import "semantic-accents.css";
+@import "desktop-scale.css";

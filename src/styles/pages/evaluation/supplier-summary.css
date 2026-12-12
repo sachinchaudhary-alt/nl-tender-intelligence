@@ -1,0 +1,107 @@
+/* Style supplier scores, document counts and sealed-bid context. */
+.evaluation-page .evaluation-layout {
+  grid-template-columns: minmax(360px, 28%) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Keep supplier context beside the findings. */
+.evaluation-page .supplier-summary {
+  padding: 22px;
+  border-top: 3px solid #0078bf;
+}
+
+.supplier-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #566477;
+  margin-bottom: 12px;
+}
+
+.evaluation-page .supplier-summary h2 {
+  font-size: 20px;
+}
+
+/* Display the supplied compliance percentage. */
+.evaluation-page .compliance-number {
+  color: #182f46;
+  font-size: 60px;
+  margin-top: 20px;
+  letter-spacing: -1px;
+}
+
+.evaluation-page .compliance-number > span {
+  font-size: 38px;
+  margin-left: 3px;
+}
+
+/* Visualize the supplied score without deciding eligibility. */
+.compliance-track {
+  height: 6px;
+  background: #e7edf2;
+  border-radius: 4px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+.compliance-track > span {
+  display: block;
+  height: 100%;
+  background: #0078bf;
+  border-radius: inherit;
+}
+
+.supplier-document-counts {
+  display: flex;
+  gap: 18px;
+  margin-top: 20px;
+  padding: 16px 0;
+  border-block: 1px solid var(--eval-line);
+  color: #566477;
+}
+
+.supplier-document-counts strong {
+  display: block;
+  color: #182f46;
+  font-size: 20px;
+}
+
+.evaluation-page .supplier-summary dl {
+  margin-top: 18px;
+  display: block;
+}
+
+.evaluation-page .supplier-summary dt {
+  margin-top: 18px;
+}
+
+.evaluation-page .supplier-summary dd {
+  margin-top: 5px;
+}
+
+/* Keep the sealed-price restriction visible. */
+.sealed-note {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--eval-line);
+}
+
+.sealed-note svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #566477;
+}
+
+.sealed-note p {
+  color: #566477;
+  margin-top: 4px;
+}
+
+.supplier-open {
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 18px;
+}

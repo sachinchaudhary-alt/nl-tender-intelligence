@@ -1,0 +1,133 @@
+/* Color evaluation summaries and explicit evidence states. */
+/* Evaluation uses the same soft blue selection and pastel summary fills as
+   Tenders, while evidence colors continue to mean Pass / Review / Fail. */
+html[data-theme="pastel"] .evaluation-page .bidder-tile {
+  background: linear-gradient(120deg, #f6faff, #eaf4ff);
+  color: var(--theme-text);
+}
+
+html[data-theme="pastel"] .evaluation-page .bidder-tile.selected {
+  background: linear-gradient(120deg, #eaf4ff, #dceeff);
+  box-shadow: inset 0 -3px var(--theme-primary);
+}
+
+html[data-theme="pastel"] .evaluation-page .bidder-tile:is(:hover, :focus-visible) {
+  background: var(--theme-primary);
+  color: white;
+}
+
+html[data-theme="pastel"] .evaluation-page .bidder-tile:is(:hover, :focus-visible) :is(strong, small, .bidder-score-label, .bidder-state) {
+  color: white;
+}
+
+html[data-theme="pastel"] .bidder-score-label {
+  color: var(--theme-muted);
+}
+
+html[data-theme="pastel"] .bidder-state {
+  color: var(--theme-amber-text);
+}
+
+/* Keep supplier context beside the findings. */
+html[data-theme="pastel"] .evaluation-page .supplier-summary {
+  border-color: var(--theme-border);
+}
+
+/* Display the supplied compliance percentage. */
+html[data-theme="pastel"] .evaluation-page .compliance-number {
+  color: var(--theme-primary);
+}
+
+html[data-theme="pastel"] .evaluation-page .evaluation-shortcuts .tender-action {
+  color: var(--theme-text);
+  background: var(--theme-surface);
+}
+
+html[data-theme="pastel"] .evaluation-page .evaluation-shortcuts .tender-action:is(:hover, :focus-visible) {
+  background: var(--theme-blue-hover);
+  color: var(--theme-blue-text);
+}
+
+html[data-theme="pastel"] .evaluation-page .evaluation-shortcuts .tender-action.active {
+  background: var(--theme-primary);
+  color: white;
+  box-shadow: none;
+}
+
+html[data-theme="pastel"] .evaluation-page .evaluation-shortcuts .tender-action.active .action-icon {
+  background: transparent;
+  color: white;
+}
+
+html[data-theme="pastel"] .evaluation-page :is(.summary-counts, .summary-source, .supplier-document-counts, .supplier-history, .supplier-exclusions, .sealed-note) {
+  border-color: var(--theme-border);
+}
+
+/* Keep shared button states readable and interactive. */
+html[data-theme="pastel"] button.category-bar-row:is(:hover, :focus-visible),
+html[data-theme="pastel"] .category-bar-row.selected {
+  background: var(--theme-blue-soft);
+}
+
+html[data-theme="pastel"] .category-track {
+  background: #eef2f7;
+}
+
+html[data-theme="pastel"] .category-track.verified {
+  background: var(--theme-mint);
+}
+
+html[data-theme="pastel"] .category-track.review {
+  background: var(--theme-amber);
+}
+
+html[data-theme="pastel"] .category-track.missing {
+  background: var(--theme-danger);
+}
+
+html[data-theme="pastel"] .category-track.locked {
+  background: transparent;
+  border-color: #8999ad;
+}
+
+/* Group category coverage and evidence navigation. */
+html[data-theme="pastel"] .category-overview .verified {
+  --bar-color: var(--theme-green-text);
+}
+
+html[data-theme="pastel"] .category-overview .review {
+  --bar-color: var(--theme-amber-text);
+}
+
+html[data-theme="pastel"] .category-overview .missing {
+  --bar-color: var(--theme-red-text);
+}
+
+/* Keep category expansion attached to its heading. */
+html[data-theme="pastel"] .category-accordion.unavailable {
+  --bar-color: #52647c;
+}
+
+/* Keep manual review inputs with their finding. */
+html[data-theme="pastel"] .evaluation-page .review-form {
+  background: var(--theme-subtle);
+}
+
+html[data-theme="pastel"] .review-form summary:is(:hover, :focus-visible) {
+  background: var(--theme-blue-soft);
+}
+
+/* Keep the white-on-status half readable after shared muted-text rules. */
+html[data-theme="pastel"] .category-evidence-panel :is(.finding-description h3, .finding-description .notice, .finding-meta) {
+  color: white;
+}
+
+html[data-theme="pastel"] .category-evidence-panel .finding-description .notice {
+  background: transparent;
+  border-color: #ffffff70;
+}
+
+html[data-theme="pastel"] .category-evidence-panel .finding-meta .status[data-tone] {
+  background: white;
+  color: var(--theme-navy);
+}

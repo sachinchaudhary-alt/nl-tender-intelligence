@@ -1,0 +1,54 @@
+/* Keep previews compact and controls usable across screen sizes. */
+/* Source previews and sign-in stay readable on short screens as well. */
+.modal {
+  padding-block: 16px;
+}
+
+.modal > .section-heading {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+}
+
+.modal :is(h3, p) {
+  margin-top: 10px;
+}
+
+.modal .sample-paper {
+  padding-block: 18px;
+  margin-block: 12px;
+}
+
+.modal blockquote {
+  margin-block: 14px;
+  line-height: 1.6;
+}
+
+.signin-page .signin-footer {
+  padding-block: 10px;
+}
+
+/* Adapt this section to the matching screen width. */
+@media (min-width: 1024px) {
+  /* 55 layout pixels retain a 44px target at the existing .8 zoom. */
+  .app-shell .evaluation-shortcuts .tender-action,
+  .app-shell .summary-source,
+  .app-shell .check-label,
+  .app-shell .source-link {
+    min-height: 55px;
+  }
+
+  .app-shell .file-picker input::file-selector-button {
+    min-height: 55px;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 650px) {
+  .app-shell .header-inner {
+    padding-block: 8px;
+  }
+
+  .app-shell .tender-kpi {
+    padding-block: 12px;
+  }
+}

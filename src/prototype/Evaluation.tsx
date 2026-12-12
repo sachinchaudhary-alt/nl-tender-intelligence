@@ -1,24 +1,29 @@
+// Show workbook bidder findings and session-only evaluator decisions.
 import { useEffect, useRef, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { ReviewResults } from "./ReviewEvaluation";
 import { usePrototype } from "./StateContext";
 import {
   categories,
+  // Keep a requirement result together with its evidence source.
   type Finding,
+  // List the explicit requirement review results.
   type Result,
 } from "./data";
 import { Back, Icon, PageTitle, Status, NavigationLink as Link } from "./UI";
 import type { LiveTender } from "../services/liveTenders";
-import "./evaluation.css";
-import "./decision-editor.css";
+import "../styles/pages/evaluation/index.css";
+import "../styles/pages/evaluation/decision-editor.css";
 import { useTheme } from "./ThemeContext";
 import { workbookBidders } from './workbook';
 import { BidderTable, ComplianceOverview, type BidderTableState } from './BidderReview';
 import { bidderFindings, attentionCounts } from './bidderReviewData';
-import './bidder-review.css';
+import '../styles/pages/evaluation/bidder-review.css';
+// Limit evaluation navigation to its supported views.
 type View =
   | "Compliance matrix"
   | "Supplier 360";
+// Preserve tender and bidder context while reviewing workbook findings.
 export function Evaluation({ tenderId, live }: { tenderId?: string; live?: LiveTender } = {}) {
   const params = useParams();
   const id = tenderId ?? params.id ?? "";
@@ -30,6 +35,7 @@ export function Evaluation({ tenderId, live }: { tenderId?: string; live?: LiveT
   const bidderId = bidders.find((b) => b.id === presentationId)?.id ?? bidders[0].id;
   const requestedView = searchParams.get("view");
   const view: View = requestedView === "matrix" ? "Compliance matrix" : bidders.some((b) => b.id === presentationId) ? "Supplier 360" : "Compliance matrix";
+  // Update the view while keeping valid bidder context.
   const setView = (next: View) => setSearchParams((current) => {
     const params = new URLSearchParams(current);
     params.set("view", next === "Compliance matrix" ? "matrix" : "supplier");
@@ -45,6 +51,7 @@ export function Evaluation({ tenderId, live }: { tenderId?: string; live?: LiveT
   const [hasOpenedBidder, setHasOpenedBidder] = useState(false);
   const detailHeading = useRef<HTMLHeadingElement>(null);
   const previousView = useRef(view);
+  // Focus supplier details when opening Supplier 360.
   useEffect(() => {
     if (view === "Supplier 360" && previousView.current !== view) detailHeading.current?.focus();
     previousView.current = view;
@@ -57,12 +64,14 @@ export function Evaluation({ tenderId, live }: { tenderId?: string; live?: LiveT
     page: Math.max(1, Math.floor(Number(searchParams.get("page")) || 1)),
     size: [25, 50, 100].includes(Number(searchParams.get("size"))) ? Number(searchParams.get("size")) : 25,
   };
+  // Keep table controls in the route query parameters.
   const updateTable = (patch: Partial<BidderTableState>) => setSearchParams((current) => {
     const params = new URLSearchParams(current);
     for (const [key, value] of Object.entries(patch)) params.set(key === "search" ? "q" : key, String(value));
     return params;
   }, { replace: true });
   const { theme } = useTheme();
+  // Preserve bidder and appearance when opening the source tab.
   const sourceHref = (finding: Finding) => `/tenders/${encodeURIComponent(id)}/evidence/${encodeURIComponent(finding.id)}?bidder=${encodeURIComponent(bidderId)}&theme=${theme}`;
   const bidder = bidders.find((b) => b.id === bidderId)!;
   const detailed = true;
@@ -108,6 +117,7 @@ export function Evaluation({ tenderId, live }: { tenderId?: string; live?: LiveT
         </section>
       </>
     );
+  // Open the selected supplier or a specific requirement.
   const chooseBidder = (bid: string, finding?: Finding) => {
     setHasOpenedBidder(true);
     setSearchParams((current) => {
@@ -224,6 +234,7 @@ export function Evaluation({ tenderId, live }: { tenderId?: string; live?: LiveT
     </div>
   );
 }
+// Count available evidence for one category.
 function categoryCoverage(name: string, detailed: boolean, findings: Finding[]) {
   const entries = detailed && name !== "Commercial Bid" ? findings.filter((f) => f.category === name && !f.excluded) : [];
   const verified = entries.filter((f) => f.result === "Met").length;
@@ -232,6 +243,7 @@ function categoryCoverage(name: string, detailed: boolean, findings: Finding[]) 
   const label = state === "unavailable" ? "Evidence unavailable" : state === "missing" ? "Missing evidence" : state === "verified" ? "All verified" : "Review / partly met";
   return { entries, verified, percent, state, label };
 }
+// Filter and expand requirements for the selected category.
 function CategoryReview({ findings, detailed, bidder, tenderId, sourceHref }: {
   findings: Finding[];
   detailed: boolean;
@@ -242,6 +254,7 @@ function CategoryReview({ findings, detailed, bidder, tenderId, sourceHref }: {
   const [params, setParams] = useSearchParams();
   const selected = categories.find((name) => name === params.get("category")) ?? categories[0];
   const recordsRegion = useRef<HTMLDivElement>(null);
+  // Keep the selected requirement visible after navigation.
   useEffect(() => {
     const target = recordsRegion.current?.querySelector<HTMLDetailsElement>(`details[data-requirement="${CSS.escape(params.get("requirement") ?? "")}"]`);
     if (target) {
@@ -251,11 +264,13 @@ function CategoryReview({ findings, detailed, bidder, tenderId, sourceHref }: {
     }
   }, [params]);
   const filter = params.get("resultFilter") ?? "All requirements";
+  // Update the result filter for the selected category.
   const setFilter = (value: string) => setParams((current) => {
     const next = new URLSearchParams(current); next.set("resultFilter", value); next.delete("requirement"); return next;
   }, { replace: true });
   const records = detailed ? findings.filter((f) => f.category === selected) : [];
   const coverage = categoryCoverage(selected, detailed, findings);
+  // Match a finding against the chosen result filter.
   const matches = (f: Finding, value: string) => value === "All requirements" ||
     (value === "Needs review" ? ["Review", "Partly met", "Not found", "Not met"].includes(f.result) && !f.excluded :
       value === "Missing evidence" ? f.result === "Not found" : f.result === "Met" && !f.excluded);
@@ -302,6 +317,7 @@ function CategoryReview({ findings, detailed, bidder, tenderId, sourceHref }: {
     <p className="workbench-note">Workbook sample · Categories are UI groupings. Counts are based on workbook final statuses; original PDFs are unavailable. Verified counts are separate from compliance % and PQR eligibility. Final decisions remain with the Evaluation Committee.</p>
   </section>;
 }
+// Show a finding, its source and a manual decision form.
 function FindingCard({
   finding: f,
   tenderId,
@@ -321,6 +337,7 @@ function FindingCard({
   );
   const [reason, setReason] = useState(decision?.reason ?? "");
   const [error, setError] = useState("");
+  // Require a reason before saving a session-only decision.
   const save = () => {
     if (!reason.trim()) {
       setError(

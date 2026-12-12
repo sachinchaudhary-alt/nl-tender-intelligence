@@ -1,0 +1,51 @@
+/* Keep dialog content inside the available viewport. */
+/* Style dialogs and the shared workflow context links. */
+.modal {
+  border: 1px solid #c3cede;
+  border-radius: 8px;
+  background: white;
+  padding: 20px;
+  width: min(820px, calc(100vw - 30px));
+  max-height: 85vh;
+  color: #182330;
+  overflow-y: auto;
+}
+
+.modal::backdrop {
+  background: #10213b80;
+}
+
+.modal h3 {
+  margin-top: 16px;
+}
+
+.modal p {
+  margin-top: 14px;
+}
+
+/* Show the active tender context compactly. */
+.context-line {
+  font-size: 16px;
+  color: #51647c;
+}
+
+/* Keep workflow context links aligned. */
+.context-nav {
+  display: flex;
+  gap: 18px;
+  margin: -6px 0 24px;
+  flex-wrap: wrap;
+}
+
+.context-nav > * {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 16px;
+}
+
+.context-nav span {
+  font-weight: 700;
+  color: var(--navy);
+  border-bottom: 2px solid var(--navy);
+}

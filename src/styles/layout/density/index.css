@@ -1,0 +1,5 @@
+/* Load compact spacing overrides in their existing order. */
+@import "navigation-and-workspace.css";
+@import "evaluation.css";
+@import "drafting-and-review.css";
+@import "previews-and-responsive.css";

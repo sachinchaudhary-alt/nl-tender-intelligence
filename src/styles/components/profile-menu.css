@@ -1,0 +1,136 @@
+/* Style profile details and the shared appearance switch. */
+/* Shared appearance controls are available in both themes. */
+.profile-menu {
+  position: relative;
+}
+
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+  color: inherit;
+}
+
+.profile-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.profile-trigger:hover,
+.profile-menu[open] .profile-trigger {
+  background: #eaf5fc;
+  color: #2169a8;
+}
+
+.profile-trigger > svg {
+  flex-shrink: 0;
+}
+
+/* Keep demo context and appearance choices in one disclosure. */
+.profile-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 50;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 12px 36px #142b491a;
+  color: #182b42;
+}
+
+.profile-menu-heading {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.profile-menu-heading > span,
+.theme-toggle strong + span {
+  display: block;
+  color: #596779;
+  font-size: 16px;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* Make the appearance switch easy to operate. */
+.theme-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px;
+  background: white;
+  text-align: left;
+  color: inherit;
+}
+
+/* Show the current appearance setting. */
+.theme-switch-track {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #64748b;
+}
+
+.theme-switch-track > span {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #142b4926;
+  transition: transform 180ms ease;
+}
+
+.theme-toggle[aria-checked="true"] .theme-switch-track {
+  background: #2478b5;
+}
+
+.theme-toggle[aria-checked="true"] .theme-switch-track > span {
+  transform: translateX(20px);
+}
+
+/* Adapt this section to the matching screen width. */
+@media (min-width: 1024px) {
+  .profile-trigger {
+    min-height: 55px;
+  }
+
+  .theme-switch-track {
+    width: 55px;
+    height: 32px;
+  }
+
+  .theme-switch-track > span {
+    width: 24px;
+    height: 24px;
+  }
+
+  .theme-toggle[aria-checked="true"] .theme-switch-track > span {
+    transform: translateX(23px);
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 650px) {
+  .profile-popover {
+    right: auto;
+    left: 0;
+  }
+}

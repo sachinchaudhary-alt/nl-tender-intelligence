@@ -1,0 +1,113 @@
+/* Apply pastel colors to workflow controls and source context. */
+/* Detail screens inherit the same surfaces, controls and navigation tokens. */
+html[data-theme="pastel"] :is(.context-nav, .evaluation-shortcuts, .evaluation-page .bidder-rail) {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="pastel"] :is(.context-nav span, .tabs button.active, .draft-steps button.selected, .evaluation-page .evaluation-shortcuts .tender-action.active) {
+  background: var(--theme-blue-soft);
+  color: var(--theme-blue-text);
+}
+
+/* Show company context and selection clearly. */
+html[data-theme="pastel"] .evaluation-page .bidder-tile.selected {
+  background: var(--theme-blue-soft);
+  box-shadow: inset 0 -3px var(--theme-primary);
+}
+
+html[data-theme="pastel"] .evaluation-page .bidder-tile:is(:hover, :focus-visible) {
+  background: var(--theme-primary);
+  color: white;
+}
+
+html[data-theme="pastel"] .evaluation-page .bidder-tile:is(:hover, :focus-visible) :is(strong, small, .bidder-score-label, .bidder-state) {
+  color: white;
+}
+
+/* Visualize the supplied score without deciding eligibility. */
+html[data-theme="pastel"] .compliance-track {
+  background: var(--theme-blue-soft);
+}
+
+html[data-theme="pastel"] .compliance-track > span {
+  background: var(--theme-primary);
+}
+
+html[data-theme="pastel"] :is(.finding-source, .simple-stats > div, .notice, .category-evidence-empty) {
+  background: var(--theme-subtle);
+}
+
+html[data-theme="pastel"] :is(.review-picker, .file-picker) {
+  background: var(--theme-subtle);
+  border-color: var(--theme-secondary);
+}
+
+html[data-theme="pastel"] :is(.chat-question, .step-number, .action-icon) {
+  background: var(--theme-blue-soft);
+  color: var(--theme-blue-text);
+}
+
+/* Keep prepared answer text readable. */
+html[data-theme="pastel"] .chat-answer {
+  border-color: var(--theme-secondary);
+  background: var(--theme-subtle);
+}
+
+/* Distinguish a saved session decision from workbook data. */
+html[data-theme="pastel"] .saved-decision {
+  background: var(--theme-mint);
+  color: var(--theme-green-text);
+}
+
+/* Keep dialog content inside the available viewport. */
+html[data-theme="pastel"] .modal::backdrop {
+  background: #142b4966;
+}
+
+/* Evidence status colors remain explicit and readable on their colored panels. */
+html[data-theme="pastel"] .category-evidence-panel .finding-description h3 {
+  color: white;
+}
+
+html[data-theme="pastel"] .category-evidence-panel .finding-meta .status {
+  background: white;
+  color: var(--theme-navy);
+}
+
+html[data-theme="pastel"] .category-evidence-panel .finding-description .notice {
+  background: transparent;
+  color: white;
+}
+
+html[data-theme="pastel"] .signin-page {
+  background: var(--theme-page);
+}
+
+html[data-theme="pastel"] .signin-page .signin-header {
+  border-color: var(--theme-border);
+}
+
+html[data-theme="pastel"] .signin-page .signin-form input {
+  border-color: var(--theme-border);
+}
+
+html[data-theme="pastel"] :is(footer, .register-summary, .panel-foot, .context-line, .evaluation-demo-note, .supplier-label, .category-detail, .company-rail-controls p, .finding-meta, .finding-source p, .sealed-note p) {
+  color: var(--theme-muted);
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 1250px) {
+  html[data-theme="pastel"] .tender-home .table-hint {
+    color: var(--theme-muted);
+  }
+}
+
+/* Respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch-track > span,
+  html[data-theme="pastel"] .tender-kpi,
+  html[data-theme="pastel"] :is(.button, .back-link, .tabs button) {
+    transition: none;
+  }
+}

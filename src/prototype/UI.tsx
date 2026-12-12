@@ -1,3 +1,4 @@
+// Provide shared icons, status labels, navigation and dialogs.
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import {
   File01Icon,
@@ -27,7 +28,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
-import "./icon-buttons.css";
+import "../styles/components/icon-buttons.css";
 const icons: Record<string, IconSvgElement> = {
   file: File01Icon,
   search: Search01Icon,
@@ -54,6 +55,7 @@ const icons: Record<string, IconSvgElement> = {
   analytics: Analytics01Icon,
   open: FolderOpenIcon,
 };
+// Map a shared icon name to its visual symbol.
 export function Icon({ name, size = 20 }: { name: string; size?: number }) {
   return (
     <HugeiconsIcon
@@ -64,6 +66,7 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
     />
   );
 }
+// Render a visible result label with its matching tone.
 export function Status({ children }: { children: ReactNode }) {
   const label = String(children);
   const signals: Record<string, { tone: string; icon: string }> = {
@@ -102,10 +105,12 @@ export function Status({ children }: { children: ReactNode }) {
     </span>
   );
 }
+// Apply shared navigation styling to a route link.
 export function NavigationLink({ children, className = "", ...props }: ComponentProps<typeof Link>) {
   if (className === "brand") return <Link className={className} {...props}>{children}</Link>;
   return <Link className={`navigation-link ${className}`} {...props}>{children}</Link>;
 }
+// Provide a labeled return link.
 export function Back({
   to = "/tenders",
   children = "Tenders",
@@ -120,6 +125,7 @@ export function Back({
     </Link>
   );
 }
+// Make wide tables keyboard-accessible and scrollable.
 export function ScrollTable({
   children,
   label,
@@ -143,6 +149,7 @@ export function ScrollTable({
     </>
   );
 }
+// Align page context and optional heading actions.
 export function PageTitle({
   title,
   children,
@@ -162,6 +169,7 @@ export function PageTitle({
     </div>
   );
 }
+// Show content in a native modal dialog.
 export function Modal({
   title,
   children,
@@ -172,6 +180,7 @@ export function Modal({
   close: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Open the native dialog and close it during cleanup.
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();

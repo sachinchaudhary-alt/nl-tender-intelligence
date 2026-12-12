@@ -1,0 +1,8 @@
+/* Load evaluation sections in their existing cascade order. */
+@import "bidder-selector.css";
+@import "supplier-summary.css";
+@import "evidence.css";
+@import "categories.css";
+@import "responsive.css";
+@import "supplier-workbench.css";
+@import "header.css";

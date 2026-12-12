@@ -75,5 +75,18 @@ publishing or score engine was added. Scores remain fixed examples rather than
 calculated rankings. Original printed pages and actual committee reports were
 not supplied, so those screens explicitly show unavailable source/outcome states.
 Northline alone has detailed illustrative evidence. Other tender rows demonstrate
-navigation and empty states. The previous dashboard source files remain in the
-repository but are not mounted by the current router.
+navigation and empty states. The disconnected dashboard source files were removed
+during the performance cleanup on 12 December 2026.
+
+## Performance cleanup — 12 December 2026
+
+Sign-in is separate from the workspace. Evaluation, drafting, review, document
+and evidence screens load on demand; workbook data is outside the initial sign-in
+JavaScript. Page CSS stays eager, before themes, to preserve the cascade across
+navigation. Tailwind scans only `src`, excluding backups and generated documents.
+Unused legacy source, assets and dependencies were removed. Existing rollback
+snapshots, temporary renders and proposal documents remain on disk, ignored by Git.
+
+Build, lint, workbook/Ask AI and public-tender response/attachment checks pass.
+The browser access host was unavailable, so rendered appearance, route navigation
+and interaction timing were not browser-verified during this cleanup.

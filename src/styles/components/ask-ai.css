@@ -1,0 +1,293 @@
+/* Position and style the floating workbook chat. */
+.ask-ai-widget {
+  position: fixed;
+  width: 56px;
+  height: 56px;
+  z-index: 100;
+  font-size: 16px;
+  color: var(--theme-text, #182330);
+}
+
+.ask-ai-widget .button,
+.ask-ai-widget .text-button {
+  min-height: 44px;
+}
+
+.ask-ai-widget .ask-ai-launcher {
+  width: 56px;
+  height: 56px;
+  min-height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  flex: none;
+  box-shadow: 0 4px 18px #142b4929;
+}
+
+.ask-ai-widget .ask-ai-launcher {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.ask-ai-widget .ask-ai-launcher[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+/* Keep the draggable assistant control visible. */
+.ask-ai-launcher > span {
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 600;
+}
+
+.ask-ai-heading h2 > span {
+  font-size: 14px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  background: #ffffff26;
+}
+
+/* Float the conversation without resizing page content. */
+.ask-ai-panel {
+  position: fixed;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px #142b4914;
+}
+
+.ask-ai-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.ask-ai-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+}
+
+.ask-ai-heading h2 > span {
+  color: var(--navy);
+  background: var(--theme-blue-soft, #eaf5fc);
+}
+
+.ask-ai-heading p,
+.ask-ai-context p {
+  color: var(--muted);
+}
+
+.ask-ai-context {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ask-ai-context select {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+}
+
+.ask-ai-context p {
+  grid-column: 1 / -1;
+  font-size: 14px;
+}
+
+/* Scroll chat messages inside their panel. */
+.ask-ai-messages {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 60px;
+  padding: 12px 16px;
+  background: var(--theme-subtle, #f5f7fa);
+}
+
+.ask-ai-welcome {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.ask-ai-welcome > svg {
+  color: var(--navy);
+}
+
+.ask-ai-exchange {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.ask-ai-question {
+  background: var(--theme-blue-soft, #eaf5fc);
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-left: 30px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ask-ai-question > strong {
+  display: block;
+}
+
+.ask-ai-answer {
+  padding: 12px;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid var(--border);
+}
+
+.ask-ai-answer > strong {
+  color: var(--navy);
+}
+
+.ask-ai-answer p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 8px;
+}
+
+.ask-ai-sources {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.ask-ai-sources details {
+  border-bottom: 1px solid var(--border);
+}
+
+.ask-ai-sources summary {
+  min-height: 44px;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.ask-ai-sources summary span {
+  display: block;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.ask-ai-sources details > p {
+  margin: 0 0 8px;
+}
+
+.ask-ai-sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ask-ai-prompts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.ask-ai-prompts .button {
+  padding: 6px;
+  font-size: 14px;
+  white-space: normal;
+}
+
+/* Keep question entry and send controls together. */
+.ask-ai-form {
+  padding: 0 12px 8px;
+  display: grid;
+  gap: 4px;
+}
+
+.ask-ai-form > div:first-of-type {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.ask-ai-form textarea {
+  min-width: 0;
+  flex: 1;
+  min-height: 52px;
+  max-height: 100px;
+  resize: vertical;
+  padding: 8px;
+}
+
+.ask-ai-footnote {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.ask-ai-footnote .text-button {
+  flex-shrink: 0;
+}
+
+/* The floating assistant never changes workspace cards or footer geometry. */
+.app-shell > .app-branding {
+  min-height: 0;
+  padding-block: 2px;
+}
+
+.ask-ai-panel .ask-ai-context,
+.ask-ai-panel .ask-ai-form,
+.ask-ai-panel .ask-ai-prompts {
+  flex-shrink: 0;
+}
+
+.ask-ai-panel {
+  overflow-y: auto;
+}
+
+/* Adapt panel scrolling to the available screen height. */
+@media (max-height: 600px) {
+  .ask-ai-panel {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .ask-ai-messages {
+    min-height: 120px;
+    max-height: 35dvh;
+  }
+
+  .ask-ai-context p,
+  .ask-ai-heading p {
+    display: none;
+  }
+
+  .ask-ai-prompts {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .ask-ai-prompts .button {
+    min-width: 150px;
+  }
+}

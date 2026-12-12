@@ -1,0 +1,96 @@
+/* Align back navigation, page actions and tender details. */
+/* Evaluation top bar: Back always at the left, page name centred, actions at the right. */
+.app-shell .evaluation-page .evaluation-topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 4px 16px;
+  margin-bottom: 4px;
+}
+
+.evaluation-topbar-left {
+  justify-self: start;
+}
+
+.evaluation-topbar-title {
+  margin: 0;
+  text-align: center;
+  font-size: 24px;
+}
+
+.app-shell .evaluation-page .evaluation-topbar-actions {
+  justify-self: end;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Show compact tender context above evaluation records. */
+.evaluation-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 20px;
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.evaluation-detail {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+
+.evaluation-detail.wide {
+  flex: 1 1 auto;
+}
+
+.evaluation-detail dt {
+  color: var(--muted, #566477);
+  white-space: nowrap;
+}
+
+.evaluation-detail dt::after {
+  content: ":";
+}
+
+.evaluation-detail dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 900px) {
+  .app-shell .evaluation-page .evaluation-topbar {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+
+  .evaluation-topbar-title {
+    order: -1;
+  }
+
+  .evaluation-topbar-left,
+  .app-shell .evaluation-page .evaluation-topbar-actions {
+    justify-self: stretch;
+  }
+}
+
+/* Supplier name lives inside the summary card (no separate heading row above it). */
+.supplier-label .selected-bidder-heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text, #182b42);
+}
+
+.supplier-label > span {
+  font-size: 16px;
+}

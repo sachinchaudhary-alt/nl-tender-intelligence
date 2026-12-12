@@ -1,0 +1,70 @@
+/* Align illustrative KPI changes and unavailable history. */
+.tender-home .tender-kpi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-content: center;
+}
+
+.tender-home .tender-kpi .kpi-heading {
+  grid-column: 1;
+  flex-wrap: wrap;
+}
+
+.tender-home .tender-kpi > strong {
+  grid-column: 1;
+}
+
+.kpi-comparison {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  color: #365a77;
+  font-size: 16px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-comparison-change {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #0078bf;
+}
+
+.kpi-comparison-change > b {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.kpi-comparison-label {
+  font-size: 16px;
+}
+
+html[data-theme="pastel"] .kpi-comparison {
+  color: #365a77;
+}
+
+html[data-theme="pastel"] .kpi-comparison-change {
+  color: #2478b5;
+}
+
+html:not([data-theme="pastel"]) .tender-home .tender-kpi:is(:hover, :focus-visible) :is(.kpi-comparison, .kpi-comparison-change) {
+  color: white;
+}
+
+/* Adapt this section to the matching screen width. */
+@media (min-width: 801px) and (max-width: 1200px) {
+  .tender-home .tender-kpi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tender-home .kpi-comparison {
+    grid-column: 1;
+    grid-row: auto;
+    align-items: flex-start;
+  }
+}

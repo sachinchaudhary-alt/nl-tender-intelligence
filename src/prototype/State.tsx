@@ -1,3 +1,4 @@
+// Keep demo login, tenders, files and decisions in session memory.
 import { useState, type ReactNode } from "react";
 import { PrototypeContext } from "./StateContext";
 import { useLiveTenders } from "./useLiveTenders";
@@ -5,13 +6,20 @@ import type { ReviewSession } from "./ReviewEvaluation";
 import {
   initialDraft,
   tenders,
+  // List the roles available in prototype state.
   type Role,
+  // Describe the tender context used by these screens.
   type Tender,
+  // List the stages used by sample tender filters.
   type Stage,
+  // Track draft inputs, review steps and demo approval.
   type DraftState,
+  // Store local file metadata for the demo selection.
   type SelectedFile,
+  // Store a reasoned evaluator decision in session memory.
   type Decision,
 } from "./data";
+// Keep all prototype workflow data in React memory.
 function usePrototypeState() {
   const [role, setRole] = useState<Role>("Admin");
   const [signedIn, setSignedIn] = useState(false);
@@ -60,7 +68,9 @@ function usePrototypeState() {
     canEdit: role !== "Committee viewer",
   };
 }
+// Expose the state returned by the prototype hook.
 export type PrototypeState = ReturnType<typeof usePrototypeState>;
+// Make session state available to the prototype pages.
 export function PrototypeProvider({ children }: { children: ReactNode }) {
   return (
     <PrototypeContext.Provider value={usePrototypeState()}>

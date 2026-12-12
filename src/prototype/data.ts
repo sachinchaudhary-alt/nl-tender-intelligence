@@ -1,5 +1,9 @@
+// Define prototype types, sample tenders and drafting fixtures.
+// List the roles available in prototype state.
 export type Role = "Admin" | "Tender author" | "Evaluator" | "Committee viewer";
+// List the stages used by sample tender filters.
 export type Stage = "Draft" | "Open for bids" | "Evaluating" | "Decided";
+// Describe the tender context used by these screens.
 export type Tender = {
   id: string;
   title: string;
@@ -9,6 +13,7 @@ export type Tender = {
   date: string;
   closingDate?: string; // ISO calendar date; sample deadline, not an ingestion result.
 };
+// Seed the session with sample tender records.
 export const tenders: Tender[] = [
   {
     id: "lt-cables",
@@ -60,6 +65,7 @@ export const tenders: Tender[] = [
     date: "Opened 12 Nov 2025",
   },
 ];
+// Keep the documented evidence categories in a stable order.
 export const categories = [
   "PQR Requirements",
   "Technical Specifications",
@@ -73,7 +79,7 @@ export const categories = [
   "Warranty Terms",
   "Bill of Quantities (BoQ)",
 ];
-export { workbookBidders as bidders } from './workbook';
+// List the explicit requirement review results.
 export type Result =
   | "Not met"
   | "Not found"
@@ -81,6 +87,7 @@ export type Result =
   | "Partly met"
   | "Met"
   | "Not applicable";
+// Keep a requirement result together with its evidence source.
 export type Finding = {
   sourceStatus?: string;
   workbookRef?: string;
@@ -97,6 +104,7 @@ export type Finding = {
   certainty: string;
   excluded?: string;
 };
+// Provide prepared example findings with source references.
 export const findings: Finding[] = [
   {
     id: "R9",
@@ -195,11 +203,13 @@ export const findings: Finding[] = [
       "Manual check; not included in the illustrative compliance percentage.",
   },
 ];
+// List the sample references used by the drafting demo.
 export const draftSources = [
   "Smart meters RC 2024",
   "Three-phase meters 2025",
   "AMI pilot 2023",
 ];
+// Track draft inputs, review steps and demo approval.
 export type DraftState = {
   title: string;
   quantity: string;
@@ -210,6 +220,7 @@ export type DraftState = {
   approved: boolean;
   submitted: boolean;
 };
+// Provide the starting values for a new demo draft.
 export const initialDraft: DraftState = {
   title: "Smart meters, single phase",
   quantity: "120,000",
@@ -220,6 +231,7 @@ export const initialDraft: DraftState = {
   approved: false,
   submitted: false,
 };
+// Store local file metadata for the demo selection.
 export type SelectedFile = {
   id: string;
   tenderId: string;
@@ -228,6 +240,7 @@ export type SelectedFile = {
   kind: string;
   bidder: string;
 };
+// Store a reasoned evaluator decision in session memory.
 export type Decision = {
   key: string;
   tenderId: string;

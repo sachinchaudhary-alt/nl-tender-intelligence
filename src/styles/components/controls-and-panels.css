@@ -1,0 +1,123 @@
+/* Style lightweight text actions. */
+/* Style shared actions, panels and page containers. */
+.text-button {
+  background: transparent;
+  border: 0;
+  color: var(--navy);
+  padding: 10px 6px;
+  min-height: 44px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 16px;
+}
+
+/* Style the shared demo disclosure. */
+.prototype-note {
+  max-width: 1440px;
+  margin: auto;
+  padding: 10px 28px 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* Use the available page width. */
+.main-container {
+  max-width: 1440px;
+  margin: auto;
+  padding: 24px 28px 32px;
+  min-height: 72vh;
+}
+
+footer {
+  text-align: center;
+  padding: 16px 28px 32px;
+  font-size: 16px;
+  color: #566477;
+}
+
+/* Align the page title and its actions. */
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.page-title p {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* Group related actions without clipping. */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Keep shared button states readable and interactive. */
+.button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #b7c4d6;
+  border-radius: 6px;
+  background: white;
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 9px 14px;
+  text-decoration: none;
+  text-align: center;
+}
+
+.button.primary {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.button.primary:hover:not(:disabled) {
+  background: #0067a4;
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.full {
+  width: 100%;
+}
+
+/* Provide a shared content surface. */
+.panel {
+  background: #fff;
+  border: 1px solid #e0e5ec;
+  border-radius: 8px;
+}
+
+/* Give panel content consistent internal spacing. */
+.padded {
+  padding: 18px;
+}
+
+.padded > h2,
+.padded > h3 {
+  margin-bottom: 16px;
+}
+
+.padded > p {
+  margin: 14px 0;
+}
+
+.padded > h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

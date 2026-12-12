@@ -1,0 +1,250 @@
+/* Keep form fields readable and easy to use. */
+/* Apply classic surfaces to controls, KPI tiles and records. */
+input,
+select,
+textarea {
+  border-color: #dcdfe4;
+  border-radius: 12px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #667180;
+  opacity: 1;
+}
+
+/* Keep form labels visible. */
+label {
+  font-weight: 500;
+}
+
+/* Separate the header from page content. */
+.site-header {
+  border-color: #ececef;
+}
+
+/* Align branding, navigation and account actions. */
+.header-inner {
+  min-height: 80px;
+}
+
+/* Keep the NPCL logo and name together. */
+.brand span {
+  letter-spacing: -.35px;
+}
+
+.header-inner nav a {
+  font-weight: 500;
+}
+
+.header-inner nav a.active {
+  font-weight: 600;
+}
+
+/* Align the user context and sign-out control. */
+.account {
+  color: #596575;
+}
+
+.account > svg {
+  color: #0078bf;
+}
+
+/* Style lightweight text actions. */
+.text-button {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.text-button:hover {
+  text-decoration: none;
+  color: #005c93;
+  background: #edf7fc;
+  border-radius: 8px;
+}
+
+/* Keep shared button states readable and interactive. */
+.button {
+  border-color: #dfe1e6;
+  border-radius: 999px;
+  padding-inline: 18px;
+  font-weight: 600;
+}
+
+.button.primary {
+  background: #0078bf;
+  border-color: #0078bf;
+}
+
+.button.primary:hover:not(:disabled) {
+  background: #0067a4;
+}
+
+/* Provide a shared content surface. */
+.panel,
+.tender-home .panel,
+.evaluation-page .panel {
+  border-color: #e8e8eb;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+/* Keep stage tiles in a consistent row. */
+.tender-kpis {
+  border-color: #e8e8eb;
+  border-radius: 22px;
+  margin-bottom: 24px;
+}
+
+/* Show the selected tender stage without moving the tile. */
+.tender-kpi {
+  padding: 20px 24px;
+  gap: 9px;
+  border-color: #ececef;
+}
+
+.kpi-heading {
+  font-weight: 500;
+}
+
+.tender-kpi > strong {
+  font-size: 30px;
+  letter-spacing: -1px;
+  font-weight: 600;
+}
+
+.kpi-detail {
+  color: #596575;
+}
+
+.tender-kpi.selected {
+  background: #f3f9fd;
+}
+
+.tender-home .tender-panel {
+  padding: 24px 24px 16px;
+}
+
+.tender-home .section-heading {
+  padding-bottom: 20px;
+  gap: 16px 24px;
+}
+
+.register-summary {
+  margin-top: 6px;
+}
+
+.register-controls {
+  gap: 10px;
+}
+
+/* Keep the search icon and field aligned. */
+.search,
+.tender-home .search {
+  border-color: #dfe1e6;
+  border-radius: 999px;
+  font-weight: 400;
+  background: white;
+}
+
+.search:focus-within {
+  outline: 3px solid #1565b4;
+  outline-offset: 3px;
+}
+
+.search input:focus-visible {
+  outline: none;
+}
+
+.search input {
+  min-height: 44px;
+}
+
+/* Allow records to scroll within their working panel. */
+.table-scroll {
+  border-radius: 12px;
+}
+
+/* Keep column headings distinct from records. */
+th,
+.tender-home th,
+.evaluation-page th {
+  background: #f7f8fa;
+  color: #596575;
+  font-weight: 500;
+  padding: 15px 18px;
+  border-color: #ececef;
+}
+
+td {
+  padding: 18px;
+  border-color: #ececef;
+}
+
+.tender-home td {
+  padding: 22px 18px;
+}
+
+.tender-home td:first-child {
+  max-width: 420px;
+}
+
+.tender-name {
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.tender-home td:nth-child(2) {
+  color: #596575;
+}
+
+.tender-home td:nth-child(4) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Make record actions clear and keyboard-accessible. */
+.row-link {
+  font-weight: 500;
+  gap: 6px;
+}
+
+/* Pair result colors with visible labels. */
+.status,
+.tender-home .status {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 4px 10px;
+}
+
+.tender-home .panel-foot {
+  padding-top: 16px;
+}
+
+/* Show the active workflow view. */
+.tabs button {
+  border-color: #dfe1e6;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.tabs button.active {
+  background: #f1f8fe;
+  border-color: #cfe6f7;
+}
+
+/* Highlight contextual guidance without changing the workflow. */
+.notice {
+  border-radius: 12px;
+  background: #f4f7fa;
+}
+
+/* Keep dialog content inside the available viewport. */
+.modal {
+  border-color: #e8e8eb;
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.modal::backdrop {
+  background: #17212e66;
+}

@@ -1,0 +1,286 @@
+/* Adapt this section to the matching screen width. */
+/* Adapt shared page layouts for smaller and shorter screens. */
+@media (min-width: 1600px) {
+  .main-container {
+    padding-top: 24px;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 1250px) {
+  .header-inner {
+    gap: 18px;
+    padding: 8px 24px;
+  }
+
+  .main-container {
+    padding: 20px;
+  }
+
+  .page-title {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .draft-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .drafting-assistant {
+    grid-column: 2;
+  }
+
+  .finding-card {
+    grid-template-columns: 1fr;
+  }
+
+  .review-form {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding: 22px 0 0;
+  }
+
+  .filter-panel label {
+    width: 100%;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 900px) {
+  .brand span {
+    font-size: 18px;
+  }
+
+  .workflow {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .workflow > div > svg {
+    display: none;
+  }
+
+  .documents-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .supplier-summary dl {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 14px;
+  }
+
+  .supplier-summary dt,
+  .supplier-summary dd {
+    margin: 0;
+  }
+
+  .intro-steps {
+    gap: 20px;
+  }
+
+  .summary-counts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 650px) {
+  h1 {
+    font-size: 24px;
+    letter-spacing: -0.4px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  .header-inner {
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .brand strong {
+    font-size: 24px;
+  }
+
+  .brand span {
+    padding-left: 12px;
+    font-size: 16px;
+  }
+
+  .header-inner nav {
+    width: 100%;
+  }
+
+  .account {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .prototype-note {
+    padding: 15px 18px 0;
+    font-size: 16px;
+  }
+
+  .main-container {
+    padding: 24px 16px;
+  }
+
+  .page-title {
+    gap: 20px;
+  }
+
+  .page-title .actions {
+    width: 100%;
+  }
+
+  .page-title .actions > * {
+    flex: 1 1 100%;
+  }
+
+  .workflow {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .workflow > div {
+    font-size: 16px;
+    gap: 9px;
+    align-items: flex-start;
+  }
+
+  .step-number {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+
+  .tender-panel,
+  .padded {
+    padding: 20px;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .tabs {
+    gap: 8px;
+  }
+
+  .tabs button {
+    flex: 1 1 auto;
+  }
+
+  .draft-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .draft-steps ol {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .draft-steps > p {
+    margin-top: 15px;
+  }
+
+  .drafting-assistant {
+    grid-column: auto;
+  }
+
+  .draft-steps h2 {
+    margin-bottom: 12px;
+  }
+
+  .file-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .file-picker {
+    padding: 18px 10px;
+  }
+
+  .selected-files li {
+    flex-wrap: wrap;
+  }
+
+  .next-step {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .next-step .button {
+    width: 100%;
+  }
+
+  .supplier-summary dl {
+    grid-template-columns: 1fr;
+  }
+
+  .supplier-summary dd {
+    margin-bottom: 10px;
+  }
+
+  .bidder-rail {
+    grid-template-columns: repeat(6, 185px);
+  }
+
+  .finding-card {
+    padding: 20px;
+  }
+
+  .category-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .modal {
+    padding: 22px;
+  }
+
+  .modal .section-heading {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .sample-paper {
+    padding: 22px;
+  }
+}
+
+/* Respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 359px) {
+  .workflow {
+    grid-template-columns: 1fr;
+  }
+}

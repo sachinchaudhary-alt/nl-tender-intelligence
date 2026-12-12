@@ -1,5 +1,21 @@
 # NPCL Tender Platform: UI Scope and Working Rules
 
+- Page-density audit approved on 12 December 2026: move Review evaluation
+  tender search and result count into its panel header, remove the separate
+  visible page title and workflow subtitle, and fix search/list overlap.
+  Consolidate headings/navigation on drafting, sample documents and review
+  results; put queue search in its header. Use content-height live-document
+  navigation with expandable tender description and compact evidence-preview
+  references. Preserve readable type, action targets, source disclosures,
+  selected tender/bidder context, sealed prices, both themes and responsive access.
+
+- Review evaluation tender selection revised on 12 December 2026: expand the
+  searchable tender list to the bottom of the available desktop working area.
+  After explicit tender selection, slide the finder upward into a compact
+  selected-tender summary. Change tender reopens the finder; preserve each
+  tender's session files and bidder groups, keyboard focus, both themes and
+  reduced-motion support. Smaller screens retain document scrolling.
+
 - Login mascot authorized on 11 December 2026: add a welcoming namaste worker
   cartoon based on the supplied reference. Match the uniform and lightning tail
   to NPCL blue/cyan; keep only the safety helmet yellow. Use a transparent image

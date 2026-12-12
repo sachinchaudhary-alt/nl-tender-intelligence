@@ -1,0 +1,128 @@
+/* Set NPCL variables, font defaults and basic element styles. */
+@theme {
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+  --color-bg-app: #f5f5f5;
+  --color-primary: #0078bf;
+}
+
+:root {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #182330;
+  background: #f5f7fa;
+  font-size: 16px;
+  line-height: 1.5;
+  font-synthesis: none;
+  --npcl-blue: #027cc5;
+  --npcl-cyan: #4fbde3;
+  --navy: #0078bf;
+  --border: #d9e0e9;
+  --muted: #566477;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+/* Keep shared button states readable and interactive. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+.button {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Use the NPCL action color for text links. */
+a {
+  color: var(--navy);
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button:hover:not(:disabled),
+.button:hover {
+  background-color: #edf2f8;
+}
+
+:focus-visible {
+  outline: 3px solid #1565b4;
+  outline-offset: 4px;
+}
+
+/* Set the page heading hierarchy. */
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 26px;
+  line-height: 1.22;
+  letter-spacing: -0.4px;
+  font-weight: 700;
+  color: #112747;
+}
+
+h2 {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+h4 {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+p + p {
+  margin-top: 12px;
+}
+
+strong {
+  font-weight: 700;
+}
+
+.small {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.muted,
+.cell-detail {
+  color: var(--muted);
+}

@@ -1,0 +1,119 @@
+/* Keep the authorized desktop scale and rendered action targets. */
+/* Match the user's preferred 80% desktop view at normal browser zoom.
+   CSS zoom participates in layout, so the workspace still fills its width. */
+@media (min-width: 1024px) {
+  #root {
+    zoom: .8;
+  }
+
+  .main-container {
+    min-height: 90vh;
+  }
+
+  .signin-page {
+    min-height: 125svh;
+  }
+
+  /* 55 layout pixels render as 44px at the desktop scale. */
+  .button,
+  .text-button,
+  .row-link,
+  .back-link,
+  .header-inner nav a,
+  .context-nav > *,
+  .tabs button,
+  .draft-steps button,
+  .example-button,
+  .review-form summary,
+  input:not([type="checkbox"]),
+  select,
+  textarea,
+  .signin-page .signin-form input,
+  .signin-page .signin-submit {
+    min-height: 55px;
+  }
+
+  .review-form summary {
+    padding-block: 8px;
+  }
+
+  .header-inner.workspace-width,
+  .prototype-note.workspace-width,
+  .main-container.workspace-width,
+  footer {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .search > svg,
+  .button > svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 1150px) {
+  .tender-kpi {
+    padding: 18px 16px;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 650px) {
+  .draft-content .padded,
+  .drafting-assistant,
+  .documents-layout > .padded {
+    padding: 18px 16px;
+  }
+
+  .context-nav > * {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 12px;
+  }
+
+  .modal .create-options {
+    grid-template-columns: 1fr;
+  }
+
+  .tender-home .tender-panel {
+    padding: 20px 16px 14px;
+  }
+
+  .tender-kpi {
+    padding: 16px;
+  }
+
+  .tender-kpis {
+    border-radius: 18px;
+    margin-bottom: 18px;
+  }
+
+  .panel,
+  .tender-home .panel,
+  .evaluation-page .panel {
+    border-radius: 16px;
+  }
+
+  .tender-home .search {
+    width: 100%;
+  }
+
+  .evaluation-page .supplier-summary {
+    padding: 18px;
+  }
+
+  .evaluation-page .finding-main,
+  .evaluation-page .filter-panel {
+    padding: 16px;
+  }
+
+  .review-form summary {
+    padding: 10px 16px;
+  }
+
+  .review-fields {
+    padding: 4px 16px 16px;
+  }
+}

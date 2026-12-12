@@ -1,14 +1,19 @@
+// Show demo context and the in-memory theme switch.
 import { useEffect, useRef } from "react";
 import { Icon } from "./UI";
 import { useTheme } from "./ThemeContext";
 
+// Expose demo context and the appearance control.
 export function ProfileMenu({ role }: { role: string }) {
   const { theme, toggleTheme } = useTheme();
   const ref = useRef<HTMLDetailsElement>(null);
+  // Close the profile disclosure when clicking outside it.
   useEffect(() => {
+// Dismiss the menu when the pointer moves to another control.
     const closeOutside = (event: PointerEvent) => {
       if (event.target instanceof Node && !ref.current?.contains(event.target)) ref.current?.removeAttribute("open");
     };
+// Close the menu and return keyboard focus to its trigger.
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape" && ref.current?.open) {
         ref.current.removeAttribute("open");

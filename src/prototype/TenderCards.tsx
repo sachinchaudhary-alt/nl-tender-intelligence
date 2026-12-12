@@ -1,8 +1,10 @@
+// Show the same tender records as cards or a table.
 import type { ReactNode } from "react";
 import { usePrototype } from "./StateContext";
 import { Icon, Status, NavigationLink as Link } from "./UI";
-import "./tender-cards.css";
+import "../styles/pages/tenders/tender-cards.css";
 
+// Switch the register between table and card layouts.
 export function TenderViewToggle() {
   const { tenderView, setTenderView } = usePrototype();
   const label = tenderView === "table" ? "Show tenders as cards" : "Show tenders as table";
@@ -13,6 +15,7 @@ export function TenderViewToggle() {
   </button>;
 }
 
+// Describe the shared card fields for live and sample tenders.
 type TenderCard = {
   id: string;
   title: string;
@@ -23,6 +26,7 @@ type TenderCard = {
   action: string;
 };
 
+// Render the filtered tenders as compact cards.
 export function TenderCards({ items, empty }: { items: TenderCard[]; empty: ReactNode }) {
   return <div id="tender-records" className="tender-cards-scroll" role="region" aria-label="Tender cards" tabIndex={0}>
     {items.length ? <ul className="tender-cards">{items.map((t) => <li className="tender-card" key={t.id}>

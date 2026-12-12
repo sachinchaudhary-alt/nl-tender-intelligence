@@ -7,11 +7,13 @@ from reportlab.platypus import Paragraph
 from reportlab.lib.styles import ParagraphStyle
 import fitz
 
+# Keep proposal output and previews inside the project.
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'output/pdf/NPCL-Bidder-Review-Proposal.pdf'
 PREVIEW = ROOT / 'tmp/pdfs/bidder-review'
 OUT.parent.mkdir(parents=True, exist_ok=True)
 PREVIEW.mkdir(parents=True, exist_ok=True)
+# Use the shared proposal page size and color palette.
 W, H = landscape(A4)
 NAVY, BLUE, MUTED = '#142B49', '#2478B5', '#64748B'
 BG, BORDER = '#F3F7FC', '#E1E8F0'
@@ -20,21 +22,26 @@ c = canvas.Canvas(str(OUT), pagesize=(W,H))
 c.setTitle('NPCL | Bidder Review - Management Proposal')
 c.setAuthor('NPCL Tender Intelligence - UI proposal')
 
+# Draw a rounded panel for a screen concept.
 def box(x,y,w,h,fill='#FFFFFF',stroke=BORDER,r=9):
     c.setFillColor(HexColor(fill)); c.setStrokeColor(HexColor(stroke))
     c.roundRect(x,y,w,h,r,fill=1,stroke=1)
 
+# Draw one short label with the requested type style.
 def text(x,y,value,size=11,color=NAVY,bold=False):
     c.setFillColor(HexColor(color)); c.setFont('Helvetica-Bold' if bold else 'Helvetica',size)
     c.drawString(x,y,value)
 
+# Wrap longer proposal text inside a fixed width.
 def para(x,top,w,value,size=11,color=NAVY,bold=False):
     style=ParagraphStyle('p',fontName='Helvetica-Bold' if bold else 'Helvetica',fontSize=size,leading=size*1.4,textColor=HexColor(color))
     p=Paragraph(value,style); _,h=p.wrap(w,1000);p.drawOn(c,x,top-h);return h
 
+# Draw a compact status label.
 def pill(x,y,value,color=BLUE,fill='#EAF3FC',w=None):
     w=w or max(65,len(value)*5.1+18);box(x,y,w,22,fill,fill,11);text(x+9,y+7,value,9,color,True)
 
+# Draw the shared proposal branding, heading and footer.
 def base(n,label,title,subtitle):
     c.setFillColor(white);c.rect(0,0,W,H,fill=1,stroke=0)
     c.drawImage(str(ROOT/'public/npcl-logo.png'),32,H-52,width=61,height=28,preserveAspectRatio=True,mask='auto')
@@ -49,6 +56,7 @@ def base(n,label,title,subtitle):
     text(32,18,'PROPOSED UI | Frontend demonstration | Final decisions remain with the Evaluation Committee',8,MUTED)
     text(W-64,18,f'{n} / 4',8,MUTED)
 
+# Draw a sample app frame for the proposal concepts.
 def screen(x,y,w,h,crumb):
     box(x,y,w,h,BG)
     c.setFillColor(white);c.rect(x+1,y+h-40,w-2,30,fill=1,stroke=0)
@@ -56,6 +64,7 @@ def screen(x,y,w,h,crumb):
     text(x+w-181,y+h-28,'Tenders     Decision trail     Admin',8,MUTED)
     text(x+15,y+h-60,crumb,9,MUTED)
 
+# Explain the proposed evaluator journey.
 base(1,'Proposal / decision brief','A table for scale. Tiles for understanding.',
      'Make large bidder lists easy to navigate, then explain one supplier through requirement-based compliance cards.')
 pill(32,405,'PROPOSAL ONLY',BLUE,w=111)
@@ -76,6 +85,7 @@ box(32,62,W-64,57,'#EAF3FC','#EAF3FC')
 para(46,105,W-92,'<b>Decision requested:</b> Approve this navigation and design direction for a later frontend change. The following screens are proposed designs, not implemented app screens. No application workflow is changed by this document.',10)
 c.showPage()
 
+# Show the proposed bidder register concept.
 base(2,'Screen concept 01 / tender bidders','Find a bidder without browsing tiles',
      'Proposed default evaluation screen. A 1,000-bidder scenario illustrates navigation only; it is not the supplied dataset.')
 screen(32,83,W-64,333,'Tenders  >  Example tender  >  Bidders')
@@ -102,6 +112,7 @@ text(W-241,96,'< Previous    Page 1 of 40    Next >',9,BLUE,True)
 para(32,71,W-64,'<b>Design intent:</b> Sticky column headings; records scroll inside the table. Search, filters and pagination remain visible. Scores and row values above are fictional design examples, not workbook findings.',9,MUTED)
 c.showPage()
 
+# Show the proposed supplier review concept.
 base(3,'Screen concept 02 / selected bidder','Understand the gap, then inspect its evidence',
      'A focused supplier view combines a needs-attention summary with clear requirement-versus-response cards.')
 screen(32,87,W-64,330,'Tenders  >  Example tender  >  Bidders  >  Example Alpha')
@@ -126,6 +137,7 @@ for i,(title,status,col,fill,req,response,note) in enumerate(cards):
 para(32,76,W-64,'<b>Illustrative content only:</b> These thresholds, responses and scores are fictional. In the app, unsupported topics show Evidence unavailable. All eleven document categories remain accessible below the summary; commercial prices stay sealed.',9,MUTED)
 c.showPage()
 
+# Present the implementation scope and review decision.
 base(4,'Delivery boundary / approval','A focused UI change with traceable evidence',
      'Preserve the current design system and workbook integrity while improving how evaluators reach the right detail.')
 box(32,190,375,222)
@@ -141,6 +153,7 @@ text(32,179,'Evidence drill-down',14,NAVY,True)
 para(32,165,W-64,'Compliance card -> matching requirement(s) -> recorded finding -> workbook cell / supplied file-page reference -> source preview or explicit unavailable-source state. Strengths and gaps remain separate; no automatic supplier selection.',11)
 box(32,55,W-64,61,'#EAF3FC','#EAF3FC')
 para(46,104,W-92,'<b>Next step:</b> Management reviews the navigation, table columns and priority compliance topics. Implementation starts only when the user instructs it. A saved implementation brief accompanies this PDF; the app remains unchanged.<br/><b>Basis:</b> User discussion and repository scope, 11 December 2026. All mockup values are design illustrations.',10)
+# Save the proposal PDF after all pages are drawn.
 c.save()
 doc=fitz.open(OUT)
 assert len(doc)==4

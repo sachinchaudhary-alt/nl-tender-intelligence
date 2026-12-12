@@ -1,0 +1,410 @@
+/* Arrange the demo form, welcome mascot and blue waves. */
+.signin-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #f7f8fa;
+}
+
+.signin-page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 45% 0 0;
+  background: radial-gradient(ellipse at 24% 100%, #027cc54a 0%, #4fbde32e 38%, transparent 74%),
+    linear-gradient(to top, #027cc52e, #4fbde31f 45%, transparent 100%);
+  pointer-events: none;
+}
+
+.signin-page .signin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  min-height: 68px;
+  padding: 10px 24px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.signin-prototype {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.signin-page .signin-layout {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 650px;
+  margin: auto;
+  margin-block: auto;
+  align-self: center;
+  padding: 48px clamp(30px, 8vw, 200px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(440px, 560px);
+  align-items: center;
+  gap: 48px;
+}
+
+.signin-intro {
+  min-width: 0;
+  position: relative;
+  align-self: end;
+  padding-bottom: 32px;
+}
+
+/* Blend the welcoming mascot into the blue mist. */
+.signin-mascot-stage {
+  position: relative;
+  isolation: isolate;
+  width: clamp(220px, 23vw, 330px);
+  height: 390px;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  flex-shrink: 0;
+}
+
+.signin-mascot-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -12px;
+  left: -20%;
+  width: 140%;
+  height: 42%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #027cc580, #4fbde34d 45%, transparent 72%);
+  filter: blur(24px);
+  opacity: .65;
+  animation: signin-mascot-shadow 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.signin-mascot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 65%, #000b 80%, transparent 100%);
+  animation: signin-mascot-float 4.4s ease-in-out infinite;
+}
+
+/* Define the movement used by this visual effect. */
+@keyframes signin-mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Define the movement used by this visual effect. */
+@keyframes signin-mascot-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: .65;
+  }
+
+  50% {
+    transform: scaleX(.92);
+    opacity: .5;
+  }
+}
+
+/* Extend the blue wave behind the login composition. */
+.signin-wave {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  top: 38%;
+  left: 0;
+  width: 100%;
+  height: 360px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.signin-intro-copy {
+  max-width: 480px;
+}
+
+.signin-intro-copy h2 {
+  color: #005a91;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: -.4px;
+}
+
+.signin-intro-copy p {
+  color: #243e59;
+  line-height: 1.7;
+}
+
+.signin-page .signin-form {
+  position: relative;
+  min-width: 0;
+  min-height: 560px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #e4e9ee;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px #18233006;
+}
+
+.signin-page .signin-form h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -.4px;
+  margin-bottom: 6px;
+}
+
+/* Keep the demo form readable above the wave. */
+.signin-form-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.signin-form-content > p {
+  color: var(--muted);
+}
+
+.signin-help {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.signin-help .text-button {
+  white-space: normal;
+}
+
+.signin-recovery-result {
+  margin-top: 24px;
+}
+
+.signin-recovery-result p {
+  margin-block: 12px;
+}
+
+.signin-page .signin-form form {
+  margin-top: 28px;
+}
+
+.signin-page .signin-form label {
+  display: block;
+}
+
+.signin-step-window {
+  overflow: hidden;
+  padding: 6px;
+  margin: -6px;
+}
+
+.signin-step {
+  min-height: 138px;
+  animation: signin-slide-forward 320ms ease-out both;
+}
+
+.signin-step-back {
+  animation-name: signin-slide-back;
+}
+
+.signin-selected-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.signin-selected-user > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.signin-selected-user .text-button {
+  min-height: 44px;
+  padding: 4px 0;
+}
+
+/* Define the movement used by this visual effect. */
+@keyframes signin-slide-forward {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Define the movement used by this visual effect. */
+@keyframes signin-slide-back {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.signin-page .signin-form label {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.signin-page .signin-form input {
+  width: 100%;
+  background: white;
+  border: 1px solid #aab7c5;
+  min-height: 48px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.signin-credentials {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.signin-error {
+  color: #9b2929;
+}
+
+.signin-error:not(:empty) {
+  margin-top: 12px;
+}
+
+.signin-page .signin-form input[aria-invalid="true"] {
+  border-color: #9b2929;
+}
+
+.signin-page .signin-submit {
+  min-height: 48px;
+  margin-top: 18px;
+  justify-content: center;
+}
+
+.signin-demo-note {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.signin-page .signin-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding: 18px 24px;
+  color: var(--muted);
+  font-size: 16px;
+  text-align: center;
+  margin-top: auto;
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 850px) {
+  .signin-page .signin-layout {
+    width: calc(100% - 48px);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin: 24px auto;
+    padding: 0;
+  }
+
+  .signin-wave {
+    top: 0;
+    height: 150px;
+    transform: none;
+  }
+
+  .signin-intro {
+    padding-block: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .signin-mascot-stage {
+    width: 140px;
+    height: 200px;
+    margin: 0;
+  }
+
+  .signin-page .signin-form {
+    min-height: 0;
+  }
+
+  .signin-intro-copy h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+}
+
+/* Adapt this section to the matching screen width. */
+@media (max-width: 650px) {
+  .signin-page .signin-layout {
+    width: calc(100% - 32px);
+  }
+
+  .signin-page .signin-header {
+    padding: 12px 16px;
+  }
+
+  .signin-intro {
+    gap: 12px;
+  }
+
+  .signin-mascot-stage {
+    width: 104px;
+    height: 156px;
+  }
+
+  .signin-page .signin-form {
+    padding: 24px;
+  }
+
+  .signin-page .signin-footer {
+    margin-top: auto;
+  }
+}
+
+/* Respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .signin-step {
+    animation: none;
+  }
+
+  .signin-mascot,
+  .signin-mascot-stage::after {
+    animation: none;
+  }
+}

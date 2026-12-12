@@ -1,6 +1,7 @@
+// Show illustrative count comparisons and unavailable history.
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUp02Icon, ArrowDown02Icon } from "@hugeicons/core-free-icons";
-import "./tile-comparison.css";
+import "../styles/components/tile-comparison.css";
 import type { Stage } from "./data";
 
 // Illustrative snapshot only; no historical activity is recorded by this UI.
@@ -12,6 +13,7 @@ const previousWeekCounts = {
   Disqualified: 0,
 } as const;
 
+// Keep illustrative history separate from current counts.
 export function TileComparison({ current, label }: { current: number; label: keyof typeof previousWeekCounts | Stage }) {
   const previous = label in previousWeekCounts ? previousWeekCounts[label as keyof typeof previousWeekCounts] : undefined;
   if (previous === undefined) return <span className="kpi-comparison" aria-label={`Current ${label}: ${current}. Previous-week sample count unavailable.`}>

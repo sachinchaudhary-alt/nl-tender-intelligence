@@ -1,0 +1,150 @@
+/* Use compact spacing for drafts, files and review selection. */
+/* Drafting, document selection and review use the same compact rhythm. */
+.app-shell .context-nav {
+  margin-block: 0 10px;
+  padding-block: 4px;
+}
+
+/* Keep drafting stages readable and selectable. */
+.app-shell .draft-steps {
+  padding-block: 12px;
+}
+
+.app-shell .draft-steps h2 {
+  margin-bottom: 10px;
+}
+
+.app-shell .draft-steps ol {
+  gap: 4px;
+}
+
+.app-shell .draft-steps button {
+  padding-block: 6px;
+}
+
+.app-shell .draft-steps > p {
+  margin-top: 12px;
+}
+
+/* Space related input fields consistently. */
+.app-shell .form-stack {
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Align checkboxes with their visible labels. */
+.app-shell .check-label {
+  min-height: 44px;
+  padding-block: 6px;
+}
+
+/* Separate editable clause examples. */
+.app-shell .clause {
+  padding-block: 10px;
+}
+
+.app-shell .clause p {
+  margin-block: 6px;
+}
+
+/* Align the actions for the current draft step. */
+.app-shell .step-actions {
+  margin-top: 10px;
+}
+
+.app-shell .drafting-assistant .example-button {
+  padding-block: 8px;
+  margin-block: 8px;
+}
+
+/* Separate requirements for review. */
+.app-shell .requirement-list {
+  margin-block: 10px;
+}
+
+.app-shell .requirement-list li {
+  padding-block: 8px;
+}
+
+/* Align document names, icons and actions. */
+.app-shell .document-row {
+  margin-block: 10px;
+  padding-block: 10px;
+}
+
+/* Display compact document and review counts. */
+.app-shell .simple-stats > div {
+  padding-block: 10px;
+}
+
+.app-shell .file-controls {
+  margin-block: 12px;
+  gap: 12px;
+}
+
+/* Keep local file selection visible and accessible. */
+.app-shell .file-picker {
+  padding-block: 12px;
+  gap: 8px;
+}
+
+/* List the files selected for this session. */
+.app-shell .selected-files li {
+  padding-block: 8px;
+}
+
+/* Make the next workflow action easy to find. */
+.app-shell .next-step {
+  padding-block: 10px;
+  margin-top: 12px;
+}
+
+.app-shell .review-heading {
+  margin-bottom: 8px;
+}
+
+.app-shell .review-setup form {
+  gap: 10px;
+}
+
+.app-shell .review-tender-context {
+  gap: 6px;
+}
+
+.app-shell .review-file-selection {
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.app-shell .review-picker {
+  padding-block: 12px;
+  gap: 8px;
+}
+
+.app-shell .review-file-list li {
+  padding-block: 6px;
+}
+
+.app-shell .review-bidder {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.app-shell .review-bidder label {
+  gap: 6px;
+}
+
+.app-shell .review-empty {
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.app-shell :is(.chat-answer, .chat-question) {
+  padding-block: 12px;
+  margin-top: 10px;
+}
+
+/* Keep prepared answer text readable. */
+.app-shell .chat-answer p {
+  margin-block: 8px;
+}

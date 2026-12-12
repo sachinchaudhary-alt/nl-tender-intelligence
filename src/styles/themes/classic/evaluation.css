@@ -1,0 +1,130 @@
+/* Apply classic colors and spacing to evaluation details. */
+.evaluation-page {
+  --eval-line: #e8e8eb;
+}
+
+.evaluation-page .evaluation-heading {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+}
+
+.evaluation-title {
+  min-width: 0;
+}
+
+.evaluation-title h1 {
+  font-size: 24px;
+}
+
+.evaluation-title p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.evaluation-page .evaluation-context {
+  flex: 1 1 380px;
+  padding: 0;
+  gap: 8px 24px;
+}
+
+.evaluation-context > span {
+  overflow-wrap: anywhere;
+}
+
+.evaluation-heading > .actions {
+  margin-left: auto;
+}
+
+/* Keep company tiles in a horizontal selector. */
+.evaluation-page .bidder-rail {
+  border-radius: 20px;
+}
+
+/* Show company context and selection clearly. */
+.evaluation-page .bidder-tile {
+  padding: 16px 18px;
+}
+
+.evaluation-page .bidder-tile > span:first-child {
+  font-weight: 500;
+}
+
+.evaluation-page .bidder-tile strong {
+  font-weight: 600;
+  letter-spacing: -.8px;
+}
+
+.evaluation-page .evaluation-shortcuts {
+  border-radius: 16px;
+  padding: 6px;
+}
+
+.evaluation-page .evaluation-shortcuts .tender-action {
+  border-radius: 11px;
+}
+
+/* Keep supplier context beside the findings. */
+.evaluation-page .supplier-summary {
+  border-top: 1px solid #e8e8eb;
+  padding: 22px;
+}
+
+.evaluation-page .supplier-summary h2 {
+  letter-spacing: -.35px;
+}
+
+/* Group evidence filters above the findings. */
+.evaluation-page .filter-panel {
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.evaluation-page .filter-panel select {
+  border-radius: 999px;
+  padding-right: 30px;
+}
+
+/* Keep each requirement with its result and source. */
+.evaluation-page .finding-card {
+  margin-bottom: 14px;
+}
+
+.evaluation-page .finding-main {
+  padding: 18px 20px;
+}
+
+.evaluation-page .finding-main h3 {
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.finding-meta {
+  color: #596575;
+}
+
+/* Align source references with preview actions. */
+.finding-source {
+  background: #f7f8fa;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+/* Keep manual review inputs with their finding. */
+.evaluation-page .review-form {
+  background: white;
+}
+
+.review-form summary {
+  padding: 10px 20px;
+}
+
+.review-form summary strong {
+  font-weight: 500;
+}
+
+.review-fields {
+  padding: 4px 20px 18px;
+}

@@ -1,10 +1,13 @@
+// Show a searchable bidder table and requirement review summaries.
 import { useLayoutEffect, useRef, type MutableRefObject } from 'react';
 import { Icon, Status } from './UI';
 import type { Finding } from './data';
 import { attentionCounts, bidderReviewRows as rows, technicalSummary } from './bidderReviewData';
 
+// Keep bidder search, filters, sorting and pagination together.
 export type BidderTableState = { search: string; status: string; gap: string; sort: string; page: number; size: number };
 
+// Filter, sort and page through the workbook bidders.
 export function BidderTable({ state, update, selectedId, openBidder, positionRef, restoreFocus }: {
   state: BidderTableState;
   update: (patch: Partial<BidderTableState>) => void;
@@ -26,12 +29,14 @@ export function BidderTable({ state, update, selectedId, openBidder, positionRef
   const page = Math.min(state.page, pages);
   const visible = matches.slice((page - 1) * state.size, page * state.size);
   const first = matches.length ? (page - 1) * state.size + 1 : 0;
+  // Restore table scroll and focus after returning from a bidder.
   useLayoutEffect(() => {
     if (!table.current) return;
     if (restoreFocus) table.current.querySelector<HTMLButtonElement>('[data-selected="true"]')?.focus({ preventScroll: true });
     table.current.scrollTop = positionRef.current.top;
     table.current.scrollLeft = positionRef.current.left;
   }, [positionRef, restoreFocus]);
+  // Reset pagination and scroll when table filters change.
   const change = (patch: Partial<BidderTableState>) => {
     positionRef.current = { top: 0, left: 0 };
     if (table.current) table.current.scrollTop = 0;
@@ -68,15 +73,18 @@ const topics = [
   { title: 'Similar work', id: 'R11', summary: '3,000 km of qualifying cable supplied to utilities / SEBs / PSUs in 5 years.' },
   { title: 'Technical specifications', id: null, summary: '' },
 ] as const;
+// Order requirement results for the review summary.
 function priority(finding: Finding | undefined) {
   return !finding ? 5 : ['Not met', 'Not found'].includes(finding.result) ? 0 : finding.result === 'Review' ? 1 : finding.result === 'Partly met' ? 2 : finding.result === 'Met' ? 3 : 4;
 }
+// Choose a color from the explicit finding result.
 function topicTone(finding: Finding | undefined) {
   if (!finding || finding.result === 'Not applicable') return 'unavailable';
   if (finding.result === 'Met') return 'met';
   if (['Not met', 'Not found'].includes(finding.result)) return 'fail';
   return finding.result === 'Partly met' ? 'partial' : 'review';
 }
+// Link review topics to their supporting requirements.
 export function ComplianceOverview({ findings, openRequirement }: { findings: Finding[]; openRequirement: (finding: Finding) => void }) {
   const counts = attentionCounts(findings);
   const technical = technicalSummary(findings);

@@ -1,0 +1,176 @@
+/* Arrange the drafting cards. */
+/* Arrange draft steps, clause choices and example answers. */
+.draft-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 260px;
+  gap: 18px;
+  align-items: start;
+}
+
+/* Keep drafting stages readable and selectable. */
+.draft-steps {
+  padding: 16px 10px;
+}
+
+.draft-steps h2 {
+  font-size: 18px;
+  padding: 0 10px;
+  margin-bottom: 20px;
+}
+
+.draft-steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.draft-steps button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 16px;
+  background: white;
+}
+
+.draft-steps button.selected {
+  background: #edf3fc;
+  border-color: #b2c6e2;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.draft-steps > p {
+  font-size: 16px;
+  margin: 24px 10px 0;
+  color: var(--muted);
+}
+
+.draft-content,
+.evaluation-content {
+  min-width: 0;
+}
+
+/* Space related input fields consistently. */
+.form-stack {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+/* Align checkboxes with their visible labels. */
+.check-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-weight: 400;
+  padding: 10px 0;
+}
+
+/* Keep form fields readable and easy to use. */
+input[type="checkbox"] {
+  width: 23px;
+  height: 23px;
+  min-height: 23px;
+  accent-color: var(--navy);
+}
+
+/* Separate editable clause examples. */
+.clause {
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.clause:last-child {
+  padding-bottom: 0;
+}
+
+.clause p {
+  margin: 10px 0;
+}
+
+/* Keep source references easy to find. */
+.source-link {
+  color: var(--navy);
+  background: #edf3fa;
+  border: 0;
+  border-radius: 5px;
+  padding: 10px;
+  text-align: left;
+  min-height: 44px;
+  font-size: 16px;
+  text-decoration: underline;
+}
+
+/* Align the actions for the current draft step. */
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+}
+
+.drafting-assistant h2 {
+  font-size: 20px;
+}
+
+/* Style supported example questions. */
+.example-button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  min-height: 44px;
+  text-align: left;
+  background: white;
+  color: var(--navy);
+  border: 1px solid #becbdb;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+/* Keep prepared answer text readable. */
+.chat-answer {
+  background: #eff4fa;
+  padding: 18px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.chat-answer p {
+  margin: 12px 0;
+}
+
+/* Distinguish the question from its answer. */
+.chat-question {
+  background: #e8f0fb;
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 18px;
+  font-size: 16px;
+}
+
+/* Separate requirements for review. */
+.requirement-list {
+  margin: 20px 0;
+  padding-left: 24px;
+}
+
+.requirement-list li {
+  padding: 14px 0;
+}
+
+.requirement-list li span {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+  font-size: 16px;
+}

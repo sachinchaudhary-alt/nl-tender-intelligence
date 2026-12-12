@@ -1,7 +1,10 @@
+// Map imported workbook rows to bidders, findings and source links.
 import workbook from './workbook-data.json';
 import type { Finding, Result } from './data';
 export { workbook };
+// Identify the fixed LT-cables workbook example.
 export const workbookTenderId = 'lt-cables';
+// Preserve imported bidder scores and provisional assessments.
 export const workbookBidders = workbook.ranking.map((row) => ({
   id: row.Bidder.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: row.Bidder,
   score: Number.parseFloat(row.Score), eligibility: row.Eligibility.replace(/^[^A-Za-z]+/, ''),
@@ -20,8 +23,11 @@ export function workbookCategory(id: string) {
   if (n === 47) return 'Payment Terms';
   return 'PQR Requirements';
 }
+// Use the imported workbook row shape directly.
 export type WorkbookRecord = typeof workbook.records[number];
+// Return workbook rows for one named bidder.
 export function bidderRecords(name: string) { return workbook.records.filter((r) => r.Bidder === name); }
+// Preserve workbook results and Excel references in UI findings.
 export function workbookFindings(name: string): Finding[] {
   return bidderRecords(name).map((r) => ({
     id: r.Req, category: workbookCategory(r.Req), clause: r['Tender ref.'], requirement: r.Requirement,
@@ -32,6 +38,7 @@ export function workbookFindings(name: string): Finding[] {
     quote: r.Quote || '', certainty: r.Confidence || 'Unavailable',
   }));
 }
+// Build a source-tab link with bidder, requirement and theme.
 export function workbookSourceHref(bidderId: string, req: string, theme = 'pastel') {
   return `/tenders/${workbookTenderId}/evidence/${encodeURIComponent(req)}?bidder=${encodeURIComponent(bidderId)}&theme=${theme}`;
 }
